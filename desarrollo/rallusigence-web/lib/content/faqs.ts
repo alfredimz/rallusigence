@@ -10,7 +10,7 @@ export const FAQS_PAQUETES: Faq[] = [
   {
     id: 'que-incluye-cada-paquete',
     q: '¿Qué incluye cada paquete y cuál me conviene?',
-    a: 'Lanzamiento = landing 1 página para empezar a aparecer en Google; Profesional = sitio 5-7 páginas con blog y Analytics para negocios establecidos; Avanzado = todo + tienda online + WhatsApp integrado; si dudas, escríbenos y te decimos cuál en 2 minutos.',
+    a: 'Lanzamiento es una landing de 1 página para empezar a aparecer en Google. Profesional es un sitio de 5 a 7 páginas con blog y Analytics, para negocios establecidos. Avanzado incluye todo lo anterior más tienda online y WhatsApp integrado. Si dudas, escríbenos y te decimos cuál en 2 minutos.',
     tags: ['paquetes'],
   },
   {
@@ -22,7 +22,7 @@ export const FAQS_PAQUETES: Faq[] = [
   {
     id: 'costo-mantener-sitio',
     q: '¿Cuánto me cuesta mantener el sitio después?',
-    a: 'Firebase gratuito cubre la mayoría de sitios pequeños. El dominio cuesta $200-500 MXN/año. Se lo pagas directamente a los proveedores, no a nosotros.',
+    a: 'Firebase gratuito cubre la mayoría de sitios pequeños. El dominio cuesta $200-500 MXN/año. Ese pago se lo haces directamente a los proveedores.',
     tags: ['pago', 'general'],
   },
   {
@@ -52,7 +52,7 @@ export const FAQS_PAQUETES: Faq[] = [
   {
     id: 'que-enviar-para-empezar',
     q: '¿Qué necesito enviarles para empezar?',
-    a: 'Logo si tienes, textos o nos cuentas por WhatsApp, fotos, y datos de contacto — nosotros hacemos el resto.',
+    a: 'Tu logo si lo tienes, los textos (o nos cuentas por WhatsApp), fotos y datos de contacto. Nosotros hacemos el resto.',
     tags: ['paquetes', 'general'],
   },
 ]

@@ -1,4 +1,5 @@
 @import './design-system/tokens.css';
+@import './design-system/taller.css';
 
 /* === RESET === */
 *, *::before, *::after { box-sizing: border-box; }
@@ -17,14 +18,9 @@ a { color: inherit; }
 @media (max-width: 767px) { .rs-h1 { font-size: 34px; } .rs-h2 { font-size: 28px; } }
 
 /* === ANIMATIONS === */
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-.animate-spin { animation: spin 1s linear infinite; }
 
 /* === SKIP LINK === */
-.skip-link { position: absolute; top: -40px; left: 16px; padding: 8px 16px; background: var(--rs-primary); color: #fff; border-radius: var(--radius-md); z-index: 9999; font-size: var(--text-small); font-weight: var(--weight-semibold); }
+.skip-link { position: absolute; top: -60px; left: 16px; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; background: var(--rs-primary-text); color: #fff; border-radius: var(--radius-md); z-index: 9999; font-size: var(--text-small); font-weight: var(--weight-semibold); }
 .skip-link:focus { top: 8px; }
 
 /* === BOTONES === */
@@ -36,13 +32,13 @@ a { color: inherit; }
   transition: var(--transition-base); user-select: none; white-space: nowrap;
 }
 .rs-btn--primary { background-color: var(--rs-primary-text); color: #fff; }
-.rs-btn--primary:hover { background-color: var(--rs-primary-dark); transform: translateY(-1px); box-shadow: var(--shadow-cta); }
-.rs-btn--primary:focus-visible { outline: 2px solid var(--rs-primary); outline-offset: 2px; }
-.rs-btn--primary:active { background-color: var(--rs-green-mid); transform: translateY(0); box-shadow: none; }
+.rs-btn--primary:hover { background-color: var(--svc-ink); transform: translateY(-1px); box-shadow: var(--shadow-cta); }
+.rs-btn--primary:focus-visible { outline: 2px solid var(--svc-ink); outline-offset: 3px; }
+.rs-btn--primary:active { background-color: var(--svc-ink); transform: translateY(0); box-shadow: none; }
 .rs-btn--primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
 .rs-btn--ghost { background: transparent; color: var(--rs-primary-text); border: 1.5px solid var(--rs-primary); }
 .rs-btn--ghost:hover { background: rgba(32,180,177,0.05); }
-.rs-btn--ghost:focus-visible { outline: 2px solid var(--rs-primary); outline-offset: 2px; }
+.rs-btn--ghost:focus-visible { outline: 2px solid var(--svc-ink); outline-offset: 3px; }
 .rs-btn--sm { height: 36px; padding: 8px 16px; font-size: var(--text-small); }
 .rs-btn--lg { height: 56px; padding: 16px 32px; font-size: 18px; }
 @media (max-width: 767px) { .rs-btn--full { width: 100%; } }
@@ -59,7 +55,7 @@ a { color: inherit; }
   opacity: 0; pointer-events: none; visibility: hidden; white-space: nowrap;
 }
 .btn-sticky--visible { opacity: 1; pointer-events: all; visibility: visible; transform: translateX(-50%) translateY(0); transition: opacity 0.5s var(--ease-out-cubic), transform 0.5s var(--ease-out-cubic), visibility 0s; }
-.btn-sticky:hover { background-color: var(--rs-primary-dark); }
+.btn-sticky:hover { background-color: var(--svc-ink); }
 @media (min-width: 1024px) { .btn-sticky { display: none; } }
 
 /* === INPUTS / FORM === */
@@ -96,45 +92,16 @@ a { color: inherit; }
   box-shadow: 0 4px 12px rgba(0,0,0,0.06), 0 16px 48px rgba(0,0,0,0.14), 0 0 0 1px rgba(32,180,177,0.20);
   --lift: -4px;
 }
-.service-card--featured {
-  background: linear-gradient(145deg, var(--rs-primary) 0%, var(--rs-primary-dark) 100%);
-  border: none;
-  box-shadow: 0 8px 32px rgba(32,180,177,0.28);
-  color: #fff;
-}
-.service-card--featured::before { background: rgba(255,255,255,0.25); opacity: 1; }
+
 /* El kiwi de la card (72px, esquina superior derecha) no debe pisar título ni descripción */
 .service-card h3, .service-card h3 + p { padding-right: 84px; }
-.service-card--featured:hover {
-  background: linear-gradient(145deg, var(--rs-primary-dark) 0%, #107060 100%);
-  box-shadow: 0 16px 48px rgba(32,180,177,0.38);
-}
+
 @media (max-width: 767px) { .service-card { padding: 20px; } }
 
 /* === PAIN ITEM === */
 .pain-item { display: flex; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--rs-border-soft); }
 .pain-item:last-child { border-bottom: none; }
 @media (max-width: 767px) { .pain-item { gap: 12px; padding: 16px 0; } }
-
-/* === STEP ITEM === */
-.step-item { display: flex; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--rs-border-soft); }
-.step-item:last-child { border-bottom: none; }
-.step-item__number { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background-color: var(--rs-primary-text); color: #fff; font-weight: var(--weight-bold); font-size: 16px; border-radius: 50%; }
-@media (max-width: 767px) { .step-item { gap: 16px; padding: 20px 0; } .step-item__number { width: 32px; height: 32px; font-size: 14px; } }
-
-/* === DIFFERENTIATOR ITEM === */
-.differentiator-item { display: flex; gap: 16px; padding: 12px 0; }
-.differentiator-item__check { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; background-color: var(--rs-success-text); color: #fff; font-size: 13px; font-weight: var(--weight-bold); border-radius: 50%; margin-top: 2px; }
-
-/* === TESTIMONIAL CARD === */
-.testimonial-card {
-  padding: 36px;
-  background: linear-gradient(135deg, #ffffff 0%, rgba(32,180,177,0.04) 100%);
-  border-radius: 16px;
-  position: relative;
-  box-shadow: 0 4px 32px rgba(0,0,0,0.07), 0 0 0 1px rgba(32,180,177,0.1);
-}
-@media (max-width: 767px) { .testimonial-card { padding: 24px; } }
 
 /* === SECTION LAYOUT — ritmo vertical variable (Sprint B): tight 56 · base 80 · loose 120 === */
 .section-wrapper { max-width: var(--container-max); margin: 0 auto; padding: 80px 24px; }
@@ -150,22 +117,22 @@ a { color: inherit; }
 @media (max-width: 1024px) { .rs-display { font-size: 52px; } }
 @media (max-width: 767px) { .rs-display { font-size: 38px; } }
 
-/* === PRICE TAG === */
-.price-tag { display: inline-flex; align-items: center; padding: 4px 10px; background-color: rgba(32,180,177,0.1); color: var(--rs-primary-text); font-family: var(--font-mono); font-weight: var(--weight-semibold); font-size: var(--text-small); border-radius: var(--radius-sm); white-space: nowrap; }
-.price-tag--free { background-color: rgba(16,185,129,0.1); color: var(--rs-success); }
-
-/* === SCROLL REVEAL === */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.4s var(--ease-out-cubic), transform 0.4s var(--ease-out-cubic); }
-.reveal--left { transform: translateX(-24px); }
-.reveal--right { transform: translateX(24px); }
-.reveal--scale { transform: scale(0.97); }
-.reveal.visible { opacity: 1; transform: none; }
-.reveal--delay-1 { transition-delay: 0.1s; }
-.reveal--delay-2 { transition-delay: 0.2s; }
-.reveal--delay-3 { transition-delay: 0.3s; }
-/* Wipe editorial (Pain, Comparativa): el bloque se descubre de izquierda a derecha, sin fade-up */
-.reveal--wipe { opacity: 1; transform: none; clip-path: inset(0 100% 0 0); transition: clip-path 0.7s var(--ease-out-cubic); }
-.reveal--wipe.visible { clip-path: inset(0 0 0 0); }
+/* === SCROLL REVEAL ===
+   El estado oculto solo aplica cuando hay JavaScript (quien lo revela es ScrollRevealProvider).
+   Sin scripts, o en un navegador que no entienda la media query, el contenido se ve desde el inicio. */
+@media (scripting: enabled) {
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.4s var(--ease-out-cubic), transform 0.4s var(--ease-out-cubic); }
+  .reveal--left { transform: translateX(-24px); }
+  .reveal--right { transform: translateX(24px); }
+  .reveal--scale { transform: scale(0.97); }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal--delay-1 { transition-delay: 0.1s; }
+  .reveal--delay-2 { transition-delay: 0.2s; }
+  .reveal--delay-3 { transition-delay: 0.3s; }
+  /* Wipe editorial (Pain, Comparativa): el bloque se descubre de izquierda a derecha, sin fade-up */
+  .reveal--wipe { opacity: 1; transform: none; clip-path: inset(0 100% 0 0); transition: clip-path 0.7s var(--ease-out-cubic); }
+  .reveal--wipe.visible { clip-path: inset(0 0 0 0); }
+}
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .reveal--wipe { clip-path: none; } }
 
 /* === NAV HEADER === */
@@ -208,15 +175,6 @@ a { color: inherit; }
 .reveal--delay-6 { transition-delay: 0.6s; }
 
 /* Variante de entrada con blur+scale para cards */
-.reveal--blur {
-  transform: translateY(24px) scale(0.97);
-  filter: blur(8px);
-  transition:
-    opacity 0.5s var(--ease-out-cubic),
-    transform 0.5s var(--ease-out-cubic),
-    filter 0.5s var(--ease-out-cubic);
-}
-.reveal--blur.visible { filter: blur(0); }
 
 /* Barrido de luz al hover en cards */
 .service-card::after {
@@ -244,36 +202,23 @@ a { color: inherit; }
 .input-field--error { animation: inputShake 0.35s ease-in-out; }
 
 /* Checkmarks que aparecen (sin rebote: la curva de marca ya tiene el asentamiento) */
-@keyframes checkPop {
-  0%   { transform: scale(0.4); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
-}
-.differentiator-item.visible .differentiator-item__check {
-  animation: checkPop 0.45s var(--ease-out-cubic) both;
-}
 
 /* Kiwis de la sección de dolores: asoman al entrar */
 .pain-item img { transition: transform 0.6s var(--ease-out-cubic); transform: translateY(10px) rotate(-4deg); }
 .pain-item.visible img { transform: none; }
-.wa-pulse { display: inline-block; }
 
 /* Celebración de éxito en formularios */
 @keyframes successPop {
   0%   { transform: scale(0.6); opacity: 0; }
-  70%  { transform: scale(1.06); opacity: 1; }
-  100% { transform: scale(1); }
+  100% { transform: scale(1); opacity: 1; }
 }
 .success-pop { position: relative; animation: successPop 0.55s var(--ease-out-cubic) both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .service-card::after,
-  .pain-item img,
-  .differentiator-item.visible .differentiator-item__check,
-  .input-field--error,
-  .success-pop {
+  .service-card::after, .pain-item img, .input-field--error, .success-pop {
     animation: none !important;
   }
-  .reveal--blur { filter: none; }
+
 }
 
 /* ============================================================

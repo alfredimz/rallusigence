@@ -1,161 +1,243 @@
-/* === PAGE CONTAINER === */
+/* /auditoria-gratis — escena del kiwi con lupa sobre banda; el formulario al lado, siempre a la mano. */
 .page {
   background-color: var(--color-bg);
-  min-height: 100vh;
 }
 
-/* === HERO SECTION === */
+/* === HERO === */
 .hero {
-  padding: 48px 0;
-  background: linear-gradient(135deg, rgba(32,180,177,0.03) 0%, rgba(255,255,255,1) 50%, rgba(32,180,177,0.03) 100%);
+  overflow-x: clip;
 }
 
 .container {
-  max-width: 800px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 56px;
+  align-items: start;
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 24px;
-  text-align: center;
+  padding: 64px 24px 88px;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .subtitle {
-  font-size: 20px;
-  line-height: 1.6;
-  color: var(--rs-text-subtle);
+  font-size: 19px;
+  line-height: var(--leading-relaxed);
+  color: rgba(255, 255, 255, 0.92);
   margin-top: 20px;
-  margin-bottom: 40px;
+  max-width: 44ch;
 }
 
-/* === BENEFICIOS === */
+/* === BENEFICIOS: renglones cosidos === */
 .benefits {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  max-width: 500px;
-  margin: 0 auto;
+  list-style: none;
+  margin: 30px 0 0;
+  padding: 0;
+  max-width: 460px;
 }
 
 .benefit {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 16px;
+  gap: 14px;
+  min-height: 52px;
+  padding: 8px 0;
+  font-size: 17px;
   font-weight: var(--weight-medium);
-  color: var(--color-fg);
+  line-height: 1.35;
+  color: #fff;
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.32);
 }
 
+.benefit:nth-child(2) { padding-left: 22px; }
+.benefit:nth-child(3) { padding-left: 44px; }
+
 .benefitIcon {
-  color: var(--rs-primary);
+  color: var(--svc-glow);
   flex-shrink: 0;
 }
 
-/* === FORMULARIO === */
+/* === ESCENA === */
+.escena {
+  position: relative;
+  height: 250px;
+  margin-top: 36px;
+  max-width: 520px;
+}
+
+.lupa {
+  --depth: 0.5;
+  position: absolute;
+  left: -2%;
+  top: 0;
+  width: 270px;
+  height: 270px;
+  object-fit: contain;
+}
+
+.tablet {
+  --depth: 1;
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+}
+
+.nota {
+  --depth: 0.25;
+  position: absolute;
+  right: -4%;
+  top: 6px;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  color: #fff;
+  max-width: 250px;
+}
+
+.flecha {
+  flex-shrink: 0;
+  width: 78px;
+  height: auto;
+  color: #fff;
+  margin-bottom: 18px;
+}
+
+/* === FORMULARIO: tarjeta blanca sobre la banda === */
 .formSection {
-  padding: 24px 0 48px 0;
+  position: relative;
+  min-width: 0;
+}
+
+.formTag {
+  --svc: var(--svc-ink);
+  position: absolute;
+  top: -24px;
+  left: 22px;
+  z-index: 2;
+}
+
+.formSection > div {
+  max-width: none;
+  padding: 0;
+}
+
+.formSection form {
+  padding: 52px 36px 36px;
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: 0 34px 60px -28px rgba(4, 38, 34, 0.7);
+}
+
+.formSection :global(.input-label) {
+  font-size: 15px;
+  font-weight: var(--weight-semibold);
+}
+
+.formSection :global(.input-field) {
+  height: 52px;
+  border-color: #6B7280;
+}
+
+.formSection :global(.input-field:focus) {
+  border-color: var(--svc);
+  box-shadow: 0 0 0 3px rgba(15, 110, 99, 0.32);
+}
+
+.formSection :global(.input-field--error) {
+  border-color: #B91C1C;
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.16);
+}
+
+.formSection :global(.input-error) {
+  color: #B91C1C;
+}
+
+.formSection :global(.rs-btn) {
+  width: 100%;
+  white-space: normal;
 }
 
 /* === PRUEBA SOCIAL === */
-.social {
-  background-color: var(--rs-bg-soft);
-  padding: 32px 0;
-  border-top: 1px solid var(--rs-border-soft);
+.socialInner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 36px 24px;
+}
+
+.socialKiwi {
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
 }
 
 .socialText {
-  font-size: 16px;
-  color: var(--rs-text-subtle);
-  text-align: center;
-  font-weight: var(--weight-medium);
+  font-family: var(--font-informal);
+  font-size: 25px;
+  line-height: 1.3;
+  color: var(--svc-ink);
+  max-width: 44ch;
+}
+
+@media (max-width: 1024px) {
+  .container { gap: 36px; padding: 48px 20px 72px; }
+  .nota { display: none; }
+  .lupa { width: 220px; height: 220px; }
+  .escena { height: 210px; }
+  /* La tarjeta mide ~340px en tableta: menos relleno para que el botón quede en un
+     renglón y el ejemplo del campo no se corte */
+  .formSection form { padding: 50px 22px 28px; }
+  .formSection :global(.rs-btn) { padding-left: 12px; padding-right: 12px; }
+  .formSection :global(.input-field) { padding-left: 12px; padding-right: 10px; }
+  .formTag { left: 12px; }
 }
 
 /* === RESPONSIVE === */
 @media (max-width: 767px) {
-  .hero {
-    padding: 32px 0;
-  }
-
   .container {
-    padding: 0 16px;
+    grid-template-columns: 1fr;
+    gap: 52px;
+    padding: 36px 16px 56px;
   }
 
   .subtitle {
-    font-size: 18px;
-    margin-top: 16px;
-    margin-bottom: 32px;
+    font-size: 17px;
+    margin-top: 14px;
   }
 
-  .benefits {
-    text-align: left;
+  /* En móvil la escena sube junto al título para que el formulario quede cerca */
+  .copy { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .escena {
+    order: -1;
+    height: 132px;
+    margin: 0 0 14px;
   }
+  .lupa { width: 150px; height: 150px; left: 0; top: -8px; }
+  .tablet { width: 84px; height: 84px; left: auto; right: 6%; bottom: 0; }
 
-  .benefit {
-    font-size: 15px;
+  .benefits { margin-top: 20px; }
+  .benefit { font-size: var(--text-body); min-height: 48px; }
+  .benefit:nth-child(2) { padding-left: 12px; }
+  .benefit:nth-child(3) { padding-left: 24px; }
+
+  .formSection form {
+    padding: 48px 20px 24px;
+    border-radius: var(--radius-md);
+    box-shadow: 0 34px 60px -28px rgba(4, 38, 34, 0.7);
   }
+  .formTag { left: 14px; }
 
-  .formSection {
-    padding: 16px 0 32px 0;
-  }
-
-  .social {
-    padding: 24px 0;
-  }
-
-  .socialText {
-    font-size: 15px;
-  }
+  .socialInner { padding: 28px 16px; gap: 16px; }
+  .socialKiwi { width: 84px; height: 84px; }
+  .socialText { font-size: 20px; }
 }
-/* === WOW-1: la landing se "audita" en vivo === */
-.hero { position: relative; overflow: hidden; }
-.hero::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -4%;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, var(--rs-primary), transparent);
-  box-shadow: 0 0 24px 4px rgba(32,180,177,0.35);
-  opacity: 0;
-  animation: scanline 1.6s var(--ease-in-out-cubic) 0.4s forwards;
-  pointer-events: none;
-}
-@keyframes scanline {
-  0%   { top: -4%; opacity: 1; }
-  90%  { opacity: 1; }
-  100% { top: 104%; opacity: 0; }
-}
-.benefit { opacity: 0; animation: benefitIn 0.5s var(--ease-out-cubic) forwards; }
-.benefit:nth-child(1) { animation-delay: 0.6s; }
-.benefit:nth-child(2) { animation-delay: 1.0s; }
-.benefit:nth-child(3) { animation-delay: 1.4s; }
-@keyframes benefitIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: none; }
-}
-.benefitIcon { animation: iconPop 0.45s var(--ease-out-cubic) both; }
-.benefit:nth-child(1) .benefitIcon { animation-delay: 0.75s; }
-.benefit:nth-child(2) .benefitIcon { animation-delay: 1.15s; }
-.benefit:nth-child(3) .benefitIcon { animation-delay: 1.55s; }
-@keyframes iconPop {
-  0%   { transform: scale(0); }
-  70%  { transform: scale(1.3); }
-  100% { transform: scale(1); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero::after { animation: none; }
-  .benefit { animation: none; opacity: 1; }
-  .benefitIcon { animation: none; }
-}
-
-/* === WOW-3 === */
-.analista {
-  display: block;
-  margin: 0 auto 16px;
-  width: 96px;
-  height: 96px;
-  animation: analistaScan 5s ease-in-out infinite;
-}
-@keyframes analistaScan {
-  0%, 100% { transform: rotate(-4deg) translateY(0); }
-  50%      { transform: rotate(4deg) translateY(-6px); }
-}
-@media (prefers-reduced-motion: reduce) { .analista { animation: none; } }

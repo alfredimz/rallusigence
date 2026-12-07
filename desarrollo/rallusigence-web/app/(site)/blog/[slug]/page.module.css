@@ -1,13 +1,13 @@
-/* === PAGE LAYOUT === */
+/* Artículo del blog: página de lectura. Calmada, alineada a la izquierda, medida de 68ch. */
 .page {
   background-color: var(--color-bg);
   min-height: 100vh;
 }
 
 .container {
-  max-width: 800px;
+  max-width: 808px;
   margin: 0 auto;
-  padding: 48px 24px;
+  padding: 28px 24px 88px;
 }
 
 /* === BREADCRUMB === */
@@ -15,30 +15,34 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 32px;
-  font-size: var(--text-sm);
+  margin-bottom: 28px;
+  font-size: var(--text-small);
   color: var(--rs-text-subtle);
 }
 
 .breadcrumb a {
-  color: var(--rs-text-subtle);
-  text-decoration: none;
-  transition: color 0.2s var(--ease-out-cubic);
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-height: 44px;
+  min-width: 44px;
+  color: var(--rs-primary-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .breadcrumb a:hover {
-  color: var(--rs-primary);
+  color: var(--svc-ink);
 }
 
 .separator {
-  color: var(--rs-border-soft);
-  user-select: none;
+  flex-shrink: 0;
+  color: var(--rs-text-subtle);
 }
 
 .current {
-  color: var(--rs-text-primary);
-  font-weight: var(--weight-medium);
-  max-width: 200px;
+  color: var(--color-fg);
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -46,87 +50,74 @@
 
 /* === HEADER === */
 .header {
-  margin-bottom: 48px;
-  text-align: center;
-  padding-bottom: 48px;
-  border-bottom: 1px solid var(--rs-border-soft);
+  margin-bottom: 40px;
+  padding-bottom: 32px;
+  border-bottom: 2px dashed color-mix(in srgb, var(--svc) 38%, transparent);
 }
 
 .title {
-  font-size: var(--text-h1);
-  font-weight: var(--weight-bold);
-  color: var(--rs-text-primary);
-  margin-bottom: 16px;
-  line-height: 1.2;
+  max-width: 20ch;
 }
 
 .meta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 20px;
-  font-size: var(--text-sm);
-  color: var(--rs-text-subtle);
-}
-
-.date {
-  font-weight: var(--weight-medium);
-}
-
-.author {
-  font-weight: var(--weight-medium);
-  color: var(--rs-primary);
+  margin-top: 18px;
+  font-family: var(--font-informal);
+  font-size: 19px;
+  line-height: 1.3;
+  color: var(--rs-primary-text);
 }
 
 .description {
-  font-size: var(--text-lg);
-  color: var(--rs-text-secondary);
-  line-height: 1.6;
-  max-width: 600px;
-  margin: 0 auto;
+  margin-top: 16px;
+  font-size: 19px;
+  color: #4B5563;
+  line-height: var(--leading-relaxed);
+  max-width: 60ch;
 }
 
 /* === ARTICLE CONTENT === */
 .article {
-  max-width: 720px;
-  margin: 0 auto 64px auto;
+  /* 60ch de Montserrat dan unos 75 caracteres por renglón; con 68ch salían cerca de 90 */
+  max-width: 60ch;
+  margin: 0 0 64px;
   font-size: 17px;
-  line-height: 1.8;
-  color: var(--rs-text-primary);
+  line-height: 1.75;
+  color: var(--color-fg);
 }
 
-/* Typography for MDX content */
-.article h1 {
-  font-size: var(--text-h1);
+.article h1,
+.article h2 {
+  font-family: var(--font-elegant);
   font-weight: var(--weight-bold);
-  color: var(--rs-text-primary);
-  margin: 48px 0 16px 0;
+  color: var(--color-fg);
+  letter-spacing: -0.01em;
   line-height: 1.2;
 }
 
+.article h1 {
+  font-size: 36px;
+  margin: 48px 0 16px;
+}
+
 .article h2 {
-  font-size: var(--text-h2);
-  font-weight: var(--weight-semibold);
-  color: var(--rs-primary);
-  margin: 48px 0 16px 0;
-  line-height: 1.3;
+  font-size: 30px;
+  margin: 48px 0 14px;
 }
 
 .article h3 {
-  font-size: var(--text-h3);
+  font-size: 21px;
   font-weight: var(--weight-semibold);
-  color: var(--rs-text-primary);
-  margin: 32px 0 8px 0;
+  color: var(--color-fg);
+  margin: 32px 0 8px;
   line-height: 1.3;
 }
 
 .article p {
   margin-bottom: 20px;
-  color: var(--rs-text-primary);
 }
 
-.article ul, .article ol {
+.article ul,
+.article ol {
   padding-left: 24px;
   margin-bottom: 20px;
 }
@@ -136,126 +127,106 @@
   line-height: 1.7;
 }
 
-.article strong {
-  color: var(--rs-text-primary);
-  font-weight: var(--weight-semibold);
+.article li::marker {
+  color: var(--rs-primary-text);
 }
 
-.article em {
-  color: var(--rs-text-secondary);
-  font-style: italic;
+.article strong {
+  font-weight: var(--weight-semibold);
 }
 
 .article blockquote {
   margin: 24px 0;
   padding: 16px 20px;
-  border-left: 4px solid var(--rs-primary);
-  background-color: var(--rs-bg-subtle);
+  background-color: var(--svc-soft);
+  border: 2px dashed color-mix(in srgb, var(--svc) 38%, transparent);
   font-style: italic;
-  color: var(--rs-text-secondary);
+  color: #374151;
 }
 
 .article code {
-  background-color: var(--rs-bg-subtle);
+  background-color: var(--rs-bg-soft);
   padding: 2px 4px;
   border-radius: var(--radius-sm);
-  font-family: 'Courier New', monospace;
+  font-family: var(--font-mono);
   font-size: 15px;
 }
 
+/* lib/markdown pone el color del enlace en línea (turquesa claro, poco contraste): se corrige aquí */
 .article a {
-  color: var(--rs-primary);
+  color: var(--rs-primary-text) !important;
   text-decoration: underline;
-  transition: color 0.2s var(--ease-out-cubic);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
 }
 
 .article a:hover {
-  color: var(--rs-primary-dark);
+  color: var(--svc-ink) !important;
 }
 
-/* === CTA SECTION === */
+/* === CTA: caja teñida con borde cosido completo === */
 .cta {
-  background: linear-gradient(135deg, var(--rs-primary), var(--rs-primary-dark));
-  border-radius: var(--radius-lg);
-  padding: 48px;
-  text-align: center;
-  margin-bottom: 48px;
-}
-
-.ctaContent {
-  color: var(--color-white);
+  max-width: 60ch;
+  padding: 32px;
+  margin-bottom: 32px;
+  background-color: var(--svc-soft);
+  border: 2px dashed color-mix(in srgb, var(--svc) 45%, transparent);
 }
 
 .ctaContent h3 {
-  font-size: var(--text-h3);
-  font-weight: var(--weight-semibold);
-  margin-bottom: 16px;
-  color: var(--color-white);
+  font-family: var(--font-elegant);
+  font-size: 26px;
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  color: var(--color-fg);
+  margin-bottom: 10px;
 }
 
 .ctaContent p {
-  font-size: var(--text-lg);
-  margin-bottom: 24px;
-  color: var(--color-white);
-  opacity: 0.9;
-  line-height: 1.6;
+  font-size: var(--text-body);
+  line-height: var(--leading-relaxed);
+  color: #374151;
+  margin-bottom: 22px;
+  max-width: 52ch;
 }
 
 .ctaBtn {
-  background: #fff;
-  color: var(--rs-primary-text);
-  border: 1.5px solid #fff;
-}
-
-.ctaBtn:hover {
-  background: rgba(255, 255, 255, 0.9);
-  color: var(--rs-primary-dark);
+  max-width: 100%;
 }
 
 /* === BACK NAVIGATION === */
-.backNav {
-  text-align: center;
-}
-
 .backLink {
-  color: var(--rs-text-subtle);
-  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--rs-primary-text);
   font-weight: var(--weight-medium);
-  transition: color 0.2s var(--ease-out-cubic);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .backLink:hover {
-  color: var(--rs-primary);
+  color: var(--svc-ink);
 }
 
 /* === RESPONSIVE === */
 @media (max-width: 767px) {
   .container {
-    padding: 32px 16px;
+    padding: 16px 16px 64px;
+  }
+
+  .breadcrumb {
+    margin-bottom: 16px;
   }
 
   .header {
-    margin-bottom: 32px;
-    padding-bottom: 32px;
-    text-align: left;
-  }
-
-  .title {
-    font-size: 28px;
-    text-align: left;
-  }
-
-  .meta {
-    justify-content: flex-start;
+    margin-bottom: 28px;
+    padding-bottom: 24px;
   }
 
   .description {
-    text-align: left;
-    font-size: var(--text-base);
-  }
-
-  .current {
-    max-width: 150px;
+    font-size: 17px;
   }
 
   .article {
@@ -268,36 +239,27 @@
   }
 
   .article h2 {
-    font-size: 22px;
-    margin: 32px 0 12px 0;
+    font-size: 24px;
+    margin: 36px 0 12px;
   }
 
   .article h3 {
-    font-size: var(--text-lg);
-    margin: 24px 0 8px 0;
+    font-size: 18px;
+    margin: 24px 0 8px;
   }
 
   .cta {
-    padding: 32px 20px;
+    padding: 24px 18px;
   }
 
   .ctaContent h3 {
-    font-size: var(--text-lg);
+    font-size: 22px;
   }
 
-  .ctaContent p {
-    font-size: var(--text-base);
-  }
-
-  .breadcrumb {
-    margin-bottom: 24px;
-  }
-}
-
-/* === ACCESSIBILITY === */
-@media (prefers-reduced-motion: reduce) {
-  .breadcrumb a,
-  .backLink {
-    transition: none;
+  .ctaBtn:global(.rs-btn) {
+    width: 100%;
+    height: auto;
+    min-height: 56px;
+    white-space: normal;
   }
 }

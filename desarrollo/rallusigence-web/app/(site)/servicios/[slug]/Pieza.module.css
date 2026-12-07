@@ -1,0 +1,545 @@
+/* La pieza única de cada servicio. Cinco dibujos distintos sobre el mismo sistema. */
+
+.primero > :global(.section-wrapper) {
+  padding-top: 132px;
+}
+
+.titulo {
+  max-width: 20ch;
+  margin-top: 10px;
+}
+
+.intro {
+  margin-top: 14px;
+  max-width: 52ch;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--color-fg);
+}
+
+.introClaro { color: rgba(255, 255, 255, 0.92); }
+
+/* ============ DISEÑO WEB: los cuatro oficios ============ */
+.oficiosLista {
+  list-style: none;
+  margin: 56px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 36px;
+}
+
+.oficio {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 26px;
+  align-items: center;
+}
+
+.oficio:nth-child(1) { grid-column: 1 / span 6; }
+.oficio:nth-child(2) { grid-column: 7 / span 6; margin-top: 84px; }
+.oficio:nth-child(3) { grid-column: 1 / span 6; padding-left: 12%; }
+.oficio:nth-child(4) { grid-column: 7 / span 6; margin-top: 64px; }
+.oficio:nth-child(even) .oficioFigura { order: 2; }
+
+.oficioKiwi {
+  display: block;
+  object-fit: contain;
+}
+.oficio:nth-child(1) .oficioKiwi { width: 190px; height: 150px; }
+.oficio:nth-child(2) .oficioKiwi { width: 150px; height: 130px; }
+.oficio:nth-child(3) .oficioKiwi { width: 120px; height: 200px; }
+.oficio:nth-child(4) .oficioKiwi { width: 200px; height: 200px; }
+
+.oficioNombre {
+  color: var(--svc);
+  font-size: 50px;
+  margin: 0 0 8px;
+}
+.oficio:nth-child(2) .oficioNombre { font-size: 42px; }
+.oficio:nth-child(4) .oficioNombre { font-size: 56px; }
+
+.oficioHace {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-fg);
+  max-width: 34ch;
+}
+
+.oficioVentajas {
+  margin-top: 8px;
+  color: var(--svc);
+  max-width: 32ch;
+}
+
+.oficioFlecha {
+  position: absolute;
+  pointer-events: none;
+  height: auto;
+}
+.oficio:nth-child(1) .oficioFlecha { width: 116px; right: 2%; bottom: -44px; }
+.oficio:nth-child(2) .oficioFlecha { width: 50px; left: 22%; bottom: -92px; rotate: 48deg; }
+.oficio:nth-child(3) .oficioFlecha { width: 120px; right: -4%; bottom: -30px; }
+
+/* ============ SEO: trabajo histórico ============ */
+.histGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.aviso {
+  margin-top: 20px;
+  display: inline-block;
+  padding: 10px 16px;
+  border: 2px dashed var(--svc);
+  color: var(--svc-ink);
+  background: var(--svc-soft);
+  max-width: 36ch;
+  rotate: -1deg;
+}
+
+.busquedas {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.busqueda {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.busqueda:nth-child(1) { margin-left: 4%; font-size: 24px; }
+.busqueda:nth-child(2) { margin-left: 22%; font-size: 19px; }
+.busqueda:nth-child(3) { margin-left: 0; font-size: 21px; }
+.busqueda:nth-child(4) { margin-left: 32%; font-size: 18px; }
+
+.barra {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0.6em 1.2em 0.6em 0.9em;
+  background: #fff;
+  border: 2px solid var(--svc);
+  border-radius: 999px;
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  color: var(--color-fg);
+  box-shadow: 0 14px 22px -18px rgba(0, 0, 0, 0.45);
+}
+.barra svg { flex-shrink: 0; color: var(--svc); }
+
+.cliente {
+  margin-left: 26px;
+  color: var(--svc);
+}
+
+.clases {
+  margin-top: 88px;
+}
+
+.clasesTitulo {
+  color: var(--color-fg);
+  font-size: 46px;
+}
+
+.clasesLista {
+  margin: 20px 0 0;
+}
+
+.clase {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  column-gap: 32px;
+  align-items: center;
+  padding: 18px 0;
+  border-top: 2px dashed color-mix(in srgb, var(--svc) 35%, transparent);
+}
+.clase:nth-child(2) { margin-left: 6%; }
+.clase:nth-child(3) { margin-left: 12%; }
+
+.clase dt {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--svc);
+}
+
+.clase dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--color-fg);
+  max-width: 58ch;
+}
+
+/* ============ TIENDA ONLINE: la ruta del pedido ============ */
+.paradas {
+  list-style: none;
+  margin: 52px 0 0;
+  padding: 0 0 20px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 44px;
+  align-items: start;
+}
+
+.parada { position: relative; }
+.parada:nth-child(2) { margin-top: 76px; }
+.parada:nth-child(3) { margin-top: 12px; }
+.parada:nth-child(4) { margin-top: 96px; }
+
+.paradaFigura {
+  display: flex;
+  align-items: flex-end;
+  height: 136px;
+}
+
+.paradaKiwi {
+  width: 124px;
+  height: 124px;
+  object-fit: contain;
+  object-position: left bottom;
+  margin-left: -20px;
+  position: relative;
+}
+.parada:nth-child(even) .paradaKiwi { width: 136px; height: 136px; }
+
+.paradaRotulo {
+  margin: 28px 0 6px;
+  color: var(--svc);
+}
+
+.paradaTexto {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--color-fg);
+  max-width: 27ch;
+}
+
+.paradaFlecha {
+  position: absolute;
+  pointer-events: none;
+  width: 84px;
+  height: auto;
+  right: -44px;
+  top: 52px;
+}
+.parada:nth-child(2) .paradaFlecha { top: 30px; }
+
+/* ============ ANUNCIOS: dónde sale el anuncio ============ */
+.vitrinas {
+  position: relative;
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 6.4fr) minmax(0, 5.6fr);
+  column-gap: 72px;
+  align-items: start;
+}
+
+.vitrina { margin: 0; }
+
+.vitrina figcaption { margin-top: 22px; }
+.vitrina figcaption p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--color-fg);
+  max-width: 40ch;
+}
+
+.vitrinaRotulo {
+  color: var(--svc);
+  margin: 0 0 6px;
+}
+
+.vitrinaRed {
+  margin-top: 64px;
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  column-gap: 26px;
+  align-items: center;
+}
+.vitrinaRed figcaption { margin-top: 0; }
+
+.vitrinaFlecha {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 104px;
+  height: auto;
+  pointer-events: none;
+}
+
+.pantalla {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  padding: 24px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 30px 44px -30px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+.pantalla .barra { align-self: flex-start; font-size: 17px; box-shadow: none; }
+
+.resultado {
+  display: grid;
+  gap: 9px;
+  padding: 0 4px;
+}
+.resultado i,
+.post i {
+  display: block;
+  height: 9px;
+  border-radius: 5px;
+  background: #E3E6EA;
+}
+.resultado i:nth-of-type(1) { width: 44%; }
+.resultado i:nth-of-type(2) { width: 84%; }
+.resultado i:nth-of-type(3) { width: 62%; }
+
+.resultadoAnuncio {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: center;
+  padding: 16px;
+  background: var(--svc-soft);
+  border: 2px dashed var(--svc);
+  border-radius: 10px;
+}
+.resultadoAnuncio strong { font-size: 18px; color: var(--svc-ink); }
+.resultadoAnuncio i { grid-column: 1 / -1; background: color-mix(in srgb, var(--svc) 22%, #fff); }
+
+.marca {
+  justify-self: start;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--svc);
+  color: #fff;
+  font-size: 12px;
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+}
+
+.telefono {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+  background: #1d1d1f;
+  border-radius: 26px;
+  box-shadow: 0 30px 44px -26px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.post {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 6px 10px;
+  align-items: center;
+  padding: 12px;
+  background: #fff;
+}
+.post:first-child { border-radius: 17px 17px 0 0; }
+.post:last-child { border-radius: 0 0 17px 17px; }
+.post i { grid-column: 2; }
+.post i:nth-of-type(1) { width: 60%; }
+.post i:nth-of-type(2) { width: 88%; }
+
+.avatar {
+  grid-row: span 2;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #E3E6EA;
+}
+
+.postAnuncio .avatar { background: var(--svc); }
+.postAnuncio strong { font-size: 13px; line-height: 1.2; color: var(--color-fg); }
+
+.postImagen {
+  grid-column: 1 / -1;
+  display: grid;
+  place-items: center;
+  height: 128px;
+  margin-top: 4px;
+  background: var(--svc-soft);
+  border-radius: 8px;
+}
+.postImagen img { width: 104px; height: 104px; object-fit: contain; }
+
+.notaCosida {
+  max-width: 600px;
+  margin: 52px 0 0 auto;
+  padding: 20px 24px;
+  background: #fff;
+  border: 2px dashed var(--svc);
+  rotate: 0.8deg;
+}
+
+.notaTexto {
+  color: var(--svc-ink);
+  font-size: 21px;
+}
+
+/* ============ AUTOMATIZACIÓN: la cadena en escalera ============ */
+.cadena :global(.section-wrapper) {
+  padding-bottom: 88px;
+}
+
+.cadenaEscena {
+  position: relative;
+  margin-top: 40px;
+}
+
+.eslabones {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: 20px;
+  align-items: start;
+}
+
+.eslabon { position: relative; }
+.eslabon:nth-child(2) { margin-top: 60px; }
+.eslabon:nth-child(3) { margin-top: 120px; }
+.eslabon:nth-child(4) { margin-top: 180px; }
+.eslabon:nth-child(5) { margin-top: 240px; }
+
+.eslabon p {
+  margin-top: 16px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: #fff;
+  max-width: 20ch;
+}
+
+.eslabonFlecha {
+  position: absolute;
+  width: 70px;
+  height: auto;
+  right: 0;
+  top: 16px;
+  color: var(--svc-glow);
+  pointer-events: none;
+}
+
+/* La flecha se dibuja a la mitad de su tamaño: el trazo se engruesa para que
+   conserve los 2.5px del sistema y se lea sobre la banda. */
+.cadena .eslabonFlecha path { stroke-width: 5; }
+.cadena .eslabonFlecha :global(.rs-arrow__trazo) { stroke-dasharray: 3 13; }
+
+.cadenaNota {
+  position: absolute;
+  top: 0;
+  right: 0;
+  max-width: 24ch;
+  padding: 14px 18px;
+  border: 2px dashed rgba(255, 255, 255, 0.7);
+  color: #fff;
+  rotate: 1.2deg;
+}
+
+.cadenaKiwi {
+  position: absolute;
+  left: 4%;
+  bottom: -44px;
+  width: 190px;
+  height: 190px;
+  object-fit: contain;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1024px) {
+  .oficiosLista { row-gap: 48px; }
+  .oficio:nth-child(odd) { grid-column: 1 / span 9; margin-top: 0; padding-left: 0; }
+  .oficio:nth-child(even) { grid-column: 4 / span 9; margin-top: 0; }
+  .oficioFlecha, .paradaFlecha, .vitrinaFlecha { display: none; }
+
+  .histGrid { grid-template-columns: 1fr; gap: 36px; }
+  .clase { grid-template-columns: 280px minmax(0, 1fr); }
+  .clase:nth-child(2), .clase:nth-child(3) { margin-left: 0; }
+
+  .paradas { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 44px; }
+  .parada:nth-child(3) { margin-top: 0; }
+  .parada:nth-child(4) { margin-top: 76px; }
+
+  .vitrinas { grid-template-columns: 1fr; row-gap: 48px; }
+  .vitrinaRed { margin-top: 0; }
+
+  .eslabones { grid-template-columns: 1fr; row-gap: 46px; max-width: 520px; }
+  .eslabon:nth-child(n) { margin-top: 0; }
+  .eslabon:nth-child(even) { margin-left: 34%; }
+  .eslabon p { max-width: 26ch; }
+  .eslabonFlecha { top: auto; bottom: -44px; right: auto; left: 44%; width: 52px; rotate: 38deg; }
+  .eslabon:nth-child(even) .eslabonFlecha { left: -18%; scale: -1 1; rotate: -38deg; }
+  .cadenaNota { position: static; margin-top: 48px; max-width: 34ch; }
+  .cadenaKiwi { left: auto; right: 0; bottom: auto; top: -28px; width: 150px; height: 150px; }
+}
+
+@media (max-width: 767px) {
+  .primero > :global(.section-wrapper) { padding-top: 104px; }
+  .oficios > :global(.section-wrapper),
+  .historial > :global(.section-wrapper),
+  .ruta > :global(.section-wrapper),
+  .escaparates > :global(.section-wrapper),
+  .cadena > :global(.section-wrapper) { padding-top: 64px; }
+  .primero.primero > :global(.section-wrapper) { padding-top: 104px; }
+  .intro { font-size: 16px; }
+
+  .oficiosLista { display: flex; flex-direction: column; gap: 44px; margin-top: 40px; }
+  .oficio { grid-template-columns: 1fr; row-gap: 12px; justify-items: start; }
+  /* alterna de lado la figura; el texto corrido siempre a la izquierda */
+  .oficio:nth-child(even) .oficioFigura { order: 0; justify-self: end; }
+  .oficio:nth-child(1) .oficioKiwi { width: 150px; height: 118px; }
+  .oficio:nth-child(2) .oficioKiwi { width: 124px; height: 108px; }
+  .oficio:nth-child(3) .oficioKiwi { width: 86px; height: 150px; }
+  .oficio:nth-child(4) .oficioKiwi { width: 150px; height: 150px; }
+  .oficio:nth-child(n) .oficioNombre { font-size: 42px; }
+
+  .busquedas { gap: 22px; }
+  .busqueda:nth-child(1) { margin-left: 0; font-size: 18px; }
+  .busqueda:nth-child(2) { margin-left: 0; font-size: 15.5px; align-items: flex-end; }
+  .busqueda:nth-child(3) { margin-left: 0; font-size: 17px; }
+  .busqueda:nth-child(4) { margin-left: 0; font-size: 16px; align-items: flex-end; }
+  .busqueda:nth-child(even) .cliente { margin-left: 0; margin-right: 22px; }
+  .barra { gap: 9px; }
+  .clases { margin-top: 56px; }
+  .clasesTitulo { font-size: 38px; }
+  .clase { grid-template-columns: 1fr; row-gap: 10px; }
+
+  .paradas { grid-template-columns: 1fr; row-gap: 40px; margin-top: 36px; }
+  .parada:nth-child(n) { margin-top: 0; }
+  /* alterna de lado la figura; el texto corrido siempre a la izquierda */
+  .parada:nth-child(even) .paradaFigura { flex-direction: row-reverse; }
+  .parada:nth-child(even) .paradaKiwi { margin-left: 0; margin-right: -18px; object-position: right bottom; }
+  .paradaFigura { height: auto; }
+  .paradaFigura :global(.rs-num) { --size: 64px !important; }
+  .paradaKiwi, .parada:nth-child(even) .paradaKiwi { width: 108px; height: 108px; }
+  .paradaRotulo { margin-top: 20px; }
+
+  .vitrinas { margin-top: 36px; }
+  .pantalla { padding: 16px; gap: 14px; }
+  .pantalla .barra { font-size: 15px; }
+  .vitrinaRed { grid-template-columns: 1fr; row-gap: 20px; }
+  .telefono { width: 220px; margin-left: auto; }
+  .notaCosida { margin-top: 40px; padding: 16px 18px; rotate: 0.5deg; }
+  .notaTexto { font-size: 18px; }
+
+  .eslabon:nth-child(even) { margin-left: 30%; }
+  .cadenaKiwi { width: 112px; height: 112px; top: -34px; }
+}
+
+/* Aire antes de la costura siguiente */
+.oficios > :global(.section-wrapper) { padding-bottom: 112px; }
+@media (max-width: 767px) { .oficios > :global(.section-wrapper) { padding-bottom: 72px; } }

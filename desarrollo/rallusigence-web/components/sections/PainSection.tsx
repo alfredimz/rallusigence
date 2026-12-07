@@ -26,7 +26,6 @@ export default function PainSection() {
       <div className="section-wrapper">
         <div className={styles.layout}>
           <div className={styles.titleWrap}>
-            <p className={`${styles.eyebrow} reveal`}>El problema</p>
             <h2 id="problema-title" className="rs-h2 reveal reveal--wipe">
               Cada día sin sitio web es un cliente que se fue con la competencia
             </h2>

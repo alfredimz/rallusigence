@@ -1,5 +1,5 @@
-// Casos de portafolio reales de la agencia, a través de sus 3 eras
-// (KIWINET 2015-2019 · APTERYNET 2019-2023 · Rallusigence 2026-).
+// Casos de portafolio reales de la agencia, a través de sus 3 nombres
+// (Kiwinet desde 2015, Apterynet desde 2017, Rallusigence desde 2026).
 // Fuentes: KIWINET/diseños/KiwiPortafolio/Curriculum_2019.pdf,
 // REGISTRO-AGENCIA.md, PROJECTS.md (origen de las 18 plantillas comerciales).
 // Orden: primero el caso con sitio vigente (nuestra versión), después el resto (históricos).
@@ -19,6 +19,10 @@ export interface Caso {
   imagenMobile: string
   testimonioId?: string
   enLinea: boolean
+  // Estante de la línea de tiempo de /portafolio. Solo se asigna una era concreta cuando hay
+  // un dato que la respalde (fechas de la relación, sitio vigente, base de una demo actual);
+  // el resto va en 'dos-nombres' (sitios de 2016 a 2024, sin año exacto documentado).
+  estante: 'kiwinet' | 'dos-nombres' | 'hoy'
 }
 
 export const CASOS: Caso[] = [
@@ -35,7 +39,8 @@ export const CASOS: Caso[] = [
     imagen: '/portafolio/casos/seprimex.webp',
     imagenMobile: '/portafolio/casos/seprimex-mobile.webp',
     testimonioId: 'anita-seprimex',
-    enLinea: false
+    enLinea: false,
+    estante: 'dos-nombres'
   },
   {
     slug: 'impresiones-a-color',
@@ -50,7 +55,8 @@ export const CASOS: Caso[] = [
     tipo: 'sitio',
     imagen: '/portafolio/casos/impresiones-a-color.webp',
     imagenMobile: '/portafolio/casos/impresiones-a-color-mobile.webp',
-    enLinea: false
+    enLinea: false,
+    estante: 'dos-nombres'
   },
   {
     slug: 'creativos-espacios',
@@ -66,7 +72,8 @@ export const CASOS: Caso[] = [
     tipo: 'sitio',
     imagen: '/portafolio/casos/creativos-espacios.webp',
     imagenMobile: '/portafolio/casos/creativos-espacios-mobile.webp',
-    enLinea: true
+    enLinea: true,
+    estante: 'hoy'
   },
   {
     slug: 'transportes-montes',
@@ -79,7 +86,8 @@ export const CASOS: Caso[] = [
     tipo: 'sitio',
     imagen: '/portafolio/casos/transportes-montes.webp',
     imagenMobile: '/portafolio/casos/transportes-montes-mobile.webp',
-    enLinea: false
+    enLinea: false,
+    estante: 'dos-nombres'
   },
   {
     slug: 'steamcleaning',
@@ -95,7 +103,8 @@ export const CASOS: Caso[] = [
     imagen: '/portafolio/casos/steamcleaning.webp',
     imagenMobile: '/portafolio/casos/steamcleaning-mobile.webp',
     testimonioId: 'alan-steamcleaning',
-    enLinea: false
+    enLinea: false,
+    estante: 'kiwinet'
   },
   {
     slug: 'digital-print',
@@ -111,7 +120,8 @@ export const CASOS: Caso[] = [
     imagen: '/portafolio/casos/digital-print.webp',
     imagenMobile: '/portafolio/casos/digital-print-mobile.webp',
     testimonioId: 'oskar-digitalprint',
-    enLinea: false
+    enLinea: false,
+    estante: 'dos-nombres'
   },
   {
     slug: 'solfog',
@@ -127,7 +137,8 @@ export const CASOS: Caso[] = [
     imagen: '/portafolio/casos/solfog.webp',
     imagenMobile: '/portafolio/casos/solfog-mobile.webp',
     testimonioId: 'pio-solfog',
-    enLinea: false
+    enLinea: false,
+    estante: 'dos-nombres'
   },
   {
     slug: 'liquen',
@@ -142,7 +153,8 @@ export const CASOS: Caso[] = [
     imagen: '/portafolio/casos/liquen.webp',
     imagenMobile: '/portafolio/casos/liquen-mobile.webp',
     testimonioId: 'sergio-liquen',
-    enLinea: false
+    enLinea: false,
+    estante: 'dos-nombres'
   },
   {
     slug: 'mci',
@@ -156,7 +168,8 @@ export const CASOS: Caso[] = [
     imagen: '/portafolio/casos/mci.webp',
     imagenMobile: '/portafolio/casos/mci-mobile.webp',
     testimonioId: 'hugo-mci',
-    enLinea: false
+    enLinea: false,
+    estante: 'dos-nombres'
   },
   {
     slug: 'acacnx',
@@ -170,7 +183,8 @@ export const CASOS: Caso[] = [
     imagen: '/portafolio/casos/acacnx.webp',
     imagenMobile: '/portafolio/casos/acacnx-mobile.webp',
     testimonioId: 'mary-acacnx',
-    enLinea: false
+    enLinea: false,
+    estante: 'dos-nombres'
   },
   {
     slug: 'sactei',
@@ -186,7 +200,8 @@ export const CASOS: Caso[] = [
     imagen: '/portafolio/casos/sactei.webp',
     imagenMobile: '/portafolio/casos/sactei-mobile.webp',
     testimonioId: 'elsa-sactei',
-    enLinea: false
+    enLinea: false,
+    estante: 'dos-nombres'
   },
   {
     slug: 'mascontadores',
@@ -199,7 +214,8 @@ export const CASOS: Caso[] = [
     tipo: 'sitio',
     imagen: '/portafolio/casos/mascontadores.webp',
     imagenMobile: '/portafolio/casos/mascontadores-mobile.webp',
-    enLinea: false
+    enLinea: false,
+    estante: 'hoy'
   }
 ]
 

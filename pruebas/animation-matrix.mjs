@@ -72,13 +72,9 @@ function assert(name, cond, detail) {
   const h1Op = await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('h1')).opacity))
   assert('hero: título visible tras entrada', h1Op === 1, `opacity=${h1Op}`)
 
-  // Shader WebGL montado en idle
-  await page.waitForTimeout(2200)
-  const shader = await page.evaluate(() => {
-    const c = document.querySelector('[class*="imagePlaceholder"] canvas')
-    return c ? { op: parseFloat(getComputedStyle(c).opacity), w: c.width } : null
-  })
-  assert('hero: shader WebGL activo', shader && shader.op > 0.5 && shader.w > 0, JSON.stringify(shader))
+  // Escena por capas del hero (rediseño 2026-11): sustituye al shader WebGL, eliminado en el Sprint B
+  const capas = await page.evaluate(() => document.querySelectorAll('#inicio .rs-scene .rs-layer').length)
+  assert('hero: escena por capas montada', capas >= 4, `capas=${capas}`)
   await page.close()
 }
 
@@ -89,28 +85,23 @@ function assert(name, cond, detail) {
   await page.evaluate(() => document.querySelector('#como-funciona').scrollIntoView({ block: 'start' }))
   await page.waitForTimeout(400)
   const files = []
-  let sawActive = false
   for (let i = 0; i < 8; i++) {
     await page.mouse.wheel(0, 140)
     await page.waitForTimeout(180)
     const f = path.join(DIR, `_proc_${i}.png`)
     await page.screenshot({ path: f, clip: { x: 0, y: 80, width: 1280, height: 640 } })
     files.push(f)
-    if (!sawActive) {
-      sawActive = await page.evaluate(() => !!document.querySelector('.step-item[class*="active"]'))
-    }
   }
   await filmstrip('02-proceso-scroll', files, 4)
 
-  const scaleY = await page.evaluate(() => {
-    const el = document.querySelector('[class*="connectorFill"]')
-    if (!el) return -1
-    const m = new DOMMatrix(getComputedStyle(el).transform)
-    return m.d // scaleY
+  // Proceso como infografía (rediseño 2026-11): 4 pasos numerados, 3 flechas punteadas y capas que se desplazan
+  const proc = await page.evaluate(() => {
+    const sec = document.querySelector('#como-funciona')
+    return { nums: sec.querySelectorAll('.rs-num').length, flechas: sec.querySelectorAll('.rs-arrow').length, capas: sec.querySelectorAll('.rs-layer').length }
   })
-  assert('proceso: línea dibujada con el scroll', scaleY > 0.3, `scaleY=${scaleY?.toFixed?.(2)}`)
-
-  assert('proceso: hubo paso activo iluminado durante el scroll', sawActive)
+  assert('proceso: 4 pasos numerados', proc.nums === 4, JSON.stringify(proc))
+  assert('proceso: flechas punteadas entre pasos', proc.flechas === 3, JSON.stringify(proc))
+  assert('proceso: figuras como capas de la escena', proc.capas === 4, JSON.stringify(proc))
   await page.close()
 }
 

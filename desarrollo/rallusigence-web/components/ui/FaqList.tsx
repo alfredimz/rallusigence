@@ -1,3 +1,4 @@
+import { Plus } from 'lucide-react'
 import type { Faq } from '@/lib/content/faqs'
 import styles from './FaqList.module.css'
 
@@ -23,7 +24,10 @@ export default function FaqList({ faqs }: FaqListProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {faqs.map((f, i) => (
         <details key={f.id} className={`${styles.item} reveal reveal--delay-${(i % 3) + 1}`}>
-          <summary className={styles.question}>{f.q}</summary>
+          <summary className={styles.question}>
+            <span>{f.q}</span>
+            <Plus size={22} strokeWidth={2} aria-hidden="true" className={styles.mas} />
+          </summary>
           <p className={styles.answer}>{f.a}</p>
         </details>
       ))}

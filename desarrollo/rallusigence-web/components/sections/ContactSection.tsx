@@ -15,7 +15,8 @@ export default function ContactSection() {
   })
 
   return (
-    <section id="contacto" aria-labelledby="contacto-title" className={styles.section}>
+    <section id="contacto" aria-labelledby="contacto-title" className={`${styles.section} rs-band rs-seam`}>
+      <span className="rs-tag rs-tag--claro rs-tag--seam" aria-hidden="true">Auditoría gratis</span>
       <div className="section-wrapper section-wrapper--loose">
         <div className={styles.inner}>
           {/* Texto izquierda */}
@@ -26,18 +27,15 @@ export default function ContactSection() {
             <p className={`${styles.subtitle} reveal reveal--delay-1`}>
               Elige tu paquete, escríbenos, y en 3 días tu negocio ya aparece en Google.
             </p>
-            <div className={`${styles.alt} reveal reveal--delay-2`}>
-              <p>O contáctanos directo:</p>
-              <a
-                href={waLink()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.waLink}
-                onClick={() => trackWhatsAppClick('contacto')}
-              >
-                WhatsApp
-              </a>
-            </div>
+            <a
+              href={waLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`rs-btn rs-btn--ghost rs-btn--lg reveal reveal--delay-2 ${styles.waBtn}`}
+              onClick={() => trackWhatsAppClick('contacto')}
+            >
+              Escríbenos por WhatsApp
+            </a>
           </div>
 
           {/* Form card derecha */}
@@ -47,8 +45,8 @@ export default function ContactSection() {
               alt=""
               aria-hidden="true"
               className={styles.cartero}
-              width={80}
-              height={80}
+              width={150}
+              height={150}
               loading="lazy"
             />
           <div className={`form-card reveal reveal--delay-1 ${styles.formCard}`}>
@@ -56,7 +54,7 @@ export default function ContactSection() {
               <div className={`${styles.successMessage} success-pop`}>
                 <ConfettiBurst />
                 <img src="/assets/kiwis/kiwi-sorpresa.svg" alt="" aria-hidden="true" width={120} height={120} className={styles.successKiwi} />
-                <h3>Solicitud enviada ✓</h3>
+                <h3>Solicitud enviada</h3>
                 <p>Te contactamos en 24 horas</p>
               </div>
             ) : (

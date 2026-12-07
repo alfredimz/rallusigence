@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Demo } from '@/lib/content/demos'
 import { getPaquete } from '@/lib/content/paquetes'
 import WhatsAppCta from '@/components/ui/WhatsAppCta'
+import DemoVer from '@/components/ui/DemoVer'
 import styles from './DemoCard.module.css'
 
 interface DemoCardProps {
@@ -14,6 +15,9 @@ interface DemoCardProps {
 
 // Card de demo por giro. Captura desktop como imagen principal; en hover/focus
 // (solo pointer fino) aparece la captura móvil como "teléfono" a la derecha.
+// Si la caja de la captura queda angosta (tarjeta acostada), el CSS muestra solo la captura móvil, entera.
+// La orientación (vertical u horizontal) la decide el contenedor con las variables
+// --demo-dir y --demo-media (ver DemoGrid.module.css); por defecto es vertical.
 export default function DemoCard({ demo, compact = false, eager = false }: DemoCardProps) {
   const paquete = getPaquete(demo.paqueteSugerido)
   const headingId = `demo-${demo.slug}-title`
@@ -44,15 +48,18 @@ export default function DemoCard({ demo, compact = false, eager = false }: DemoC
           decoding="async"
           className={styles.phone}
         />
+        <DemoVer demo={demo} />
       </div>
 
       <div className={styles.body}>
-        <p className={styles.giro}>{demo.giro}</p>
         <h3 id={headingId} className={styles.name}>{demo.nombre}</h3>
+        <p className={styles.giro}>{demo.giro}</p>
         {!compact && (
-          <p className={styles.destacados}>
-            {demo.destacados.join(' · ')}.
-          </p>
+          <ul className={styles.destacados}>
+            {demo.destacados.map((d) => (
+              <li key={d}>{d}</li>
+            ))}
+          </ul>
         )}
         <div className={styles.footer}>
           <Link

@@ -1,0 +1,174 @@
+/* ============================================================
+   TALLER DEL KIWI — piezas del rediseño creativo (2026-11)
+   Heredadas de los sitios Apterynet v2 de la agencia: bandas con trama,
+   etiquetas cosidas, números grandes, rótulos manuscritos y escenas
+   por capas. Todas leen el color del servicio activo (--svc).
+   ============================================================ */
+
+:root {
+  /* Color del "servicio" activo. Por defecto, el turquesa profundo de marca. */
+  --svc:       var(--rs-primary-text);
+  --svc-soft:  #E6F5F4;
+  --svc-ink:   #0A4A43;
+  --svc-glow:  #7DE8E6;
+
+  /* Trama de chevrones (la de los sitios de 2018), tono sobre tono */
+  --trama-clara: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='44'%3E%3Cpath d='M0 0l28 15L56 0v13L28 28 0 13z' fill='%23fff' fill-opacity='.07'/%3E%3C/svg%3E");
+  --trama-oscura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='44'%3E%3Cpath d='M0 0l28 15L56 0v13L28 28 0 13z' fill='%23083b36' fill-opacity='.05'/%3E%3C/svg%3E");
+}
+
+/* Un color profundo por servicio (todos ≥ 4.5:1 con blanco) */
+[data-svc="diseno-web"]     { --svc: #0F6E63; --svc-soft: #E6F5F4; --svc-ink: #0A4A43; --svc-glow: #7DE8E6; }
+[data-svc="seo"]            { --svc: #1E5F90; --svc-soft: #E7F0F8; --svc-ink: #143F60; --svc-glow: #9FD0F2; }
+[data-svc="tienda-online"]  { --svc: #B2401F; --svc-soft: #FBEDE7; --svc-ink: #7A2B14; --svc-glow: #FFC2A8; }
+[data-svc="anuncios"]       { --svc: #A8404A; --svc-soft: #FAEBEC; --svc-ink: #712A31; --svc-glow: #FFC4C9; }
+[data-svc="automatizacion"] { --svc: #2B378C; --svc-soft: #EAECF8; --svc-ink: #1C2460; --svc-glow: #B9C2FF; }
+
+/* === BANDA CON TRAMA ======================================== */
+.rs-band {
+  position: relative;
+  background-color: var(--svc);
+  background-image: var(--trama-clara);
+  color: #fff;
+}
+.rs-band .rs-h1, .rs-band .rs-h2, .rs-band .rs-h3, .rs-band .rs-display { color: #fff; }
+.rs-band .rs-display em { color: var(--svc-glow); }
+.rs-band--soft {
+  background-color: var(--svc-soft);
+  background-image: var(--trama-oscura);
+  color: var(--color-fg);
+}
+.rs-band.rs-band--soft .rs-h1, .rs-band.rs-band--soft .rs-h2, .rs-band.rs-band--soft .rs-h3, .rs-band.rs-band--soft .rs-display { color: var(--color-fg); }
+.rs-band.rs-band--soft .rs-display em { color: var(--svc); }
+
+/* === ETIQUETA COSIDA ======================================== */
+.rs-tag {
+  position: relative;
+  display: inline-block;
+  padding: 13px 30px 12px;
+  background: var(--svc);
+  color: #fff;
+  font-family: var(--font-informal);
+  font-weight: 400;
+  font-size: 27px;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  rotate: -2deg;
+  box-shadow: 0 10px 18px -12px rgba(8, 59, 54, 0.55);
+}
+.rs-tag::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 2px dashed rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}
+.rs-tag--claro { background: #fff; color: var(--svc); }
+.rs-tag--claro::before { border-color: var(--svc); opacity: 0.75; }
+.rs-tag--derecha { rotate: 2deg; }
+.rs-tag--recto { rotate: 0deg; }
+
+/* La etiqueta montada sobre la costura entre dos secciones */
+.rs-seam { position: relative; }
+.rs-seam > .rs-tag--seam {
+  position: absolute;
+  top: 0;
+  left: max(24px, calc((100% - var(--container-max)) / 2 + 24px));
+  translate: 0 -50%;
+  z-index: 3;
+}
+.rs-seam > .rs-tag--seam.rs-tag--fin {
+  left: auto;
+  right: max(24px, calc((100% - var(--container-max)) / 2 + 24px));
+}
+@media (max-width: 767px) {
+  .rs-tag { font-size: 22px; padding: 11px 22px 10px; }
+  .rs-seam > .rs-tag--seam { left: 16px; }
+  .rs-seam > .rs-tag--seam.rs-tag--fin { right: 16px; }
+}
+/* En pantallas muy angostas una etiqueta larga no debe empujar el ancho de la página */
+@media (max-width: 400px) {
+  .rs-tag { font-size: 20px; padding: 10px 18px 9px; max-width: calc(100vw - 32px); white-space: normal; }
+}
+
+/* === RÓTULOS MANUSCRITOS ===================================== */
+.rs-hand {
+  font-family: var(--font-accent);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 0.98;
+  letter-spacing: 0.015em;
+}
+.rs-note {
+  font-family: var(--font-informal);
+  font-size: 19px;
+  line-height: 1.25;
+}
+@media (max-width: 767px) {
+  .rs-hand { font-size: 33px; }
+  .rs-note { font-size: 17px; }
+}
+
+/* === NÚMERO GRANDE =========================================== */
+.rs-num {
+  --size: 88px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--svc);
+  color: #fff;
+  font-family: var(--font-elegant);
+  font-weight: 700;
+  font-style: italic;
+  font-size: calc(var(--size) * 0.56);
+  line-height: 1;
+  padding-bottom: calc(var(--size) * 0.04);
+}
+.rs-num--claro { background: #fff; color: var(--svc); }
+
+/* === ESCENA POR CAPAS ========================================
+   Cada .rs-layer se desplaza según su --depth: con el scroll
+   (animation-timeline, sin JS) y, en escritorio, con el ratón
+   (KiwiScene escribe --mx / --my en la escena). El scroll anima
+   `translate` y el ratón `transform`, así que se suman. */
+.rs-scene { position: relative; --mx: 0; --my: 0; --drift: 54px; }
+@media (max-width: 767px) { .rs-scene { --drift: 18px; } }
+.rs-layer {
+  --depth: 0.4;
+  transform: translate3d(calc(var(--mx) * var(--depth) * -44px), calc(var(--my) * var(--depth) * -28px), 0);
+  transition: transform 0.7s var(--ease-signature);
+}
+@keyframes rsDrift {
+  from { translate: 0 calc(var(--depth) * var(--drift, 54px)); }
+  to   { translate: 0 calc(var(--depth) * var(--drift, 54px) * -1); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rs-layer {
+      animation: rsDrift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rs-layer { transform: none; transition: none; }
+}
+
+/* Flecha punteada dibujada a mano (DashArrow) */
+.rs-arrow { display: block; overflow: visible; color: var(--svc); }
+.rs-arrow path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.rs-arrow .rs-arrow__trazo { stroke-dasharray: 2 9; }
+/* En móvil los pasos se apilan y la flecha ya no une nada: solo queda la que se marca como --siempre */
+@media (max-width: 767px) { .rs-arrow:not(.rs-arrow--siempre) { display: none !important; } }
+
+/* === SUPERFICIES DEL NAVEGADOR =============================== */
+::selection { background: var(--rs-primary-text); color: #fff; }
+:root { caret-color: var(--rs-primary-text); scrollbar-color: var(--rs-primary-text) #EDF3F3; accent-color: var(--rs-primary-text); }
+:where(a, button, summary, [tabindex]):focus-visible { outline: 2px solid var(--svc); outline-offset: 3px; border-radius: 2px; }
+.rs-band :where(a, button, summary, [tabindex]):focus-visible { outline-color: #fff; }
+:where(p, li, dd, small) a { text-decoration-thickness: 1.5px; text-underline-offset: 3px; }

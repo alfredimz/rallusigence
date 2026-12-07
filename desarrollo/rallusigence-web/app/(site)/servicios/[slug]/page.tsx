@@ -1,7 +1,11 @@
-import { Check } from 'lucide-react'
+import type { CSSProperties, ReactNode } from 'react'
+import { Check, ChevronRight, Plus } from 'lucide-react'
 import Link from 'next/link'
-import { SERVICIOS, getServicio } from '@/lib/servicios'
+import { SERVICIOS, getServicio, type Bloque } from '@/lib/servicios'
 import WhatsAppCta from '@/components/ui/WhatsAppCta'
+import KiwiScene from '@/components/ui/KiwiScene'
+import DashArrow from '@/components/ui/DashArrow'
+import PiezaServicio from './Pieza'
 import styles from './page.module.css'
 
 export function generateStaticParams() {
@@ -70,129 +74,237 @@ export default async function ServicioPage({ params }: { params: Promise<{ slug:
     ],
   }
 
-  return (
-    <main id="main" className={styles.main}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+  const ventajas = [
+    { rotulo: 'Costos', texto: s.ventajas.costos, kiwi: '/assets/kiwis/kiwi-moneda.svg', depth: 0.3 },
+    { rotulo: 'Tiempo', texto: s.ventajas.tiempo, kiwi: '/assets/kiwis/kiwi-tiempo.svg', depth: 0.15 },
+    { rotulo: 'Resultados', texto: s.ventajas.resultados, kiwi: s.kiwiResultados, depth: 0.25 },
+  ]
 
-      {/* Hero del servicio */}
-      <section className={styles.hero}>
+  // Cada servicio ordena sus bloques a su manera (s.orden). El primero recibe
+  // aire extra arriba porque el kiwi del héroe se sale de la banda.
+  const bloques: Record<Bloque, (primero: boolean) => ReactNode> = {
+    queEs: (primero) => (
+      <section key="queEs" className={`${styles.queEs} ${primero ? styles.primero : ''}`}>
         <div className="section-wrapper">
-          <div className={styles.heroInner}>
-            <img src={s.kiwi} alt="" aria-hidden="true" className={styles.kiwi} width={130} height={130} />
-            <p className={styles.crumb}>
-              <Link href="/servicios">Servicios</Link> › {s.nombre}
-            </p>
-            <h1 className="rs-h1">{s.titulo}</h1>
-            <p className={styles.bajada}>{s.bajada}</p>
-            <div className={styles.precioRow}>
-              <span className="price-tag">{s.precio}</span>
-              <span className={styles.precioNota}>{s.precioNota}</span>
-            </div>
-            <div className={styles.ctas}>
-              <WhatsAppCta location={`servicio-${s.slug}`} message={s.ctaMsg} className="rs-btn rs-btn--primary rs-btn--lg">
-                Cotizar por WhatsApp
-              </WhatsAppCta>
-              <Link href="/auditoria-gratis" className="rs-btn rs-btn--ghost rs-btn--lg">
-                Auditoría gratis primero
-              </Link>
+          <div className={styles.queEsGrid}>
+            <p className={`${styles.entrada} reveal`}>{s.queEs[0]}</p>
+            <div className={styles.resto}>
+              {s.queEs.slice(1).map((p, i) => (
+                <p key={i} className={`reveal reveal--delay-${i + 1}`}>{p}</p>
+              ))}
             </div>
           </div>
         </div>
       </section>
+    ),
 
-      {/* Qué es */}
-      <section className={styles.queEs}>
-        <div className="section-wrapper section-wrapper--compact">
-          {s.queEs.map((p, i) => (
-            <p key={i} className={`${styles.parrafo} reveal reveal--delay-${Math.min(i + 1, 3)}`}>{p}</p>
-          ))}
-        </div>
-      </section>
-
-      {/* Qué incluye */}
-      <section className={styles.incluye}>
+    incluye: (primero) => (
+      <section key="incluye" className={`rs-band rs-band--soft rs-seam ${styles.incluye} ${primero ? styles.primero : ''}`}>
+        {!primero && <span className="rs-tag rs-tag--seam" aria-hidden="true">{s.incluye.length} cosas incluidas</span>}
         <div className="section-wrapper">
-          <h2 className="rs-h2 reveal">Qué incluye</h2>
-          <ul className={styles.checklist}>
-            {s.incluye.map((item, i) => (
-              <li key={i} className={`reveal reveal--delay-${(i % 3) + 1}`}>
-                <Check size={18} aria-hidden="true" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Ventajas */}
-      <section className={styles.ventajas}>
-        <div className="section-wrapper">
-          <h2 className="rs-h2 reveal">Costos, tiempo y resultados</h2>
-          <div className={styles.ventajasGrid}>
-            <div className={`${styles.ventaja} reveal reveal--blur reveal--delay-1`}>
-              <h3>💰 Costos</h3>
-              <p>{s.ventajas.costos}</p>
-            </div>
-            <div className={`${styles.ventaja} reveal reveal--blur reveal--delay-2`}>
-              <h3>⏱ Tiempo</h3>
-              <p>{s.ventajas.tiempo}</p>
-            </div>
-            <div className={`${styles.ventaja} reveal reveal--blur reveal--delay-3`}>
-              <h3>📈 Resultados</h3>
-              <p>{s.ventajas.resultados}</p>
-            </div>
+          <div className={styles.incluyeGrid}>
+            <h2 className={`rs-h2 reveal ${styles.incluyeTitulo}`}>Todo esto entra en el precio.</h2>
+            <ul className={styles.checklist}>
+              {s.incluye.map((item, i) => (
+                <li key={i}>
+                  <Check size={20} aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
+    ),
 
-      {/* Importante — honestidad, marca de la casa */}
-      <section className={styles.importanteWrap}>
-        <div className="section-wrapper section-wrapper--compact">
+    ventajas: (primero) => (
+      <section key="ventajas" className={`${styles.ventajas} ${primero ? styles.primero : ''}`}>
+        <div className="section-wrapper">
+          <h2 className={`rs-h2 reveal ${styles.ventajasTitulo}`}>Costos, tiempo y resultados</h2>
+          <KiwiScene>
+            <ul className={styles.ventajasFila}>
+              {ventajas.map((v, i) => (
+                <li key={v.rotulo} className={styles.ventaja}>
+                  <img
+                    src={v.kiwi}
+                    alt=""
+                    aria-hidden="true"
+                    className={`${styles.ventajaKiwi} rs-layer`}
+                    style={{ '--depth': v.depth } as CSSProperties}
+                    width={150}
+                    height={150}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div className={styles.ventajaTexto}>
+                    <h3 className={`rs-hand ${styles.ventajaRotulo}`}>{v.rotulo}</h3>
+                    <p>{v.texto}</p>
+                  </div>
+                  {i < ventajas.length - 1 && (
+                    <DashArrow forma={i === 0 ? 'baja' : 'sube'} className={styles.ventajaFlecha} />
+                  )}
+                </li>
+              ))}
+            </ul>
+          </KiwiScene>
+        </div>
+      </section>
+    ),
+
+    pieza: (primero) => <PiezaServicio key="pieza" pieza={s.pieza} primero={primero} />,
+
+    importante: (primero) => (
+      <section key="importante" className={`${styles.importanteWrap} ${primero ? styles.primero : ''}`}>
+        <div className="section-wrapper">
           <div className={`${styles.importante} reveal`}>
-            <p className={styles.importanteLabel}>Importante — lo decimos de frente</p>
+            <h2 className={`rs-tag ${styles.importanteTag}`}>Lo decimos de frente</h2>
             <p>{s.importante}</p>
           </div>
         </div>
       </section>
+    ),
 
-      {/* FAQ */}
-      <section className={styles.faq}>
+    faq: (primero) => (
+      <section key="faq" className={`${styles.faq} ${primero ? styles.primero : ''}`}>
         <div className="section-wrapper">
-          <h2 className="rs-h2 reveal">Preguntas frecuentes</h2>
-          <div className={styles.faqList}>
-            {s.faq.map((f, i) => (
-              <details key={i} className={`${styles.faqItem} reveal reveal--delay-${(i % 3) + 1}`}>
-                <summary>{f.q}</summary>
-                <p>{f.a}</p>
-              </details>
-            ))}
+          <div className={styles.faqGrid}>
+            <div className={styles.faqIntro}>
+              <h2 className="rs-h2 reveal">Preguntas frecuentes</h2>
+              <img
+                src="/assets/kiwis/kiwi-lentes.svg"
+                alt=""
+                aria-hidden="true"
+                className={styles.faqKiwi}
+                width={150}
+                height={150}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div className={styles.faqList}>
+              {s.faq.map((f, i) => (
+                <details key={i} className={styles.faqItem}>
+                  <summary>
+                    <span>{f.q}</span>
+                    <Plus size={22} aria-hidden="true" />
+                  </summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </div>
       </section>
+    ),
+  }
 
-      {/* CTA final */}
-      <section className={styles.final}>
-        <div className="section-wrapper section-wrapper--compact">
-          <div className={styles.finalInner}>
-            <h2 className="rs-h2 reveal">¿Hablamos de tu caso?</h2>
-            <p className={`${styles.finalTexto} reveal reveal--delay-1`}>
+  return (
+    <main id="main" className={styles.main} data-svc={s.slug}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
+      {/* Héroe: escena sobre la banda del color del servicio */}
+      <section className={`rs-band ${styles.hero}`}>
+        <div className={styles.heroInner}>
+          <div className={styles.heroTexto}>
+            <nav aria-label="Ruta de navegación" className={styles.crumb}>
+              <ol>
+                <li>
+                  <Link href="/servicios">Servicios</Link>
+                </li>
+                <li aria-current="page">
+                  <ChevronRight size={18} aria-hidden="true" />
+                  <span>{s.nombre}</span>
+                </li>
+              </ol>
+            </nav>
+            <h1 className={`rs-h1 ${styles.h1}`}>{s.titulo}</h1>
+            <p className={styles.bajada}>{s.bajada}</p>
+            <p className={styles.precio}>
+              <strong>{s.precio}</strong>
+              <span className="rs-note">{s.precioNota}</span>
+            </p>
+            <div className={styles.ctas}>
+              <WhatsAppCta
+                location={`servicio-${s.slug}`}
+                message={s.ctaMsg}
+                className={`rs-btn rs-btn--primary rs-btn--lg ${styles.btnClaro}`}
+              >
+                Cotizar por WhatsApp
+              </WhatsAppCta>
+              <Link href="/auditoria-gratis" className={`rs-btn rs-btn--ghost rs-btn--lg ${styles.btnBorde}`}>
+                Auditoría gratis primero
+              </Link>
+            </div>
+          </div>
+
+          <KiwiScene className={styles.escena}>
+            {s.escena.map((c) => (
+              <img
+                key={c.kiwi}
+                src={c.kiwi}
+                alt=""
+                aria-hidden="true"
+                className={`${styles.capa} rs-layer`}
+                style={{ '--depth': c.depth, left: `${c.x}%`, top: `${c.y}%`, width: `${c.w}%` } as CSSProperties}
+                width={160}
+                height={160}
+                decoding="async"
+              />
+            ))}
+            <img
+              src={s.kiwi}
+              alt=""
+              aria-hidden="true"
+              className={styles.kiwiMain}
+              width={420}
+              height={420}
+              fetchPriority="high"
+            />
+            <span className={`${styles.sello} rs-layer`} aria-hidden="true">
+              <span className="rs-tag rs-tag--claro">{s.sello}</span>
+            </span>
+          </KiwiScene>
+        </div>
+      </section>
+
+      {s.orden.map((b, i) => bloques[b](i === 0))}
+
+      {/* Cierre: banda del color del servicio con su kiwi */}
+      <section className={`rs-band ${styles.final}`}>
+        <div className={styles.finalInner}>
+          <div className={styles.finalTexto}>
+            <h2 className="rs-h2 reveal">{s.cierre.titulo}</h2>
+            <p className="reveal reveal--delay-1">
               Cuéntanos qué necesitas por WhatsApp. Te respondemos en menos de 2 horas con una propuesta clara.
             </p>
-            <div className={`${styles.ctas} reveal reveal--delay-2`}>
-              <WhatsAppCta location={`servicio-${s.slug}-final`} message={s.ctaMsg} className="rs-btn rs-btn--primary rs-btn--lg wa-pulse">
-                Escribir por WhatsApp
-              </WhatsAppCta>
-            </div>
-            <p className={styles.otros}>
-              O mira los otros servicios:{' '}
-              {SERVICIOS.filter((o) => o.slug !== s.slug).map((o, i, arr) => (
-                <span key={o.slug}>
-                  <a href={`/servicios/${o.slug}`}>{o.nombre}</a>
-                  {i < arr.length - 1 ? ' · ' : ''}
-                </span>
-              ))}
-            </p>
+            <WhatsAppCta
+              location={`servicio-${s.slug}-final`}
+              message={s.ctaMsg}
+              className={`rs-btn rs-btn--primary rs-btn--lg ${styles.btnClaro}`}
+            >
+              Escribir por WhatsApp
+            </WhatsAppCta>
           </div>
+          <img
+            src={s.cierre.kiwi}
+            alt=""
+            aria-hidden="true"
+            className={styles.finalKiwi}
+            width={260}
+            height={260}
+            loading="lazy"
+            decoding="async"
+          />
+          <nav aria-label="Otros servicios" className={styles.otros}>
+            <p className="rs-note">O mira los otros servicios</p>
+            <ul>
+              {SERVICIOS.filter((o) => o.slug !== s.slug).map((o) => (
+                <li key={o.slug}>
+                  <a href={`/servicios/${o.slug}`}>{o.nombre}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </section>
     </main>

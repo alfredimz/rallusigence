@@ -14,11 +14,10 @@
   left: 0;
   width: 100%;
   height: 3px;
-  background: linear-gradient(90deg, var(--rs-primary), #7de8e6);
+  background: var(--rs-primary-text);
   transform: scaleX(0);
   transform-origin: left;
   border-radius: 0 2px 2px 0;
-  box-shadow: 0 0 8px rgba(32, 180, 177, 0.4);
 }
 
 .kiwi {
@@ -41,6 +40,11 @@
 @keyframes kiwiWalk {
   0%, 100% { rotate: -7deg; }
   50%      { rotate: 7deg; }
+}
+
+/* En móvil el kiwi viajero pisaba texto bajo el header: queda solo la barra */
+@media (max-width: 767px) {
+  .kiwi { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

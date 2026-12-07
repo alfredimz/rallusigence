@@ -79,6 +79,14 @@ for (const vp of VIEWPORTS) {
         const cs = getComputedStyle(el)
         if (cs.position === 'fixed') continue
         if (r.right > iw + 2 || r.left < -2) {
+          // dentro de un carrusel o de un contenedor que recorta en horizontal no es un desborde de página
+          let anc = el.parentElement, contenido = false
+          while (anc && anc !== document.body) {
+            const ox = getComputedStyle(anc).overflowX
+            if (ox === 'auto' || ox === 'scroll' || ox === 'hidden' || ox === 'clip') { contenido = true; break }
+            anc = anc.parentElement
+          }
+          if (contenido) continue
           const id = el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : '')
           fuera.push({ el: id, left: Math.round(r.left), right: Math.round(r.right), w: Math.round(r.width) })
         }

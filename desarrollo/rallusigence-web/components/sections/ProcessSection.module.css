@@ -1,141 +1,110 @@
+/* Proceso como infografía ilustrada: cuatro pasos sueltos sobre blanco, en zigzag,
+   con números de tamaño desigual, rótulos manuscritos y flechas punteadas. */
+
 .section {
-  background: linear-gradient(135deg, #1E2028 0%, #252831 100%);
-  color: #fff;
+  background: #fff;
 }
 
-/* Override global classes en contexto oscuro */
-.section :global(.rs-h2) {
-  color: #fff;
+.titulo {
+  max-width: 21ch;
+  margin-top: 12px;
 }
 
-.section :global(.step-item) {
-  border-bottom-color: rgba(255, 255, 255, 0.08);
+.escena {
+  margin-top: 64px;
 }
 
-.section :global(.step-item__number) {
-  background-color: var(--rs-primary);
-  box-shadow: 0 0 0 4px rgba(32, 180, 177, 0.2);
-}
-
-.titleWrap {
-  max-width: 620px;
-  margin-bottom: 56px;
-}
-
-.eyebrow {
-  font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #7de8e6;
-  margin-bottom: 14px;
-}
-
-.list {
-  max-width: 760px;
+.pasos {
+  list-style: none;
   margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  row-gap: 72px;
+  column-gap: 24px;
 }
 
-.stepBody {
-  flex: 1;
-  min-width: 0;
+.paso {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 22px;
+  align-items: center;
 }
 
-.stepKiwi {
-  flex-shrink: 0;
-  width: 88px;
-  height: 88px;
+/* Zigzag: cada paso ocupa un tramo distinto y baja un escalón diferente */
+.paso:nth-child(1) { grid-column: 1 / span 6; }
+.paso:nth-child(2) { grid-column: 7 / span 6; margin-top: 96px; }
+.paso:nth-child(3) { grid-column: 2 / span 6; }
+.paso:nth-child(4) { grid-column: 8 / span 5; margin-top: 72px; }
+
+/* Figura: el número y el kiwi se pisan, como en las infografías de 2018 */
+.figura {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+}
+
+.kiwi {
+  width: 132px;
+  height: 132px;
   object-fit: contain;
-  align-self: center;
-  transform: translateY(6px) scale(0.92);
-  opacity: 0.55;
-  transition: transform 0.6s var(--ease-out-cubic), opacity 0.6s var(--ease-out-cubic);
+  margin-left: -34px;
+  position: relative;
 }
 
-.active .stepKiwi {
-  transform: none;
-  opacity: 1;
+.paso:nth-child(even) .figura { flex-direction: row-reverse; }
+.paso:nth-child(even) .kiwi { margin-left: 0; margin-right: -30px; }
+.paso:nth-child(3) .kiwi { width: 150px; height: 150px; }
+
+.rotulo {
+  color: var(--color-fg);
+  margin: 0 0 8px;
 }
 
-@media (max-width: 767px) {
-  .stepKiwi { width: 56px; height: 56px; }
-}
-
-.stepTitle {
-  font-weight: var(--weight-semibold);
-  font-size: 18px;
-  color: #fff;
-  margin-bottom: 8px;
-}
-
-.stepDesc {
+.desc {
   font-size: var(--text-body);
   line-height: var(--leading-relaxed);
-  color: rgba(255, 255, 255, 0.65);
-  margin-bottom: 8px;
+  color: var(--color-fg-muted);
+  max-width: 36ch;
 }
 
-.stepTime {
-  display: inline-block;
-  font-size: var(--text-small);
-  font-weight: var(--weight-medium);
-  color: #7de8e6;
-  background-color: rgba(32, 180, 177, 0.18);
-  padding: 4px 8px;
-  border-radius: var(--radius-sm);
+.tiempo {
+  margin-top: 8px;
+  color: var(--svc);
 }
 
-/* === WOW-2: scrollytelling === */
-.list {
-  position: relative;
-}
-
-.connector {
+/* Flechas entre pasos (solo donde hay sitio para el zigzag) */
+.flecha {
   position: absolute;
-  left: 20px;
-  top: 48px;
-  bottom: 48px;
-  width: 3px;
-  transform: translateX(-50%);
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 2px;
+  color: var(--rs-primary);
   pointer-events: none;
 }
+.paso:nth-child(1) .flecha { right: 4%; bottom: -34px; width: 120px; height: auto; }
+.paso:nth-child(2) .flecha { left: 6%; bottom: -104px; width: 60px; height: auto; rotate: 24deg; }
+.paso:nth-child(3) .flecha { right: -8%; bottom: -22px; width: 124px; height: auto; }
 
-.connectorFill {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, var(--rs-primary), #7de8e6);
-  border-radius: 2px;
-  box-shadow: 0 0 14px rgba(32, 180, 177, 0.55);
-  transform: scaleY(0);
-  transform-origin: top;
-  will-change: transform;
-}
-
-.section :global(.step-item) {
-  position: relative;
-  z-index: 1;
-}
-
-.section :global(.step-item__number) {
-  transition: transform 0.3s var(--ease-out-cubic), box-shadow 0.3s var(--ease-out-cubic);
-}
-
-.active :global(.step-item__number) {
-  transform: scale(1.15);
-  box-shadow: 0 0 0 6px rgba(32, 180, 177, 0.25), 0 0 26px rgba(32, 180, 177, 0.6);
-}
-
-.active .stepTime {
-  color: #a9f5f3;
-  background-color: rgba(32, 180, 177, 0.3);
+@media (max-width: 1024px) {
+  .pasos { row-gap: 56px; }
+  .paso:nth-child(1) { grid-column: 1 / span 9; }
+  .paso:nth-child(2) { grid-column: 4 / span 9; margin-top: 0; }
+  .paso:nth-child(3) { grid-column: 1 / span 9; }
+  .paso:nth-child(4) { grid-column: 4 / span 9; margin-top: 0; }
+  .flecha { display: none; }
 }
 
 @media (max-width: 767px) {
-  .connector { left: 16px; top: 40px; bottom: 40px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .connectorFill { transform: scaleY(1); }
+  .escena { margin-top: 44px; }
+  .pasos { display: flex; flex-direction: column; gap: 32px; }
+  .paso { grid-template-columns: 1fr; row-gap: 26px; justify-items: start; }
+  .paso:nth-child(even) .figura { justify-self: end; }
+  .kiwi { width: 104px; height: 104px; margin-left: -26px; }
+  .paso:nth-child(even) .kiwi { margin-right: -24px; }
+  .paso:nth-child(3) .kiwi { width: 116px; height: 116px; }
+  .figura :global(.rs-num) { --size: 72px !important; }
+  .desc { max-width: 30ch; }
+  /* gancho punteado entre un paso y el siguiente */
+  .flecha { display: block; width: 40px !important; height: auto; rotate: 0deg !important; bottom: -42px !important; }
+  .paso:nth-child(odd) .flecha { left: auto !important; right: 28% !important; }
+  .paso:nth-child(even) .flecha { right: auto !important; left: 28% !important; scale: -1 1; }
 }

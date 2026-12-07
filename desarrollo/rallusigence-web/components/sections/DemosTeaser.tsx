@@ -23,14 +23,15 @@ const HOME_SLUGS = [
 
 export default function DemosTeaser({
   titulo = 'Así se ve un sitio hecho por nosotros',
-  bajada = 'Dieciocho demos reales, una por giro. Elige la que se parece a tu negocio y la adaptamos a tu marca.',
+  bajada = 'Elige la que se parece a tu negocio y la adaptamos a tu marca, tus precios y tus fotos.',
   demos,
   id = 'demos'
 }: DemosTeaserProps) {
   const list = demos ?? HOME_SLUGS.map((s) => DEMOS.find((d) => d.slug === s)).filter(Boolean) as Demo[]
 
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={styles.section}>
+    <section id={id} aria-labelledby={`${id}-title`} className={`${styles.section} rs-seam`}>
+      <span className="rs-tag rs-tag--seam rs-tag--derecha" aria-hidden="true">{DEMOS.length} demos, una por giro</span>
       <div className={`section-wrapper ${styles.wrapper}`}>
         <div className={styles.head}>
           <div className={styles.headText}>

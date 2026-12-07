@@ -1,0 +1,862 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-21T16:34:51.551Z",
+  "title": "Design System: Rallusigence",
+  "extensions": {
+    "colorMeta": {
+      "turquesa-marca": {
+        "role": "primary",
+        "displayName": "Turquesa de marca",
+        "canonical": "#20B4B1",
+        "cssVar": "--rs-primary",
+        "tonalRamp": [
+          "#062B27",
+          "#0A4A43",
+          "#0F6E63",
+          "#198C76",
+          "#20B4B1",
+          "#7DE8E6",
+          "#BFEFEC",
+          "#E6F5F4"
+        ]
+      },
+      "turquesa-hover": {
+        "role": "primary",
+        "displayName": "Turquesa hover",
+        "canonical": "#198C76",
+        "cssVar": "--rs-primary-dark",
+        "tonalRamp": [
+          "#062B27",
+          "#0A4A43",
+          "#0F6E63",
+          "#198C76",
+          "#20B4B1",
+          "#7DE8E6",
+          "#BFEFEC",
+          "#E6F5F4"
+        ]
+      },
+      "turquesa-profundo": {
+        "role": "primary",
+        "displayName": "Turquesa profundo",
+        "canonical": "#0F6E63",
+        "cssVar": "--rs-primary-text / --svc (por defecto y diseno-web)",
+        "tonalRamp": [
+          "#062B27",
+          "#0A4A43",
+          "#0F6E63",
+          "#198C76",
+          "#20B4B1",
+          "#7DE8E6",
+          "#BFEFEC",
+          "#E6F5F4"
+        ]
+      },
+      "tinta-taller": {
+        "role": "primary",
+        "displayName": "Tinta del taller",
+        "canonical": "#0A4A43",
+        "cssVar": "--svc-ink",
+        "tonalRamp": [
+          "#062B27",
+          "#0A4A43",
+          "#0F6E63",
+          "#198C76",
+          "#20B4B1",
+          "#7DE8E6",
+          "#BFEFEC",
+          "#E6F5F4"
+        ]
+      },
+      "tinte-taller": {
+        "role": "primary",
+        "displayName": "Tinte del taller",
+        "canonical": "#E6F5F4",
+        "cssVar": "--svc-soft",
+        "tonalRamp": [
+          "#062B27",
+          "#0A4A43",
+          "#0F6E63",
+          "#198C76",
+          "#20B4B1",
+          "#7DE8E6",
+          "#BFEFEC",
+          "#E6F5F4"
+        ]
+      },
+      "brillo-taller": {
+        "role": "primary",
+        "displayName": "Brillo del taller",
+        "canonical": "#7DE8E6",
+        "cssVar": "--svc-glow",
+        "tonalRamp": [
+          "#062B27",
+          "#0A4A43",
+          "#0F6E63",
+          "#198C76",
+          "#20B4B1",
+          "#7DE8E6",
+          "#BFEFEC",
+          "#E6F5F4"
+        ]
+      },
+      "svc-seo": {
+        "role": "secondary",
+        "displayName": "Azul SEO",
+        "canonical": "#1E5F90",
+        "cssVar": "[data-svc=\"seo\"] --svc",
+        "tonalRamp": [
+          "#0C2638",
+          "#143F60",
+          "#1E5F90",
+          "#2F7DB8",
+          "#5FA3D6",
+          "#9FD0F2",
+          "#CBE3F5",
+          "#E7F0F8"
+        ]
+      },
+      "svc-seo-soft": {
+        "role": "secondary",
+        "displayName": "Azul SEO, tinte",
+        "canonical": "#E7F0F8",
+        "cssVar": "[data-svc=\"seo\"] --svc-soft",
+        "tonalRamp": [
+          "#0C2638",
+          "#143F60",
+          "#1E5F90",
+          "#2F7DB8",
+          "#5FA3D6",
+          "#9FD0F2",
+          "#CBE3F5",
+          "#E7F0F8"
+        ]
+      },
+      "svc-seo-ink": {
+        "role": "secondary",
+        "displayName": "Azul SEO, tinta",
+        "canonical": "#143F60",
+        "cssVar": "[data-svc=\"seo\"] --svc-ink",
+        "tonalRamp": [
+          "#0C2638",
+          "#143F60",
+          "#1E5F90",
+          "#2F7DB8",
+          "#5FA3D6",
+          "#9FD0F2",
+          "#CBE3F5",
+          "#E7F0F8"
+        ]
+      },
+      "svc-seo-glow": {
+        "role": "secondary",
+        "displayName": "Azul SEO, brillo",
+        "canonical": "#9FD0F2",
+        "cssVar": "[data-svc=\"seo\"] --svc-glow",
+        "tonalRamp": [
+          "#0C2638",
+          "#143F60",
+          "#1E5F90",
+          "#2F7DB8",
+          "#5FA3D6",
+          "#9FD0F2",
+          "#CBE3F5",
+          "#E7F0F8"
+        ]
+      },
+      "svc-tienda-online": {
+        "role": "secondary",
+        "displayName": "Ladrillo tienda",
+        "canonical": "#B2401F",
+        "cssVar": "[data-svc=\"tienda-online\"] --svc",
+        "tonalRamp": [
+          "#3D150A",
+          "#7A2B14",
+          "#B2401F",
+          "#D4613C",
+          "#EE8E6C",
+          "#FFC2A8",
+          "#FBDCCF",
+          "#FBEDE7"
+        ]
+      },
+      "svc-tienda-online-soft": {
+        "role": "secondary",
+        "displayName": "Ladrillo tienda, tinte",
+        "canonical": "#FBEDE7",
+        "cssVar": "[data-svc=\"tienda-online\"] --svc-soft",
+        "tonalRamp": [
+          "#3D150A",
+          "#7A2B14",
+          "#B2401F",
+          "#D4613C",
+          "#EE8E6C",
+          "#FFC2A8",
+          "#FBDCCF",
+          "#FBEDE7"
+        ]
+      },
+      "svc-tienda-online-ink": {
+        "role": "secondary",
+        "displayName": "Ladrillo tienda, tinta",
+        "canonical": "#7A2B14",
+        "cssVar": "[data-svc=\"tienda-online\"] --svc-ink",
+        "tonalRamp": [
+          "#3D150A",
+          "#7A2B14",
+          "#B2401F",
+          "#D4613C",
+          "#EE8E6C",
+          "#FFC2A8",
+          "#FBDCCF",
+          "#FBEDE7"
+        ]
+      },
+      "svc-tienda-online-glow": {
+        "role": "secondary",
+        "displayName": "Ladrillo tienda, brillo",
+        "canonical": "#FFC2A8",
+        "cssVar": "[data-svc=\"tienda-online\"] --svc-glow",
+        "tonalRamp": [
+          "#3D150A",
+          "#7A2B14",
+          "#B2401F",
+          "#D4613C",
+          "#EE8E6C",
+          "#FFC2A8",
+          "#FBDCCF",
+          "#FBEDE7"
+        ]
+      },
+      "svc-anuncios": {
+        "role": "secondary",
+        "displayName": "Frambuesa anuncios",
+        "canonical": "#A8404A",
+        "cssVar": "[data-svc=\"anuncios\"] --svc",
+        "tonalRamp": [
+          "#3A1519",
+          "#712A31",
+          "#A8404A",
+          "#C8626B",
+          "#E38F96",
+          "#FFC4C9",
+          "#F9DADC",
+          "#FAEBEC"
+        ]
+      },
+      "svc-anuncios-soft": {
+        "role": "secondary",
+        "displayName": "Frambuesa anuncios, tinte",
+        "canonical": "#FAEBEC",
+        "cssVar": "[data-svc=\"anuncios\"] --svc-soft",
+        "tonalRamp": [
+          "#3A1519",
+          "#712A31",
+          "#A8404A",
+          "#C8626B",
+          "#E38F96",
+          "#FFC4C9",
+          "#F9DADC",
+          "#FAEBEC"
+        ]
+      },
+      "svc-anuncios-ink": {
+        "role": "secondary",
+        "displayName": "Frambuesa anuncios, tinta",
+        "canonical": "#712A31",
+        "cssVar": "[data-svc=\"anuncios\"] --svc-ink",
+        "tonalRamp": [
+          "#3A1519",
+          "#712A31",
+          "#A8404A",
+          "#C8626B",
+          "#E38F96",
+          "#FFC4C9",
+          "#F9DADC",
+          "#FAEBEC"
+        ]
+      },
+      "svc-anuncios-glow": {
+        "role": "secondary",
+        "displayName": "Frambuesa anuncios, brillo",
+        "canonical": "#FFC4C9",
+        "cssVar": "[data-svc=\"anuncios\"] --svc-glow",
+        "tonalRamp": [
+          "#3A1519",
+          "#712A31",
+          "#A8404A",
+          "#C8626B",
+          "#E38F96",
+          "#FFC4C9",
+          "#F9DADC",
+          "#FAEBEC"
+        ]
+      },
+      "svc-automatizacion": {
+        "role": "secondary",
+        "displayName": "Índigo automatización",
+        "canonical": "#2B378C",
+        "cssVar": "[data-svc=\"automatizacion\"] --svc",
+        "tonalRamp": [
+          "#0E1232",
+          "#1C2460",
+          "#2B378C",
+          "#4A58B4",
+          "#7C88DB",
+          "#B9C2FF",
+          "#D5DAF7",
+          "#EAECF8"
+        ]
+      },
+      "svc-automatizacion-soft": {
+        "role": "secondary",
+        "displayName": "Índigo automatización, tinte",
+        "canonical": "#EAECF8",
+        "cssVar": "[data-svc=\"automatizacion\"] --svc-soft",
+        "tonalRamp": [
+          "#0E1232",
+          "#1C2460",
+          "#2B378C",
+          "#4A58B4",
+          "#7C88DB",
+          "#B9C2FF",
+          "#D5DAF7",
+          "#EAECF8"
+        ]
+      },
+      "svc-automatizacion-ink": {
+        "role": "secondary",
+        "displayName": "Índigo automatización, tinta",
+        "canonical": "#1C2460",
+        "cssVar": "[data-svc=\"automatizacion\"] --svc-ink",
+        "tonalRamp": [
+          "#0E1232",
+          "#1C2460",
+          "#2B378C",
+          "#4A58B4",
+          "#7C88DB",
+          "#B9C2FF",
+          "#D5DAF7",
+          "#EAECF8"
+        ]
+      },
+      "svc-automatizacion-glow": {
+        "role": "secondary",
+        "displayName": "Índigo automatización, brillo",
+        "canonical": "#B9C2FF",
+        "cssVar": "[data-svc=\"automatizacion\"] --svc-glow",
+        "tonalRamp": [
+          "#0E1232",
+          "#1C2460",
+          "#2B378C",
+          "#4A58B4",
+          "#7C88DB",
+          "#B9C2FF",
+          "#D5DAF7",
+          "#EAECF8"
+        ]
+      },
+      "blanco": {
+        "role": "neutral",
+        "displayName": "Blanco",
+        "canonical": "#FFFFFF",
+        "cssVar": "--rs-white / --color-bg",
+        "tonalRamp": [
+          "#141414",
+          "#2C2C2C",
+          "#4B5563",
+          "#6B7280",
+          "#9CA3AF",
+          "#E5E5E5",
+          "#F3F4F6",
+          "#FFFFFF"
+        ]
+      },
+      "texto": {
+        "role": "neutral",
+        "displayName": "Texto",
+        "canonical": "#2C2C2C",
+        "cssVar": "--rs-text / --color-fg",
+        "tonalRamp": [
+          "#141414",
+          "#2C2C2C",
+          "#4B5563",
+          "#6B7280",
+          "#9CA3AF",
+          "#E5E5E5",
+          "#F3F4F6",
+          "#F9FAFB"
+        ]
+      },
+      "texto-apagado": {
+        "role": "neutral",
+        "displayName": "Texto apagado",
+        "canonical": "#6B7280",
+        "cssVar": "--rs-text-muted / --color-fg-muted",
+        "tonalRamp": [
+          "#141414",
+          "#2C2C2C",
+          "#4B5563",
+          "#6B7280",
+          "#9CA3AF",
+          "#E5E5E5",
+          "#F3F4F6",
+          "#F9FAFB"
+        ]
+      },
+      "borde": {
+        "role": "neutral",
+        "displayName": "Borde",
+        "canonical": "#E5E5E5",
+        "cssVar": "--rs-border / --color-border",
+        "tonalRamp": [
+          "#141414",
+          "#2C2C2C",
+          "#4B5563",
+          "#6B7280",
+          "#9CA3AF",
+          "#E5E5E5",
+          "#F3F4F6",
+          "#F9FAFB"
+        ]
+      },
+      "borde-suave": {
+        "role": "neutral",
+        "displayName": "Borde suave",
+        "canonical": "#F3F4F6",
+        "cssVar": "--rs-border-soft",
+        "tonalRamp": [
+          "#141414",
+          "#2C2C2C",
+          "#4B5563",
+          "#6B7280",
+          "#9CA3AF",
+          "#E5E5E5",
+          "#F3F4F6",
+          "#F9FAFB"
+        ]
+      },
+      "fondo-suave": {
+        "role": "neutral",
+        "displayName": "Fondo suave",
+        "canonical": "#F9FAFB",
+        "cssVar": "--rs-bg-soft",
+        "tonalRamp": [
+          "#141414",
+          "#2C2C2C",
+          "#4B5563",
+          "#6B7280",
+          "#9CA3AF",
+          "#E5E5E5",
+          "#F3F4F6",
+          "#F9FAFB"
+        ]
+      },
+      "error": {
+        "role": "semantic",
+        "displayName": "Error",
+        "canonical": "#EF4444",
+        "cssVar": "--rs-error",
+        "tonalRamp": [
+          "#450A0A",
+          "#7F1D1D",
+          "#B91C1C",
+          "#DC2626",
+          "#EF4444",
+          "#FCA5A5",
+          "#FECACA",
+          "#FEF2F2"
+        ]
+      },
+      "exito-texto": {
+        "role": "semantic",
+        "displayName": "Éxito texto",
+        "canonical": "#047857",
+        "cssVar": "--rs-success-text",
+        "tonalRamp": [
+          "#022C22",
+          "#064E3B",
+          "#047857",
+          "#059669",
+          "#10B981",
+          "#6EE7B7",
+          "#A7F3D0",
+          "#ECFDF5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "cssClass": ".rs-display",
+        "purpose": "Un solo titular por página, el del héroe. 68px / 52px (≤1024) / 38px (≤767). El <em> va en itálica y en el color del servicio."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "cssClass": ".rs-h1",
+        "purpose": "Titular de página interior. 52 / 42 / 34px."
+      },
+      "title": {
+        "displayName": "Title",
+        "cssClass": ".rs-h2",
+        "purpose": "Titular de sección. 36 / 32 / 28px."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "cssClass": ".rs-h3",
+        "purpose": "Encabezado dentro de una sección, en Montserrat 600."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Lectura. Bajadas de héroe a 18-19px; medida de 36 a 68ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "cssClass": ".input-label",
+        "purpose": "Etiquetas de campos, enlaces del menú, metadatos."
+      },
+      "button": {
+        "displayName": "Botón",
+        "cssClass": ".rs-btn",
+        "purpose": "Texto de botones; 18px en .rs-btn--lg, 14px en .rs-btn--sm."
+      },
+      "rotulo": {
+        "displayName": "Rótulo",
+        "cssClass": ".rs-hand",
+        "purpose": "Título de un paso o de una pieza, enlaces del menú móvil, títulos del pie. 33px en móvil."
+      },
+      "nota": {
+        "displayName": "Nota",
+        "cssClass": ".rs-note",
+        "purpose": "Apuntes junto a una flecha, plazos, pies de escena. 17px en móvil."
+      },
+      "etiqueta": {
+        "displayName": "Etiqueta",
+        "cssClass": ".rs-tag",
+        "purpose": "Texto de la etiqueta cosida, corto y en una línea. 22px en móvil; 20px y con salto de renglón permitido hasta 400px."
+      },
+      "numero": {
+        "displayName": "Número",
+        "cssClass": ".rs-num",
+        "purpose": "Cifra en itálica dentro del círculo: 0.56 × el diámetro (--size, 88px por defecto)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "etiqueta",
+        "value": "0 10px 18px -12px rgba(8, 59, 54, 0.55)",
+        "purpose": "Sombra corta bajo una etiqueta cosida."
+      },
+      {
+        "name": "escalera",
+        "value": "drop-shadow(0 26px 30px rgba(8, 59, 54, 0.16))",
+        "purpose": "Sombra única de la escalera de paquetes, como filter en la rejilla; los peldaños no llevan sombra propia. En móvil: drop-shadow(0 16px 20px rgba(8, 59, 54, 0.14))."
+      },
+      {
+        "name": "tarjeta-demo",
+        "value": "0 1px 2px rgba(0,0,0,0.04), 0 10px 30px -12px rgba(15,110,99,0.18), 0 0 0 1px rgba(0,0,0,0.06)",
+        "purpose": "Tarjeta de demo en reposo."
+      },
+      {
+        "name": "tarjeta-demo-hover",
+        "value": "0 2px 4px rgba(0,0,0,0.04), 0 22px 44px -14px rgba(15,110,99,0.28), 0 0 0 1px rgba(15,110,99,0.28)",
+        "purpose": "Tarjeta de demo al pasar o con foco dentro, con elevación de 3px."
+      },
+      {
+        "name": "captura",
+        "value": "0 14px 26px -16px rgba(8, 59, 54, 0.5)",
+        "purpose": "Capturas dentro de la vista grande de demo (DemoVer)."
+      },
+      {
+        "name": "dispositivo",
+        "value": "0 30px 60px -24px rgba(15, 110, 99, 0.35), 0 0 0 1px rgba(0,0,0,0.08)",
+        "purpose": "Laptop de la escena del héroe."
+      },
+      {
+        "name": "shadow-card",
+        "value": "0 4px 24px rgba(0, 0, 0, 0.08)",
+        "purpose": "Tarjeta de formulario (--shadow-card)."
+      },
+      {
+        "name": "shadow-cta",
+        "value": "0 4px 12px rgba(32, 180, 177, 0.15)",
+        "purpose": "Botón principal al pasar (--shadow-cta)."
+      },
+      {
+        "name": "shadow-sticky",
+        "value": "0 4px 16px rgba(0, 0, 0, 0.15)",
+        "purpose": "CTA fijo en móvil (--shadow-sticky)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-signature",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Curva de marca: toda transición de sección o microinteracción. --ease-out-cubic es su alias."
+      },
+      {
+        "name": "ease-in-out-cubic",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Curva simétrica disponible en tokens."
+      },
+      {
+        "name": "duration-fast",
+        "value": "0.2s",
+        "purpose": "Cambios de estado: color, borde, sombra (con ease-in-out)."
+      },
+      {
+        "name": "duration-normal",
+        "value": "0.3s",
+        "purpose": "Subrayado cosido del menú, giro del signo de preguntas, CTA fijo."
+      },
+      {
+        "name": "duration-slow",
+        "value": "0.4s",
+        "purpose": "Aparición al hacer scroll (.reveal)."
+      },
+      {
+        "name": "parallax-scroll",
+        "value": "@keyframes rsDrift: translate 0 calc(var(--depth) * var(--drift)) → 0 calc(var(--depth) * var(--drift) * -1); animation-timeline: view(); animation-range: entry 0% exit 100%; --drift: 54px (18px ≤767px)",
+        "purpose": "Deriva vertical de cada .rs-layer según su --depth mientras la escena cruza la pantalla. CSS puro, solo con soporte de animation-timeline y sin prefers-reduced-motion."
+      },
+      {
+        "name": "parallax-puntero",
+        "value": "transform: translate3d(calc(var(--mx) * var(--depth) * -44px), calc(var(--my) * var(--depth) * -28px), 0); transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Desplazamiento de cada capa con el ratón; KiwiScene escribe --mx y --my entre -1 y 1. Solo (hover: hover) and (pointer: fine). Se suma al del scroll porque uno anima translate y el otro transform. La escena mide su caja en pointerenter, no en cada cuadro."
+      },
+      {
+        "name": "parallax-depth",
+        "value": "--depth: 0.2 (fondo) … 1.25 (primer plano); por defecto 0.4",
+        "purpose": "Escala de profundidad de las capas de una escena."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity 0→1 + translateY(24px)→0, 0.4s ease-signature; retardos 0.1s-0.6s; variantes --left, --right, --scale, --wipe (clip-path, 0.7s)",
+        "purpose": "Aparición al hacer scroll. El estado oculto solo existe con @media (scripting: enabled). No se usa en el héroe ni en la escalera de paquetes."
+      },
+      {
+        "name": "pop-sin-rebote",
+        "value": "@keyframes successPop: scale(0.6)→scale(1), opacity 0→1, 0.55s ease-signature; @keyframes checkPop: scale(0.4)→scale(1), 0.45s ease-signature",
+        "purpose": "Confirmación de formulario y palomitas: crecen hasta 1 sin rebasarlo. No existe token de rebote."
+      },
+      {
+        "name": "precio-conteo",
+        "value": "conteo de 0 al precio en 0.9s con ease-out cúbico (1 - (1 - p)^3), una vez, al 40% visible; al terminar @keyframes kiwiNod 0.7s ease-signature",
+        "purpose": "El precio de un peldaño cuenta hacia arriba y su kiwi asiente. El HTML ya trae el precio final; con prefers-reduced-motion no corre."
+      },
+      {
+        "name": "view-transition",
+        "value": "salida 0.22s ease-in (opacity, translateY 8px); entrada 0.3s ease-signature con 0.04s de retardo",
+        "purpose": "Transición entre páginas (cross-document), progresiva."
+      },
+      {
+        "name": "tag-rotate",
+        "value": "rotate: -2deg (--derecha: 2deg; --recto: 0deg)",
+        "purpose": "Giro estático de la etiqueta cosida."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "movil",
+        "value": "767px"
+      },
+      {
+        "name": "tableta",
+        "value": "1024px"
+      },
+      {
+        "name": "container-max",
+        "value": "1200px"
+      }
+    ],
+    "patterns": [
+      {
+        "name": "trama-clara",
+        "value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='44'%3E%3Cpath d='M0 0l28 15L56 0v13L28 28 0 13z' fill='%23fff' fill-opacity='.07'/%3E%3C/svg%3E\")",
+        "purpose": "Chevrones blancos al 7% sobre color profundo (--trama-clara)."
+      },
+      {
+        "name": "trama-oscura",
+        "value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='44'%3E%3Cpath d='M0 0l28 15L56 0v13L28 28 0 13z' fill='%23083b36' fill-opacity='.05'/%3E%3C/svg%3E\")",
+        "purpose": "Chevrones verde oscuro al 5% sobre tinte (--trama-oscura)."
+      },
+      {
+        "name": "costura",
+        "value": "2px dashed",
+        "purpose": "Separador universal: pespunte de etiqueta (blanco 85%, inset 5px), cabecera y preguntas (color-mix de --svc al 34-38%), contrahuella entre peldaños y separador de su lista (color de borde), filete entre citas sobre banda (blanco 38%)."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal sobre blanco (.rs-btn .rs-btn--primary). Al pasar, pulsar y enfocar usa --svc-ink.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Ver paquetes</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 12px 24px; font-family: var(--font-primary, 'Montserrat', system-ui, sans-serif); font-weight: 600; font-size: 16px; line-height: 1.2; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; white-space: nowrap; transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out; } .ds-btn:active { transform: translateY(1px) scale(0.99); transition-duration: 0.08s; } .ds-btn-primary { background-color: var(--rs-primary-text, #0F6E63); color: #fff; } .ds-btn-primary:hover { background-color: var(--svc-ink, #0A4A43); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(32, 180, 177, 0.15); } .ds-btn-primary:active { background-color: var(--svc-ink, #0A4A43); box-shadow: none; } .ds-btn-primary:focus-visible { outline: 2px solid var(--svc-ink, #0A4A43); outline-offset: 3px; }"
+    },
+    {
+      "name": "Botón fantasma",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Acción secundaria sobre blanco (.rs-btn .rs-btn--ghost).",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Escríbenos por WhatsApp</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 12px 24px; font-family: var(--font-primary, 'Montserrat', system-ui, sans-serif); font-weight: 600; font-size: 16px; line-height: 1.2; background: transparent; color: var(--rs-primary-text, #0F6E63); border: 1.5px solid var(--rs-primary, #20B4B1); border-radius: 4px; text-decoration: none; white-space: nowrap; transition: background-color 0.2s ease-in-out; } .ds-btn-ghost:hover { background: rgba(32, 180, 177, 0.05); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--svc-ink, #0A4A43); outline-offset: 3px; }"
+    },
+    {
+      "name": "Banda con trama y botones sobre banda",
+      "kind": "custom",
+      "refersTo": "banda",
+      "description": "Sección a todo el ancho en el color del servicio con chevrones tono sobre tono (.rs-band); dentro, el botón blanco y el de borde.",
+      "html": "<section class=\"ds-band\"><h2 class=\"ds-band-title\">Tu sitio, <em>a tu nombre</em></h2><div class=\"ds-band-ctas\"><a class=\"ds-band-btn\" href=\"#\">Quiero este paquete</a><a class=\"ds-band-btn ds-band-btn--borde\" href=\"#\">Ver demos</a></div></section>",
+      "css": ".ds-band { padding: 48px 24px; background-color: var(--svc, #0F6E63); background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='44'%3E%3Cpath d='M0 0l28 15L56 0v13L28 28 0 13z' fill='%23fff' fill-opacity='.07'/%3E%3C/svg%3E\"); color: #fff; } .ds-band-title { margin: 0; font-family: var(--font-elegant, 'Playfair Display', Georgia, serif); font-weight: 700; font-size: 36px; line-height: 1.2; letter-spacing: -0.01em; color: #fff; } .ds-band-title em { font-style: italic; color: var(--svc-glow, #7DE8E6); } .ds-band-ctas { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; } .ds-band-btn { display: inline-flex; align-items: center; height: 48px; padding: 12px 24px; font-family: var(--font-primary, 'Montserrat', system-ui, sans-serif); font-weight: 600; font-size: 16px; border-radius: 4px; text-decoration: none; background: #fff; color: var(--svc, #0F6E63); transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out; } .ds-band-btn:hover { background: var(--svc-soft, #E6F5F4); color: var(--svc-ink, #0A4A43); } .ds-band-btn--borde { background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.85); } .ds-band-btn--borde:hover { background: rgba(255, 255, 255, 0.14); color: #fff; } .ds-band-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Etiqueta cosida",
+      "kind": "chip",
+      "refersTo": "etiqueta-cosida",
+      "description": "Bloque de color con pespunte punteado, girado -2° (.rs-tag). Lleva un dato propio o es el titular de la sección; la variante clara va sobre banda oscura (.rs-tag--claro .rs-tag--derecha).",
+      "html": "<div class=\"ds-tag-row\"><span class=\"ds-tag\" aria-hidden=\"true\">4 pasos, todo por WhatsApp</span><span class=\"ds-tag ds-tag--claro ds-tag--derecha\" aria-hidden=\"true\">Listo en 3 días</span></div>",
+      "css": ".ds-tag-row { display: flex; flex-wrap: wrap; gap: 28px; padding: 20px; } .ds-tag { position: relative; display: inline-block; padding: 13px 30px 12px; background: var(--svc, #0F6E63); color: #fff; font-family: var(--font-informal, 'Patrick Hand', cursive); font-weight: 400; font-size: 27px; line-height: 1.1; letter-spacing: 0.01em; white-space: nowrap; rotate: -2deg; box-shadow: 0 10px 18px -12px rgba(8, 59, 54, 0.55); } .ds-tag::before { content: ''; position: absolute; inset: 5px; border: 2px dashed rgba(255, 255, 255, 0.85); pointer-events: none; } .ds-tag--claro { background: #fff; color: var(--svc, #0F6E63); } .ds-tag--claro::before { border-color: var(--svc, #0F6E63); opacity: 0.75; } .ds-tag--derecha { rotate: 2deg; } @media (max-width: 767px) { .ds-tag { font-size: 22px; padding: 11px 22px 10px; } } @media (max-width: 400px) { .ds-tag { font-size: 20px; padding: 10px 18px 9px; max-width: calc(100vw - 32px); white-space: normal; } }"
+    },
+    {
+      "name": "Paso con número grande y rótulo",
+      "kind": "custom",
+      "refersTo": "numero-grande",
+      "description": "Números en círculos de tamaño desigual (.rs-num con --size), rótulo en Amatic SC (.rs-hand), nota en Patrick Hand (.rs-note) y flecha punteada (DashArrow). Hasta 767px las flechas se ocultan salvo .rs-arrow--siempre.",
+      "html": "<div class=\"ds-paso\"><span class=\"ds-num\" style=\"--size: 96px\">1</span><div><p class=\"ds-hand\">Nos cuentas tu negocio</p><p class=\"ds-note\">por WhatsApp, en 15 minutos</p></div><svg class=\"ds-arrow\" viewBox=\"0 0 140 84\" width=\"140\" height=\"84\" aria-hidden=\"true\"><path class=\"ds-arrow-trazo\" d=\"M6 8 C 26 62, 78 78, 132 58\"/><path d=\"M118 50 L134 58 L122 72\"/></svg><span class=\"ds-num\" style=\"--size: 64px\">2</span></div>",
+      "css": ".ds-paso { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; padding: 16px; } .ds-paso p { margin: 0; } .ds-num { --size: 88px; flex-shrink: 0; display: grid; place-items: center; width: var(--size); height: var(--size); border-radius: 50%; background: var(--svc, #0F6E63); color: #fff; font-family: var(--font-elegant, 'Playfair Display', Georgia, serif); font-weight: 700; font-style: italic; font-size: calc(var(--size) * 0.56); line-height: 1; padding-bottom: calc(var(--size) * 0.04); } .ds-hand { font-family: var(--font-accent, 'Amatic SC', cursive); font-weight: 700; font-size: 40px; line-height: 0.98; letter-spacing: 0.015em; color: var(--color-fg, #2C2C2C); } .ds-note { margin-top: 8px; font-family: var(--font-informal, 'Patrick Hand', cursive); font-size: 19px; line-height: 1.25; color: var(--svc, #0F6E63); } .ds-arrow { display: block; overflow: visible; color: var(--rs-primary, #20B4B1); width: 120px; height: auto; } .ds-arrow path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; } .ds-arrow .ds-arrow-trazo { stroke-dasharray: 2 9; }"
+    },
+    {
+      "name": "Escalera de paquetes",
+      "kind": "custom",
+      "refersTo": "peldano-paquete",
+      "description": "Los tres paquetes como una sola pieza: peldaños pegados que suben, huella de 8px en --svc, contrahuella punteada y una sombra compartida (PackagesGrid + ServiceCard). En el sitio un kiwi de 92px va parado sobre cada huella.",
+      "html": "<div class=\"ds-escalera\"><div class=\"ds-peldano\"><h3 class=\"ds-peldano-titulo\">Lanzamiento</h3><div class=\"ds-peldano-precio\">$6,000 MXN</div><p class=\"ds-peldano-entrega\">listo en 3 días hábiles</p><ul class=\"ds-peldano-lista\"><li><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>Landing de 1 página con 5-7 secciones</span></li><li><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>Formulario de contacto funcional</span></li></ul><a class=\"ds-peldano-cta\" href=\"#\">Quiero este paquete</a></div><div class=\"ds-peldano\"><h3 class=\"ds-peldano-titulo\">Profesional</h3><div class=\"ds-peldano-precio\">$12,000 MXN</div><p class=\"ds-peldano-entrega\">listo en 7 días hábiles</p><ul class=\"ds-peldano-lista\"><li class=\"ds-peldano-suma\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>Todo del paquete Lanzamiento</span></li><li><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>5-7 páginas individuales</span></li></ul><a class=\"ds-peldano-cta\" href=\"#\">Quiero este paquete</a></div><div class=\"ds-peldano\"><h3 class=\"ds-peldano-titulo\">Avanzado</h3><div class=\"ds-peldano-precio\">$20,000 MXN</div><p class=\"ds-peldano-entrega\">listo en 12 días hábiles</p><ul class=\"ds-peldano-lista\"><li class=\"ds-peldano-suma\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>Todo del paquete Profesional</span></li><li><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>Tienda online con carrito de compras</span></li></ul><a class=\"ds-peldano-cta\" href=\"#\">Quiero este paquete</a></div></div>",
+      "css": ".ds-escalera { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; align-items: stretch; filter: drop-shadow(0 26px 30px rgba(8, 59, 54, 0.16)); } .ds-peldano { display: flex; flex-direction: column; padding: 30px 28px 28px; background: #fff; border-radius: 0; border-top: 8px solid var(--svc, #0F6E63); } .ds-peldano:nth-child(1) { margin-top: 112px; } .ds-peldano:nth-child(2) { margin-top: 56px; } .ds-peldano + .ds-peldano { border-left: 2px dashed var(--rs-border, #E5E5E5); } .ds-peldano-titulo { margin: 0; font-family: var(--font-primary, 'Montserrat', system-ui, sans-serif); font-weight: 600; font-size: 18px; line-height: 1.3; color: var(--color-fg, #2C2C2C); } .ds-peldano-precio { margin-top: 8px; font-family: var(--font-elegant, 'Playfair Display', Georgia, serif); font-weight: 700; font-size: 29px; line-height: 1.05; letter-spacing: -0.01em; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; color: var(--svc, #0F6E63); } .ds-peldano-entrega { margin: 6px 0 0; font-family: var(--font-informal, 'Patrick Hand', cursive); font-size: 19px; line-height: 1.25; color: var(--color-fg, #2C2C2C); } .ds-peldano-lista { flex-grow: 1; list-style: none; margin: 18px 0 24px; padding: 18px 0 0; border-top: 2px dashed var(--rs-border, #E5E5E5); } .ds-peldano-lista li { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; font-family: var(--font-primary, 'Montserrat', system-ui, sans-serif); font-size: 14px; line-height: 1.4; color: var(--color-fg, #2C2C2C); } .ds-peldano-lista svg { flex-shrink: 0; margin-top: 2px; color: var(--rs-primary-text, #0F6E63); } .ds-peldano-suma span { font-weight: 600; } .ds-peldano-cta { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 12px 24px; background: var(--rs-primary-text, #0F6E63); color: #fff; font-family: var(--font-primary, 'Montserrat', system-ui, sans-serif); font-weight: 600; font-size: 16px; border-radius: 4px; text-decoration: none; white-space: nowrap; transition: background-color 0.2s ease-in-out; } .ds-peldano-cta:hover { background: var(--svc-ink, #0A4A43); } .ds-peldano-cta:focus-visible { outline: 2px solid var(--svc-ink, #0A4A43); outline-offset: 3px; } @media (max-width: 767px) { .ds-escalera { grid-template-columns: 1fr; row-gap: 96px; filter: drop-shadow(0 16px 20px rgba(8, 59, 54, 0.14)); } .ds-peldano:nth-child(1) { margin: 0 44px 0 0; } .ds-peldano:nth-child(2) { margin: 0 22px 0 0; } .ds-peldano + .ds-peldano { border-left: none; } .ds-peldano-precio { font-size: 32px; } }"
+    },
+    {
+      "name": "Citas de clientes",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Testimonios sin tarjetas, sobre banda oscura: citas en Playfair separadas por costura blanca, en dos columnas (TestimonialsSection). En móvil se pliegan tras la tercera con un botón manuscrito (aria-expanded).",
+      "html": "<div class=\"ds-citas-banda\"><ul class=\"ds-citas\"><li class=\"ds-cita\"><blockquote><p>Nos entregaron el sitio antes de lo que dijeron.</p></blockquote><p class=\"ds-cita-pie\"><strong>Nombre del cliente</strong>Negocio, giro</p></li><li class=\"ds-cita\"><blockquote><p>Ahora los clientes nos encuentran y nos escriben por WhatsApp.</p></blockquote><p class=\"ds-cita-pie\"><strong>Nombre del cliente</strong>Negocio, giro</p></li></ul></div>",
+      "css": ".ds-citas-banda { padding: 32px 24px; background-color: var(--svc, #0F6E63); background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='44'%3E%3Cpath d='M0 0l28 15L56 0v13L28 28 0 13z' fill='%23fff' fill-opacity='.07'/%3E%3C/svg%3E\"); } .ds-citas { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 48px; } .ds-cita { break-inside: avoid; padding: 22px 0 24px; border-top: 2px dashed rgba(255, 255, 255, 0.38); } .ds-cita blockquote { margin: 0; } .ds-cita blockquote p { margin: 0; font-family: var(--font-elegant, 'Playfair Display', Georgia, serif); font-size: 21px; line-height: 1.35; color: #fff; } .ds-cita:nth-child(3n + 1) blockquote p { font-style: italic; font-weight: 700; font-size: 25px; line-height: 1.22; } .ds-cita-pie { margin: 14px 0 0; font-family: var(--font-primary, 'Montserrat', system-ui, sans-serif); font-size: 14px; line-height: 1.4; color: rgba(255, 255, 255, 0.86); } .ds-cita-pie strong { display: block; font-family: var(--font-informal, 'Patrick Hand', cursive); font-weight: 400; font-size: 20px; line-height: 1.1; color: #fff; } @media (max-width: 767px) { .ds-citas { columns: 1; } .ds-cita blockquote p { font-size: 19px; } .ds-cita:nth-child(3n + 1) blockquote p { font-size: 22px; } }"
+    },
+    {
+      "name": "Campo de formulario",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Etiqueta arriba, campo de 48px con halo turquesa al enfocar (.input-label, .input-field).",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Nombre de tu negocio</span><input class=\"ds-field-input\" type=\"text\" placeholder=\"Taller García\"></label>",
+      "css": ".ds-field { display: block; max-width: 360px; } .ds-field-label { display: block; margin-bottom: 8px; font-family: var(--font-primary, 'Montserrat', system-ui, sans-serif); font-weight: 500; font-size: 14px; line-height: 1.4; letter-spacing: 0.02em; color: var(--color-fg, #2C2C2C); } .ds-field-input { display: block; width: 100%; height: 48px; padding: 12px 16px; background: #fff; color: var(--color-fg, #2C2C2C); font-family: var(--font-primary, 'Montserrat', system-ui, sans-serif); font-size: 16px; line-height: 1.4; border: 1px solid var(--color-border, #E5E5E5); border-radius: 4px; transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out; } .ds-field-input::placeholder { color: var(--rs-text-subtle, #6B7280); } .ds-field-input:focus { outline: none; border-color: var(--rs-primary, #20B4B1); box-shadow: 0 0 0 3px rgba(32, 180, 177, 0.1); }"
+    },
+    {
+      "name": "Enlace de navegación",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Cabecera blanca con costura punteada; el enlace dibuja un subrayado cosido al pasar y lo conserva en la página actual.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" href=\"#\" aria-current=\"page\">Paquetes</a><a class=\"ds-nav-link\" href=\"#\">Servicios</a><a class=\"ds-nav-link\" href=\"#\">Portafolio</a></nav>",
+      "css": ".ds-nav { position: relative; display: flex; align-items: center; gap: 26px; height: 72px; padding: 0 24px; background: #fff; border-bottom: 1px solid var(--rs-border, #E5E5E5); } .ds-nav::after { content: ''; position: absolute; left: 0; right: 0; bottom: 4px; border-top: 2px dashed color-mix(in srgb, var(--svc, #0F6E63) 34%, transparent); pointer-events: none; } .ds-nav-link { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: var(--color-fg, #2C2C2C); font-family: var(--font-primary, 'Montserrat', system-ui, sans-serif); font-weight: 500; font-size: 14px; text-decoration: none; transition: color 0.2s ease-in-out; } .ds-nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 7px; border-top: 2px dashed var(--svc, #0F6E63); scale: 0 1; transform-origin: left; transition: scale 0.3s cubic-bezier(0.22, 1, 0.36, 1); } .ds-nav-link:hover, .ds-nav-link[aria-current='page'] { color: var(--svc, #0F6E63); } .ds-nav-link:hover::after, .ds-nav-link[aria-current='page']::after { scale: 1 1; } .ds-nav-link[aria-current='page'] { font-weight: 600; } .ds-nav-link:focus-visible { outline: 2px solid var(--svc, #0F6E63); outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Lista cosida de preguntas",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Renglones <details> separados por costura punteada; el abierto se tiñe completo (FaqList).",
+      "html": "<div class=\"ds-faq\"><details class=\"ds-faq-item\" open><summary class=\"ds-faq-q\">¿El sitio queda a mi nombre?<svg class=\"ds-faq-mas\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M12 5v14\"/></svg></summary><p class=\"ds-faq-a\">Sí. Dominio, hosting y código quedan en tus cuentas desde el primer día.</p></details><details class=\"ds-faq-item\"><summary class=\"ds-faq-q\">¿Cómo se paga?<svg class=\"ds-faq-mas\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M12 5v14\"/></svg></summary><p class=\"ds-faq-a\">La mitad para arrancar y la mitad al entregar.</p></details></div>",
+      "css": ".ds-faq { border-top: 2px dashed color-mix(in srgb, var(--svc, #0F6E63) 38%, transparent); } .ds-faq-item { border-bottom: 2px dashed color-mix(in srgb, var(--svc, #0F6E63) 38%, transparent); transition: background-color 0.2s ease-in-out; } .ds-faq-item[open] { background-color: var(--svc-soft, #E6F5F4); } .ds-faq-q { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; padding: 14px 12px; font-family: var(--font-primary, 'Montserrat', system-ui, sans-serif); font-weight: 600; font-size: 17px; line-height: 1.35; color: var(--color-fg, #2C2C2C); cursor: pointer; list-style: none; } .ds-faq-q::-webkit-details-marker { display: none; } .ds-faq-q:hover { color: var(--svc, #0F6E63); } .ds-faq-q:focus-visible { outline: 2px solid var(--svc, #0F6E63); outline-offset: 3px; } .ds-faq-mas { flex-shrink: 0; color: var(--svc, #0F6E63); transition: rotate 0.3s cubic-bezier(0.22, 1, 0.36, 1); } .ds-faq-item[open] .ds-faq-mas { rotate: 45deg; } .ds-faq-a { margin: 0; padding: 0 12px 22px; max-width: 68ch; font-family: var(--font-primary, 'Montserrat', system-ui, sans-serif); font-size: 16px; line-height: 1.6; color: #4B5563; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El taller del kiwi",
+    "overview": "Cada página es una escena dibujada donde el kiwi hace el trabajo. El sistema hereda la infografía ilustrada de los sitios Apterynet v2 de la propia agencia y la monta sobre los tokens de marca que ya existían: la familia turquesa, Montserrat con Playfair Display, las manuscritas Patrick Hand y Amatic SC, y las 49 ilustraciones del kiwi. La dirección la fijó el dueño de la marca; no salió de un sorteo de estilos.\n\nLa página alterna blanco con bandas a todo el ancho en un color profundo y trama de chevrones tono sobre tono. Entre dos secciones va una etiqueta cosida, girada un par de grados, montada justo sobre la costura. Los pasos se cuentan con números grandes en círculos de tamaño desigual, las notas se escriben a mano y las flechas son punteadas y curvas. La costura punteada (2px dashed) es el hilo que une todo: el pespunte de la etiqueta, el borde bajo la cabecera, el subrayado del menú, los renglones de las preguntas, la contrahuella entre paquetes, el filete entre citas.\n\nEl movimiento es de papel recortado: cada capa de una escena se desplaza a su propia profundidad con el scroll y, en escritorio, con el ratón. Nada depende de la animación para verse: no hay portada de entrada, el héroe está completo desde el primer cuadro, y con `prefers-reduced-motion` la página queda completa y quieta.",
+    "keyCharacteristics": [
+      "Bandas de color profundo con trama de chevrones, alternadas con blanco.",
+      "Etiquetas cosidas giradas ±2°, sobre la costura entre secciones, cada una con un dato propio.",
+      "Números en Playfair itálica dentro de círculos de tamaños distintos entre hermanos.",
+      "Rótulos en Amatic SC y notas en Patrick Hand; titulares en Playfair; lectura en Montserrat.",
+      "Escenas de kiwis por capas con parallax de scroll y de puntero.",
+      "Un color profundo por servicio, que tiñe todas las piezas de su página.",
+      "Costura punteada como separador universal en lugar de líneas sólidas o barras."
+    ],
+    "rules": [
+      {
+        "name": "La Regla del Color de Servicio",
+        "body": "Las piezas del taller nunca llevan un color fijo: leen `--svc`, `--svc-soft`, `--svc-ink` y `--svc-glow`. Para cambiar de color se pone `data-svc` en el contenedor; no se reescribe la pieza.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla del Blanco sobre Profundo",
+        "body": "Texto blanco solo sobre `--svc` o `--svc-ink`. Nunca sobre el turquesa de marca, que no alcanza contraste AA.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla de la Trama",
+        "body": "Toda región de color lleva la trama de chevrones (56×44 px): blanca al 7% sobre color profundo (`--trama-clara`), verde muy oscuro al 5% sobre tinte (`--trama-oscura`). Un plano de color liso no es una banda.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla de la Mano",
+        "body": "Las manuscritas solo rotulan: etiquetas, títulos de paso, notas y apuntes. Nunca párrafos, nunca botones de acción (`.rs-btn`), nunca campos de formulario. Un control menor que es él mismo una etiqueta o un apunte (el \"Cerrar\" cosido de la vista grande, el \"Ver los otros testimonios\" subrayado con puntos) sí puede ir a mano, a 19–20px y con 44px de alto.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla del Titular Único",
+        "body": "Un solo `.rs-display` por página. Todo lo demás baja a `.rs-h1` o `.rs-h2`.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla de la Costura",
+        "body": "Una sección que lleva etiqueta en su borde superior se marca con `.rs-seam` y no puede usar `overflow: hidden`; si necesita recortar, usa `overflow-x: clip`. Lo mismo vale para cualquier contenedor de una escena: `hidden` lo convierte en contenedor de scroll y apaga el parallax.",
+        "section": "layout"
+      },
+      {
+        "name": "La Regla de la Capa",
+        "body": "Nunca es capa el elemento LCP (la demo del héroe queda fija) ni un texto de lectura. Las capas son kiwis, etiquetas, notas, dispositivos secundarios y números.",
+        "section": "elevation"
+      },
+      {
+        "name": "La Regla de la Curva",
+        "body": "Toda transición de sección o microinteracción usa `--ease-signature` (`cubic-bezier(0.22, 1, 0.36, 1)`); los cambios de estado simples (color, borde) usan `ease-in-out` a 0.2s. Duraciones: 0.2s rápida, 0.3s normal, 0.4s lenta. Ninguna animación rebasa su valor final: no existe token de rebote, y la palomita y la confirmación de un formulario crecen hasta 1 sin pasarse.",
+        "section": "elevation"
+      },
+      {
+        "name": "La Regla de la Etiqueta con Dato",
+        "body": "Una etiqueta cosida solo existe si trae su propio dato (un precio, un plazo, una cuenta, una fecha) o si es el titular real de la sección. Una etiqueta que solo repite el nombre de la sección se quita.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "**Haz** que cada página abra con una escena del kiwi haciendo el trabajo de esa página, armada con `<KiwiScene>` y capas `.rs-layer` de profundidades distintas (0.2 a 1.25).",
+      "**Haz** que toda pieza lea `--svc`, `--svc-soft`, `--svc-ink` y `--svc-glow`, y cambia el color con `data-svc` en el contenedor.",
+      "**Haz** que la etiqueta cosida vaya sobre la costura entre dos secciones (`.rs-seam` + `.rs-tag--seam`) y que diga un dato propio (precio, plazo, cuenta, fecha) con `aria-hidden=\"true\"`, o que sea el `<h2>` real de la sección.",
+      "**Haz** que lo que se acumula se vea acumulado: los paquetes son peldaños pegados de una escalera con una sola sombra, no tarjetas sueltas.",
+      "**Haz** que el héroe esté completo desde el primer cuadro, sin portada ni animación de entrada.",
+      "**Haz** desiguales los números hermanos (`--size` distinto en cada `.rs-num`) y escalona las secuencias en zigzag.",
+      "**Haz** las separaciones con costura punteada de 2px en el color del servicio.",
+      "**Haz** que el precio y el plazo sean lo más grande de su peldaño o de su héroe, con el precio en una sola línea.",
+      "**Haz** que el contenido se vea sin animación y sin JavaScript; la página con `prefers-reduced-motion` queda completa y estática.",
+      "**Haz** los objetivos táctiles de 44px o más y conserva el contraste AA: texto blanco solo sobre `--svc` o `--svc-ink`.",
+      "**Haz** los iconos con kiwis o con `lucide-react` a un solo grosor.",
+      "**Haz** los estilos nuevos en el módulo CSS de la página; las piezas globales viven en `taller.css` y no se duplican."
+    ],
+    "donts": [
+      "**No** pongas una etiqueta en mayúsculas ni un antetítulo encima de un titular. La etiqueta cosida va en la costura, no sobre el h2.",
+      "**No** pongas una etiqueta cosida que solo repita el nombre de la sección. Si no trae un dato ni es el titular, sobra.",
+      "**No** armes una página con tres tarjetas iguales en fila ni con encabezados centrados en serie. Alterna anchos, escalona o conviértelo en lista o escena.",
+      "**No** metas los testimonios en tarjetas: son citas tipográficas separadas por costura.",
+      "**No** uses emojis ni glifos (✓ → ★) como iconos.",
+      "**No** pongas una barra de color sólido en un solo lado de una caja redondeada. Usa borde completo, tinte o la etiqueta cosida. (El hilo punteado de una línea de tiempo no es una barra: es costura. La huella de 8px de un peldaño tampoco: va sobre una caja de esquina viva y es el escalón mismo.)",
+      "**No** pongas texto blanco sobre el turquesa de marca ni lo uses como color de texto.",
+      "**No** uses texto degradado, vidrio o desenfoque decorativo, sombras duras sin desenfoque ni curvas de rebote o animaciones que rebasen su valor final.",
+      "**No** tapes el héroe con una portada de entrada ni lo hagas esperar a una animación.",
+      "**No** hagas capa (`.rs-layer`) al elemento LCP ni a un texto de lectura.",
+      "**No** pongas `overflow: hidden` en una sección con etiqueta en la costura o con una escena; usa `overflow-x: clip`.",
+      "**No** escribas párrafos, botones de acción ni campos en las manuscritas.",
+      "**No** uses los kiwis `kiwi-paso-1` a `kiwi-paso-4`: llevan texto viejo incrustado.",
+      "**No** muestres foto ni datos personales del fundador."
+    ]
+  }
+}

@@ -10,6 +10,9 @@ export interface HistoriaItem {
   texto: string
 }
 
+// `fuente` es documentación interna (de dónde sale la cifra): NO se muestra en el sitio.
+// HeroSection y TestimonialsSection del Home buscan las cifras por el inicio de `etiqueta`
+// ('negocios', 'año de fundación'): no cambiar esos prefijos ni sus valores.
 export interface CifraItem {
   valor: string
   etiqueta: string
@@ -23,7 +26,7 @@ export interface ValorItem {
 
 export const nosotros = {
   hero: {
-    titulo: 'No somos una agencia grande. Somos honestidad con IA.',
+    titulo: 'Somos una agencia pequeña que trabaja con IA y habla de frente.',
     bajada: 'Desde 2015 construimos sitios para negocios mexicanos. Hoy lo hacemos con IA supervisada por especialistas, precio fijo y sin mensualidades.'
   },
 
@@ -31,22 +34,22 @@ export const nosotros = {
     {
       anio: 2015,
       titulo: 'Kiwinet, Ciudad de México',
-      texto: 'En octubre de 2015 empezamos operando como Kiwinet: sitios web, diseño gráfico y hospedaje para negocios locales.'
+      texto: 'En octubre de 2015 empezamos a operar como Kiwinet: sitios web, diseño gráfico y hospedaje para negocios locales.'
     },
     {
       anio: 2017,
-      titulo: 'Nace Apterynet',
-      texto: 'Nos transformamos en Apterynet. El nombre viene de Apteryx, el nombre científico del kiwi —nuestro logo desde entonces— más internet.'
+      titulo: 'Kiwinet se transforma en Apterynet',
+      texto: 'El nombre une Apteryx, el nombre científico del kiwi, con internet. El kiwi es nuestro logo desde entonces.'
     },
     {
       anio: 2020,
-      titulo: 'Clientes de años, no de proyectos sueltos',
-      texto: 'Empresas como Creativos Espacios (cliente desde 2007) y SteamCleaning (2015-2022) confiaron en nosotros por años, no por un solo sitio.'
+      titulo: 'Clientes que se quedan por años',
+      texto: 'Creativos Espacios es cliente desde 2007 y SteamCleaning lo fue de 2015 a 2022. Con los dos trabajamos el sitio en varias etapas.'
     },
     {
       anio: 2026,
       titulo: 'Rallusigence: IA supervisada por especialistas',
-      texto: 'La misma honestidad de siempre, ahora con IA que construye más rápido. Precio fijo, entrega total, sin mensualidades.'
+      texto: 'Seguimos hablando de frente y ahora la IA nos ayuda a construir más rápido. El precio es fijo y está publicado, la entrega es en 3, 7 o 12 días hábiles y el sitio queda en tus cuentas.'
     }
   ] as HistoriaItem[],
 
@@ -73,30 +76,57 @@ export const nosotros = {
     }
   ] as CifraItem[],
 
-  valores: [
+  // Procedimiento y forma de trabajar: currículum de la agencia (2018), autorizado para usarse.
+  procedimiento: [
+    'Estudiamos e identificamos',
+    'Diseñamos',
+    'Probamos',
+    'Programamos',
+    'Revisamos',
+    'Lanzamos'
+  ],
+
+  formaDeTrabajar: [
     {
-      titulo: 'Honestidad primero',
-      texto: 'Es nuestro valor fundacional desde 2015: decimos lo que sí podemos hacer y lo que no, sin prometer de más.'
+      titulo: 'Design thinking',
+      texto: 'Validamos que el sitio mejore tu negocio y cuidamos la experiencia de quien lo visita.'
     },
     {
-      titulo: 'Precio fijo, sin sorpresas',
-      texto: 'El precio está publicado en el sitio. Lo que ves es lo que pagas, sin cotizaciones que duran semanas.'
+      titulo: 'Ágil',
+      texto: 'Entregas cortas y gestión clara: te mandamos avances mientras construimos.'
     },
     {
-      titulo: 'El sitio es tuyo',
-      texto: 'Dominio, hosting y código quedan en tus cuentas. No dependes de nosotros después de la entrega.'
-    },
-    {
-      titulo: 'Sin reuniones que no necesitas',
-      texto: 'Todo el proceso corre por WhatsApp o chat. Tu tiempo vale y no te lo quitamos en juntas.'
+      titulo: 'Lean',
+      texto: 'Construimos solo lo que resuelve una necesidad de tu negocio.'
     }
   ] as ValorItem[],
 
+  valores: [
+    {
+      titulo: 'Honestidad primero',
+      texto: 'Es nuestro valor fundacional desde 2015. Te decimos qué podemos hacer y qué queda fuera, y prometemos solo lo que vamos a entregar.'
+    },
+    {
+      titulo: 'Precio fijo y publicado',
+      texto: 'El precio de cada paquete está en el sitio y es el que pagas. Lo conoces antes de escribirnos.'
+    },
+    {
+      titulo: 'El sitio es tuyo',
+      texto: 'Dominio, hosting y código quedan en tus cuentas. Después de la entrega decides con quién seguir.'
+    },
+    {
+      titulo: 'Todo por WhatsApp o chat',
+      texto: 'El proceso completo corre por mensaje, así que sigues atendiendo tu negocio mientras avanzamos.'
+    }
+  ] as ValorItem[],
+
+  // Lo que queda fuera de la oferta (PRODUCT.md): redes sociales, diseño gráfico, animación y
+  // hospedaje como servicios; mensualidades; citas presenciales; plantillas genéricas.
   loQueNoSomos: [
-    'No somos una agencia de marketing: no hacemos campañas ni redes sociales (por ahora).',
-    'No cobramos mensualidades de mantenimiento: entregamos y tú eres dueño total.',
-    'No hacemos citas ni visitas presenciales: todo por WhatsApp o chat.',
-    'No usamos plantillas genéricas de Wix o Squarespace: cada sitio se construye específicamente para tu negocio.'
+    'Redes sociales, diseño gráfico, animación y hospedaje quedan fuera de lo que ofrecemos.',
+    'Entregamos el sitio y tú eres el dueño total: no cobramos mensualidades de mantenimiento.',
+    'Atendemos por WhatsApp o chat. No hacemos citas ni visitas presenciales.',
+    'Cada sitio se construye para tu negocio. No usamos plantillas genéricas de Wix o Squarespace.'
   ],
 
   modeloAnonimo: {

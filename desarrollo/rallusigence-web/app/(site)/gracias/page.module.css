@@ -1,108 +1,135 @@
-/* === PAGE LAYOUT === */
+/* /gracias — confirmación sobre banda con trama, con el kiwi que sale de la bolsa. */
 .page {
-  min-height: calc(100vh - 200px); /* Resta header + footer aprox */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 48px 0;
-  background-color: var(--color-bg);
+  overflow-x: clip;
 }
 
 .container {
-  max-width: 600px;
-  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 48px;
+  align-items: center;
+  max-width: var(--container-max);
+  min-height: min(640px, calc(100vh - 72px));
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 72px 24px 96px;
 }
 
 .content {
-  text-align: center;
-  padding: 48px;
-  background-color: var(--color-bg);
-  border: 1px solid var(--rs-border-soft);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-}
-
-/* === ICON === */
-.icon {
-  display: block;
-  width: 140px;
-  height: 140px;
-  margin-bottom: 20px;
-}
-
-/* === TEXT === */
-.content h1 {
-  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .description {
-  font-size: 18px;
-  line-height: 1.6;
-  color: var(--rs-text-subtle);
-  margin-bottom: 32px;
+  margin-top: 20px;
+  font-size: 19px;
+  line-height: var(--leading-relaxed);
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 40ch;
 }
 
 /* === CTA === */
-.content :global(.rs-btn) {
-  margin-bottom: 24px;
+.cta:global(.rs-btn) {
+  margin-top: 32px;
   max-width: 100%;
   white-space: normal;
+  background: #fff;
+  color: var(--svc);
+}
+
+.cta:global(.rs-btn):hover {
+  background: var(--svc-soft);
 }
 
 .backLink {
-  display: block;
-  width: fit-content;
-  margin: 0 auto;
-  color: var(--rs-text-subtle);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 14px;
+  color: #fff;
+  font-size: var(--text-body);
   text-decoration: underline;
-  text-decoration-color: var(--rs-border-soft);
-  font-size: 16px;
-  transition: var(--transition-base);
+  text-underline-offset: 4px;
 }
 
 .backLink:hover {
-  color: var(--rs-primary);
-  text-decoration-color: var(--rs-primary);
+  color: var(--svc-glow);
+}
+
+/* === ESCENA === */
+.escena {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+}
+
+.iconWrap {
+  --depth: 0.5;
+  position: absolute;
+  left: 14%;
+  top: 6%;
+  width: 62%;
+}
+
+.icon {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: graciasSube 0.7s var(--ease-out-cubic) 0.15s both;
+}
+
+@keyframes graciasSube {
+  from { transform: translateY(26px) rotate(-5deg); }
+  to   { transform: none; }
+}
+
+.cartero {
+  --depth: 1.1;
+  position: absolute;
+  right: 0;
+  bottom: 2%;
+  width: 27%;
+  height: auto;
+}
+
+.sello {
+  --depth: 0.8;
+  position: absolute;
+  left: 0;
+  bottom: 10%;
+  z-index: 2;
+}
+
+@media (max-width: 1024px) {
+  .container { gap: 32px; padding: 56px 20px 80px; }
 }
 
 /* === RESPONSIVE === */
 @media (max-width: 767px) {
-  .page {
-    padding: 24px 0;
-  }
-
   .container {
-    padding: 0 16px;
-  }
-
-  .content {
-    padding: 32px 20px;
+    grid-template-columns: 1fr;
+    gap: 36px;
+    min-height: 0;
+    padding: 40px 16px 64px;
   }
 
   .description {
-    font-size: 16px;
-    margin-bottom: 28px;
+    font-size: 17px;
+    margin-top: 14px;
   }
 
-  .icon {
-    width: 104px;
-    height: 104px;
-    margin-bottom: 16px;
-  }
-
-  .content :global(.rs-btn) {
-    display: block;
+  .cta:global(.rs-btn) {
     width: 100%;
+    height: auto;
+    min-height: 56px;
+    margin-top: 24px;
   }
+
+  .escena { aspect-ratio: 4 / 3; }
+  .iconWrap { left: 16%; top: 0; width: 60%; }
 }
-/* === WOW-1 === */
-.iconWrap { position: relative; display: inline-block; }
-@keyframes graciasPop {
-  0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
-  70%  { transform: scale(1.15) rotate(4deg); opacity: 1; }
-  100% { transform: scale(1) rotate(0deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .icon { animation: none; }
 }
-.icon { animation: graciasPop 0.6s var(--ease-out-cubic) 0.15s both; }
-@media (prefers-reduced-motion: reduce) { .icon { animation: none; } }

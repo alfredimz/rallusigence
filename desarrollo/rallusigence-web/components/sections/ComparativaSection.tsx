@@ -1,19 +1,28 @@
+'use client'
+
+import { useState } from 'react'
 import { columnas, filas, nota } from '@/lib/content/comparativa'
 import styles from './ComparativaSection.module.css'
 
 // Tabla comparativa real (<table> con scope). En móvil se apila por criterio
 // con CSS puro: cada celda muestra su encabezado vía data-col.
+// Se muestran las 4 filas que deciden la compra; las demás quedan en el HTML (hidden) y se abren con un botón.
+const CLAVE = 4
+
 export default function ComparativaSection() {
+  const [abierta, setAbierta] = useState(false)
+  const resto = filas.length - CLAVE
   return (
-    <section id="comparativa" aria-labelledby="comparativa-title" className={styles.section}>
+    <section id="comparativa" aria-labelledby="comparativa-title" className={`${styles.section} rs-seam`}>
+      <span className="rs-tag rs-tag--seam rs-tag--derecha rs-tag--fin" aria-hidden="true">Frente a 3 alternativas</span>
       <div className="section-wrapper">
         <div className={styles.head}>
           <h2 id="comparativa-title" className="rs-h2 reveal reveal--wipe">
             Rallusigence vs. las otras opciones
           </h2>
           <p className={`${styles.lead} reveal reveal--delay-1`}>
-            3 días, no 30. El precio está publicado, no se cotiza. Y el código, el dominio y el hosting
-            quedan en tus cuentas: no estás atado a nosotros.
+            Entregamos en días hábiles contados y con el precio a la vista. El código, el dominio y el hosting
+            quedan en tus cuentas, así que puedes irte cuando quieras.
           </p>
         </div>
 
@@ -37,8 +46,8 @@ export default function ComparativaSection() {
               </tr>
             </thead>
             <tbody>
-              {filas.map((f) => (
-                <tr key={f.criterio}>
+              {filas.map((f, n) => (
+                <tr key={f.criterio} hidden={n >= CLAVE && !abierta}>
                   <th scope="row" className={styles.criterio}>{f.criterio}</th>
                   {f.valores.map((v, i) => (
                     <td
@@ -54,6 +63,17 @@ export default function ComparativaSection() {
             </tbody>
           </table>
         </div>
+
+        {resto > 0 && (
+          <button
+            type="button"
+            className={styles.masFilas}
+            aria-expanded={abierta}
+            onClick={() => setAbierta((v) => !v)}
+          >
+            {abierta ? 'Ver solo lo esencial' : `Ver los otros ${resto} criterios`}
+          </button>
+        )}
 
         <p className={`${styles.nota} reveal`}>{nota}</p>
       </div>

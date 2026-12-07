@@ -7,13 +7,11 @@ import ComparativaSection from '@/components/sections/ComparativaSection'
 import TestimonialsSection from '@/components/sections/TestimonialsSection'
 import DemosTeaser from '@/components/sections/DemosTeaser'
 import ContactSection from '@/components/sections/ContactSection'
-import IntroOverlay from '@/components/sections/IntroOverlay'
 import StickyCTA from '@/components/ui/StickyCTA'
 
 export default function Home() {
   return (
     <>
-      <IntroOverlay />
       <main id="main">
         <HeroSection />
         <GarantiasStrip />

@@ -1,38 +1,37 @@
-/* === PAGE LAYOUT === */
+/* Página legal: de lectura. Cabecera clara con trama, texto a 68ch, sin escenas. */
 .page {
   background-color: var(--color-bg);
   min-height: 70vh;
-  padding: 48px 0;
 }
 
 .container {
-  max-width: 720px;
+  max-width: var(--container-max);
   margin: 0 auto;
   padding: 0 24px;
 }
 
+.cabecera .container {
+  padding-top: 56px;
+  padding-bottom: 60px;
+}
+
+.updated {
+  margin-top: 10px;
+  color: var(--svc-ink);
+}
+
+.cuerpo {
+  background: #fff;
+}
+
 .content {
-  background-color: var(--color-bg);
-  border: 1px solid var(--rs-border-soft);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
-  padding: 48px;
-}
-
-/* === TYPOGRAPHY === */
-.content h1 {
-  margin-bottom: 8px;
-}
-
-.content .updated {
-  color: var(--rs-text-subtle);
-  font-size: var(--text-small);
-  margin-bottom: 40px;
-  font-style: italic;
+  padding-top: 72px;
+  padding-bottom: 96px;
 }
 
 .section {
-  margin-bottom: 32px;
+  max-width: 68ch;
+  margin-bottom: 36px;
 }
 
 .section:last-child {
@@ -40,46 +39,54 @@
 }
 
 .content h2 {
-  margin-bottom: 16px;
-  color: var(--rs-primary);
+  margin-bottom: 10px;
+  font-size: 22px;
+  color: var(--color-fg);
 }
 
 .content p {
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.7;
-  color: var(--color-fg);
+  color: #374151;
   margin-bottom: 0;
+}
+
+.content a {
+  color: var(--rs-primary-text);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.content a:hover {
+  color: var(--svc-ink);
 }
 
 /* === RESPONSIVE === */
 @media (max-width: 767px) {
-  .page {
-    padding: 32px 0;
-  }
-
   .container {
     padding: 0 16px;
   }
 
+  .cabecera .container {
+    padding-top: 36px;
+    padding-bottom: 48px;
+  }
+
   .content {
-    padding: 32px 24px;
+    padding-top: 56px;
+    padding-bottom: 64px;
   }
 
   .section {
     margin-bottom: 28px;
   }
 
-  .content .updated {
-    margin-bottom: 32px;
+  .content h2 {
+    font-size: 20px;
   }
-}
 
-@media (max-width: 480px) {
-  .content {
-    border-left: none;
-    border-right: none;
-    border-radius: 0;
-    box-shadow: none;
-    padding: 24px 20px;
+  .content p {
+    font-size: var(--text-body);
   }
 }

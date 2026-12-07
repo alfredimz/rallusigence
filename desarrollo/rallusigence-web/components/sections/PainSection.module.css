@@ -1,5 +1,5 @@
 .section {
-  background: var(--rs-bg-soft);
+  background: #fff;
 }
 
 /* Dos columnas: 5/12 título + kiwi explorador · 7/12 lista. Nada centrado. */
@@ -13,15 +13,6 @@
 .titleWrap {
   position: sticky;
   top: 104px;
-}
-
-.eyebrow {
-  font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--rs-red-vivid);
-  margin-bottom: 14px;
 }
 
 .explorador {
@@ -71,7 +62,6 @@
     gap: 16px;
   }
   .layout { align-items: start; }
-  .eyebrow { grid-column: 1 / -1; margin-bottom: 0; }
   .explorador { width: 150px; margin: 0; }
 }
 

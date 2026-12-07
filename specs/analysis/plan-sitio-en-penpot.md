@@ -1,5 +1,5 @@
 # Plan: rallusigence.net completo en Penpot (editable, sincronizable desde el código)
-Creado: 2026-11-09 · Estado: PROPUESTA, esperando decisión de Alfredo · Propósito: que el sitio exista visualmente en Penpot para
+Creado: 2026-11-09 · Estado: EN EJECUCIÓN (opción C) — 2026-11-11 Alfredo dijo "vamos a maquetar en penpot el sitio": herramienta `herramientas/dom2penpot/` construida (C1, C2, C5); falta C3 componentes y la corrida C4 con el plugin conectado · Propósito: que el sitio exista visualmente en Penpot para
 revisar, anotar y proponer cambios ahí, sin que el archivo quede obsoleto a la primera modificación del código.
 
 ## 0. Resumen en una frase

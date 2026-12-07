@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 import { trackCtaClick, trackWhatsAppClick } from '@/lib/analytics'
 import { waLink } from '@/lib/contacto'
@@ -13,6 +14,8 @@ export default function Header() {
   const [isHidden, setIsHidden] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const lastScrollY = useRef(0)
+  const pathname = usePathname()
+  const isCurrent = (href: string) => (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`))
 
   useEffect(() => {
     const handleScroll = () => {
@@ -60,7 +63,8 @@ export default function Header() {
     { label: 'Portafolio', href: '/portafolio' },
     { label: 'Cómo funciona', href: '/como-funciona' },
     { label: 'Nosotros', href: '/nosotros' },
-    { label: 'Blog', href: '/blog' }
+    { label: 'Blog', href: '/blog' },
+    { label: 'Contacto', href: '/#contacto' }
   ]
 
   return (
@@ -69,7 +73,7 @@ export default function Header() {
         Ir al contenido principal
       </a>
       <header
-        className={`nav-header ${isScrolled ? 'nav-header--scrolled' : ''} ${isHidden ? 'nav-header--hidden' : ''}`}
+        className={`nav-header ${styles.header} ${isScrolled ? 'nav-header--scrolled' : ''} ${isHidden ? 'nav-header--hidden' : ''}`}
       >
         <div className={styles.container}>
           <Link href="/" className={styles.logo} onClick={closeMenu}>
@@ -89,6 +93,7 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 className={styles.navLink}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
               >
                 {item.label}
               </Link>
@@ -125,7 +130,7 @@ export default function Header() {
         {/* Mobile Menu Overlay */}
         {isMenuOpen && (
           <div
-            className={styles.mobileOverlay}
+            className={`${styles.mobileOverlay} rs-band`}
             id="mobile-menu"
             role="dialog"
             aria-modal="true"
@@ -139,7 +144,8 @@ export default function Header() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={styles.mobileNavLink}
+                    className={`rs-hand ${styles.mobileNavLink}`}
+                    aria-current={isCurrent(item.href) ? 'page' : undefined}
                     onClick={closeMenu}
                   >
                     {item.label}
@@ -147,10 +153,10 @@ export default function Header() {
                 ))}
               </nav>
 
-              <div style={{ marginTop: '32px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <div className={styles.mobileCtas}>
                 <Link
                   href="/auditoria-gratis"
-                  className="rs-btn rs-btn--primary rs-btn--full"
+                  className={`rs-btn ${styles.mobileCta}`}
                   onClick={() => {
                     trackCtaClick('auditoria', 'header-mobile', 'Auditoría gratis')
                     closeMenu()
@@ -160,7 +166,7 @@ export default function Header() {
                 </Link>
                 <a
                   href={waLink()}
-                  className="rs-btn rs-btn--ghost rs-btn--full"
+                  className={`rs-btn ${styles.mobileCtaGhost}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => {
@@ -170,6 +176,12 @@ export default function Header() {
                 >
                   WhatsApp
                 </a>
+              </div>
+
+              <div className={styles.mobileKiwi} aria-hidden="true">
+                <img src="/assets/kiwis/kiwi-huellas.svg" alt="" width={44} height={44} className={styles.huella} />
+                <img src="/assets/kiwis/kiwi-huellas.svg" alt="" width={44} height={44} className={styles.huella} />
+                <img src="/assets/kiwis/kiwi-base.svg" alt="" width={104} height={104} />
               </div>
             </div>
           </div>

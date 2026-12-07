@@ -1,29 +1,31 @@
+/* Preguntas como lista cosida: renglones separados por una costura punteada,
+   sin tarjetas. El renglón abierto se tiñe completo (nunca una barra lateral). */
 .grid {
-  margin-top: 48px;
-  display: grid;
-  gap: 32px;
+  margin-top: 32px;
+  border-top: 2px dashed color-mix(in srgb, var(--svc) 38%, transparent);
 }
 
 .item {
-  padding: 24px;
-  background-color: var(--color-bg);
-  border: 1px solid var(--rs-border-soft);
-  border-radius: var(--radius-md);
-  transition: border-color var(--duration-fast) ease-in-out, box-shadow var(--duration-fast) ease-in-out;
+  border-bottom: 2px dashed color-mix(in srgb, var(--svc) 38%, transparent);
+  transition: background-color var(--duration-fast) ease-in-out;
 }
 
-.item:hover {
-  border-color: var(--rs-primary);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+.item[open] {
+  background-color: var(--svc-soft);
 }
 
 .question {
-  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 64px;
+  padding: 14px 12px;
   font-family: var(--font-primary);
   font-weight: var(--weight-semibold);
-  font-size: 16px;
+  font-size: 17px;
+  line-height: 1.35;
   color: var(--color-fg);
-  line-height: 1.4;
   cursor: pointer;
   list-style: none;
 }
@@ -32,33 +34,44 @@
   display: none;
 }
 
-.question::after {
-  content: '+';
-  float: right;
-  color: var(--rs-primary-text);
-  font-weight: var(--weight-bold);
+.question:hover {
+  color: var(--svc);
 }
 
-.item[open] .question::after {
-  content: '−';
+.mas {
+  flex-shrink: 0;
+  color: var(--svc);
+  transition: rotate var(--duration-normal) var(--ease-signature);
+}
+
+.item[open] .mas {
+  rotate: 45deg;
 }
 
 .answer {
-  margin: 12px 0 0;
-  font-family: var(--font-primary);
-  font-weight: var(--weight-regular);
-  font-size: 14px;
-  color: var(--color-fg-muted);
-  line-height: 1.5;
+  margin: 0;
+  padding: 0 12px 22px;
+  max-width: 68ch;
+  font-size: var(--text-body);
+  line-height: var(--leading-relaxed);
+  color: #4B5563;
 }
 
 @media (max-width: 767px) {
-  .item {
-    padding: 20px;
-  }
-
   .grid {
-    margin-top: 32px;
-    gap: 20px;
+    margin-top: 24px;
   }
+  .question {
+    font-size: 16px;
+    padding: 12px 8px;
+    gap: 14px;
+  }
+  .answer {
+    padding: 0 8px 20px;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mas { transition: none; }
 }

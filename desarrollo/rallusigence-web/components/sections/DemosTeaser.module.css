@@ -1,6 +1,7 @@
 .section {
   background: #fff;
-  overflow: hidden;
+  /* sin overflow:hidden aquí: recortaría la etiqueta cosida; la pista ya recorta su propio scroll */
+  overflow-x: clip;
 }
 
 .wrapper {

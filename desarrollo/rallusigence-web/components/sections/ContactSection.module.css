@@ -1,6 +1,3 @@
-.section {
-  background-color: var(--rs-bg-soft);
-}
 
 .inner {
   display: grid;
@@ -18,7 +15,7 @@
 .subtitle {
   font-size: var(--text-body);
   line-height: var(--leading-relaxed);
-  color: var(--color-fg-muted);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .alt {
@@ -100,6 +97,9 @@
 }
 
 .waLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-weight: var(--weight-semibold);
   color: var(--rs-primary-text);
   text-decoration: underline;
@@ -114,10 +114,10 @@
 }
 .cartero {
   position: absolute;
-  top: -52px;
-  right: 28px;
-  width: 80px;
-  height: 80px;
+  top: -118px;
+  right: 34px;
+  width: 150px;
+  height: 150px;
   z-index: 1;
   pointer-events: none;
   animation: carteroFloat 4.5s ease-in-out infinite;
@@ -127,6 +127,17 @@
   50%      { transform: translateY(-6px); }
 }
 @media (max-width: 767px) {
-  .cartero { top: -42px; right: 16px; width: 64px; height: 64px; }
+  .cartero { top: -84px; right: 14px; width: 108px; height: 108px; }
 }
 @media (prefers-reduced-motion: reduce) { .cartero { animation: none; } }
+
+.waBtn {
+  margin-top: 28px;
+  align-self: flex-start;
+  background: #fff;
+  border-color: #fff;
+}
+.waBtn:hover { background: var(--svc-soft); }
+@media (max-width: 767px) {
+  .waBtn { width: 100%; max-width: 100%; padding-inline: 14px; font-size: 16px; margin-bottom: 96px; }
+}

@@ -3,19 +3,22 @@ import { EMAIL } from '@/lib/contacto'
 
 export default function AvisoDePrivacidad() {
   return (
-    <div className={styles.page}>
-      <div className={styles.container}>
-        <article className={styles.content}>
+    <main id="main" className={styles.page}>
+      <header className={`rs-band rs-band--soft ${styles.cabecera}`}>
+        <div className={styles.container}>
           <h1 className="rs-h1">Aviso de privacidad</h1>
-
-          <p className={styles.updated}>Última actualización: mayo 2026</p>
+        </div>
+      </header>
+      <div className={`rs-seam ${styles.cuerpo}`}>
+        <p className="rs-tag rs-tag--seam rs-tag--fin rs-tag--derecha">Actualizado en mayo de 2026</p>
+        <article className={`${styles.container} ${styles.content}`}>
 
           <section className={styles.section}>
             <h2 className="rs-h3">Responsable del tratamiento</h2>
             <p>
               Rallusigence es operado por un grupo de profesionistas independientes
               con sede en Tizayuca, Hidalgo, México. Para ejercer tus derechos o
-              cualquier consulta, escríbenos a: <strong>{EMAIL}</strong>.
+              cualquier consulta, escríbenos a: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
             </p>
           </section>
 
@@ -53,6 +56,6 @@ export default function AvisoDePrivacidad() {
           </section>
         </article>
       </div>
-    </div>
+    </main>
   )
 }

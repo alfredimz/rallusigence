@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-11-21T05:20:40.918Z",
+        "reason": "Compromiso de marca en PRODUCT.md: Montserrat es la tipografía del sistema de diseño vigente y Alfredo pidió conservar el sistema (2026-11-20)"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "desarrollo/rallusigence-web/components/ui/ServiceCard.module.css"
+        ],
+        "createdAt": "2026-11-21T06:29:24.018Z",
+        "reason": "Falso positivo: la regla declara border-radius: 0 (peldaño de escalera, sin esquinas redondeadas); el borde superior es la huella del escalón"
+      }
+    ]
+  }
+}

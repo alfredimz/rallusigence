@@ -9,10 +9,10 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
-  padding: 8px 14px;
+  min-height: 44px;
+  padding: 8px 16px;
   border-radius: var(--radius-pill);
-  border: 1.5px solid var(--color-border);
+  border: 1.5px dashed rgba(15, 110, 99, 0.45);
   background: #fff;
   color: var(--color-fg);
   font-family: var(--font-primary);
@@ -24,74 +24,126 @@
 }
 
 .chip:hover {
-  border-color: var(--rs-primary);
+  border-color: var(--rs-primary-text);
   color: var(--rs-primary-text);
 }
 
 .chip:focus-visible {
-  outline: 2px solid var(--rs-primary);
+  outline: 2px solid var(--rs-primary-text);
   outline-offset: 2px;
 }
 
 .chip[aria-pressed='true'] {
   background: var(--rs-primary-text);
+  border-style: solid;
   border-color: var(--rs-primary-text);
   color: #fff;
 }
 
 .count {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: var(--weight-semibold);
-  padding: 2px 7px;
+  padding: 3px 7px;
   border-radius: 999px;
-  background: rgba(32,180,177,0.12);
+  background: #E6F5F4;
   color: var(--rs-primary-text);
 }
 
 .chip[aria-pressed='true'] .count {
-  background: rgba(255,255,255,0.18);
-  color: #fff;
+  background: #fff;
+  color: var(--rs-primary-text);
 }
 
 .status {
-  font-size: var(--text-small);
-  color: var(--color-fg-muted);
+  font-family: var(--font-informal);
+  font-size: 19px;
+  line-height: 1.25;
+  color: var(--rs-primary-text);
   margin-bottom: 28px;
 }
 
-/* Grid asimétrico: 5 columnas; cada fila de 2 alterna 3+2 / 2+3 */
+/* Filas editoriales: 12 columnas. En cada grupo de tres, la demo grande ocupa 7 columnas y dos
+   filas; las otras dos van acostadas en las 5 columnas restantes. Los grupos pares van en espejo. */
 .grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 28px;
 }
 
 .cell {
-  grid-column: span 3;
   min-width: 0;
   animation: cellIn 0.55s var(--ease-out-cubic) both;
 }
 
-.cell:nth-child(4n + 2),
-.cell:nth-child(4n + 3) {
-  grid-column: span 2;
+.grande {
+  grid-column: 1 / span 7;
+  grid-row: var(--fila) / span 2;
+  --demo-name: 26px;
+  --demo-phone: 20%;
 }
+
+.lateral {
+  grid-column: 8 / span 5;
+  grid-row: var(--fila);
+  --demo-dir: row;
+  /* caja angosta: DemoCard muestra ahí la captura de celular entera */
+  --demo-media: 34%;
+  --demo-ratio: auto;
+  --demo-media-grow: 0;
+  --demo-body-flex: 1 1 0;
+}
+
+.espejo.grande { grid-column: 6 / span 7; }
+.espejo.lateral { grid-column: 1 / span 5; }
+
+/* Último grupo incompleto: una demo sola va acostada a todo el ancho;
+   dos demos comparten la fila, 7 y 5 columnas. */
+.sola {
+  grid-column: 1 / -1;
+  grid-row: var(--fila);
+  --demo-dir: row;
+  --demo-media: 56%;
+  --demo-ratio: 16 / 10;
+  --demo-media-grow: 0;
+  --demo-body-flex: 1 1 0;
+  --demo-name: 26px;
+  --demo-phone: 20%;
+}
+
+.pareja {
+  grid-column: 8 / span 5;
+  grid-row: var(--fila) / span 2;
+}
+
+.espejo.pareja { grid-column: 1 / span 5; }
 
 @keyframes cellIn {
   from { opacity: 0; transform: translateY(18px); }
   to   { opacity: 1; transform: none; }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   .grid {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 22px;
   }
-  .cell,
-  .cell:nth-child(4n + 2),
-  .cell:nth-child(4n + 3) {
+  .grande, .lateral, .sola, .pareja,
+  .espejo.grande, .espejo.lateral, .espejo.pareja {
     grid-column: auto;
+    grid-row: auto;
   }
+  .sola {
+    --demo-dir: column;
+    --demo-media: auto;
+    --demo-body-flex: 0 0 auto;
+  }
+  .grande, .sola { --demo-name: 22px; }
+  /* Las laterales siguen acostadas y sin la lista: en una columna hacen de respiro entre las grandes */
+  .lateral {
+    --demo-media: 38%;
+    --demo-destacados: none;
+  }
+  .espejo.lateral { --demo-dir: row-reverse; }
 }
 
 @media (max-width: 767px) {
@@ -100,7 +152,7 @@
     overflow-x: auto;
     scrollbar-width: none;
     margin: 0 -16px 12px;
-    padding: 2px 16px;
+    padding: 4px 16px;
     -webkit-overflow-scrolling: touch;
   }
   .filters::-webkit-scrollbar { display: none; }
@@ -110,6 +162,21 @@
   .status {
     margin-bottom: 20px;
   }
+  /* La primera demo queda grande; las demás son renglones: captura de celular a la izquierda,
+     nombre, giro y enlace a la derecha. */
+  .grid { gap: 12px; }
+  .cell:not(:first-child),
+  .espejo.lateral:not(:first-child) {
+    --demo-dir: row;
+    --demo-media: 124px;
+    --demo-ratio: auto;
+    --demo-media-grow: 0;
+    --demo-body-flex: 1 1 0;
+    --demo-destacados: none;
+    --demo-name: 17px;
+    --demo-body-pad: 12px 14px 4px;
+  }
+  .cell:first-child { margin-bottom: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

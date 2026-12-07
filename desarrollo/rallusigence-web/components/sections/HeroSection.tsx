@@ -5,9 +5,9 @@ import { trackCtaClick, trackWhatsAppClick } from '@/lib/analytics'
 import { waLink } from '@/lib/contacto'
 import KiwiMascot from '@/components/ui/KiwiMascot'
 import Magnetic from '@/components/ui/Magnetic'
-import { useEffect, useState } from 'react'
+import KiwiScene from '@/components/ui/KiwiScene'
+import DashArrow from '@/components/ui/DashArrow'
 import { preload } from 'react-dom'
-import useIntroDone from '@/components/ui/useIntroDone'
 import { nosotros } from '@/lib/content/nosotros'
 import { DEMOS } from '@/lib/content/demos'
 import styles from './HeroSection.module.css'
@@ -24,29 +24,19 @@ const HERO_PHONE = '/portafolio/demos/restaurante-delivery-hero-phone.webp'
 
 export default function HeroSection() {
   preload(HERO_SHOT, { as: 'image', fetchPriority: 'high', imageSrcSet: `${HERO_SHOT_SM} 560w, ${HERO_SHOT} 880w`, imageSizes: '(max-width: 767px) 82vw, 40vw' })
-  const introDone = useIntroDone()
-  // El hero se pinta visible desde el HTML (LCP). Solo anima su entrada si el intro realmente se mostró.
-  const [animate, setAnimate] = useState(false)
-  useEffect(() => {
-    if (introDone && document.documentElement.dataset.rsIntroShown === '1') setAnimate(true)
-  }, [introDone])
-  const inClass = (extra = '') => animate ? `${styles.heroIn} ${extra}` : ''
   return (
     <section id="inicio" className={styles.hero}>
       <div className={styles.inner}>
         <div className={styles.content}>
-          <p className={`${styles.eyebrow} ${inClass()}`}>
-            Sitios web para negocios mexicanos <span aria-hidden="true">·</span> desde {FUNDACION}
-          </p>
-          <h1 className={`rs-display ${styles.h1} ${inClass()}`}>
+          <h1 className={`rs-display ${styles.h1}`}>
             Tu negocio en internet en <em>3 días</em>.
           </h1>
 
-          <p className={`${styles.subtitle} ${inClass(styles.heroIn2)}`}>
-            Sitio web profesional hecho con IA. Precio fijo. Tú eres el dueño desde el primer día. Sin mensualidades, sin letra chica.
+          <p className={`${styles.subtitle}`}>
+            Sitio web profesional hecho con IA y revisado por especialistas. Precio fijo de $6,000 a $20,000 MXN, y el sitio queda a tu nombre desde el primer día.
           </p>
 
-          <div className={`${styles.ctas} ${inClass(styles.heroIn3)}`}>
+          <div className={`${styles.ctas}`}>
             <Magnetic>
               <Link
                 href="/#paquetes"
@@ -69,14 +59,15 @@ export default function HeroSection() {
             </Magnetic>
           </div>
 
-          <p className={`${styles.proof} ${inClass(styles.heroIn4)}`}>
-            {NEGOCIOS} negocios atendidos <span aria-hidden="true">·</span> el sitio queda en tus cuentas <span aria-hidden="true">·</span> 3 paquetes con precio publicado
+          <p className={`${styles.proof}`}>
+            {NEGOCIOS} negocios mexicanos atendidos desde {FUNDACION}. Tres paquetes con el precio publicado.
           </p>
         </div>
 
-        {/* Escenario: demo real en laptop + teléfono, con el kiwi aterrizando encima */}
-        <div className={styles.stage} aria-hidden="true">
-          <div className={styles.laptop}>
+        {/* Escena por capas: la demo real queda fija (es el LCP); el kiwi, la etiqueta y el rótulo
+            se desplazan cada uno a su profundidad con el scroll y con el ratón. */}
+        <KiwiScene className={styles.stage}>
+          <div className={styles.laptop} aria-hidden="true">
             <div className={styles.laptopScreen}>
               <img
                 src={HERO_SHOT}
@@ -92,7 +83,7 @@ export default function HeroSection() {
             </div>
             <div className={styles.laptopBase} />
           </div>
-          <div className={styles.phone}>
+          <div className={`${styles.phone} rs-layer`} aria-hidden="true">
             <img
               src={HERO_PHONE}
               alt=""
@@ -103,11 +94,29 @@ export default function HeroSection() {
               decoding="async"
             />
           </div>
-          <KiwiMascot className={styles.kiwiLayer} />
-          <p className={styles.stageCaption}>
-            Demo real: <strong>{DEMO_HERO.nombre}</strong> · {DEMO_HERO.giro}
+          <img
+            src="/assets/kiwis/kiwi-smartphone.svg"
+            alt=""
+            aria-hidden="true"
+            className={`${styles.avion} rs-layer`}
+            width={96}
+            height={96}
+            loading="lazy"
+            decoding="async"
+          />
+          <span className={`${styles.kiwiCapa} rs-layer`}>
+            <KiwiMascot className={styles.kiwiLayer} />
+          </span>
+          <span className={`${styles.sello} rs-layer`} aria-hidden="true">
+            <span className="rs-tag rs-tag--claro rs-tag--derecha">Listo en 3 días</span>
+          </span>
+          <p className={`${styles.stageCaption} rs-layer`}>
+            <DashArrow forma="sube" className={`${styles.flecha} rs-arrow--siempre`} />
+            <span className="rs-note">
+              Demo real: <strong>{DEMO_HERO.nombre}</strong>
+            </span>
           </p>
-        </div>
+        </KiwiScene>
       </div>
     </section>
   )

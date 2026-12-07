@@ -83,8 +83,27 @@
   border-bottom: none;
 }
 
+.table tbody tr[hidden] { display: none; }
+
+.masFilas {
+  margin-top: 18px;
+  min-height: 44px;
+  padding: 10px 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-informal);
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--rs-primary-text);
+  text-decoration: underline dotted;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.masFilas:hover { color: var(--svc-ink); }
+
 .nota {
-  margin-top: 20px;
+  margin-top: 12px;
   max-width: 760px;
   font-size: 13px;
   line-height: 1.55;

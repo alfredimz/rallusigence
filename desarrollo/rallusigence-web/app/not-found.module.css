@@ -1,90 +1,134 @@
-/* === PAGE LAYOUT === */
+/* 404 — el kiwi explorador busca la página sobre una banda con trama. */
 .page {
-  min-height: 60vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 48px 0;
-  background-color: var(--color-bg);
+  overflow-x: clip;
 }
 
 .container {
-  max-width: 600px;
-  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  max-width: var(--container-max);
+  min-height: min(640px, calc(100vh - 72px));
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 72px 24px 96px;
 }
 
 .content {
-  position: relative;
-  text-align: center;
-  padding: 48px;
-  background-color: var(--color-bg);
-  border: 1px solid var(--rs-border-soft);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
-/* === NUMERO DECORATIVO === */
+.description {
+  margin-top: 20px;
+  font-size: 19px;
+  line-height: var(--leading-relaxed);
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 36ch;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.cta:global(.rs-btn) {
+  background: #fff;
+  color: var(--svc);
+}
+
+.cta:global(.rs-btn):hover {
+  background: var(--svc-soft);
+}
+
+.ctaGhost:global(.rs-btn) {
+  background: transparent;
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+}
+
+.ctaGhost:global(.rs-btn):hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* === ESCENA === */
+.escena {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+}
+
+/* El número, enorme y en hueco, queda al fondo */
 .numberBg {
+  --depth: 0.2;
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 120px;
-  font-weight: 800;
-  color: var(--rs-primary);
-  opacity: 0.15;
-  z-index: -1;
+  left: 0;
+  top: 2%;
+  font-family: var(--font-elegant);
+  font-style: italic;
+  font-weight: var(--weight-bold);
+  font-size: 230px;
   line-height: 1;
+  letter-spacing: -0.03em;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.6);
   user-select: none;
   pointer-events: none;
 }
 
-/* === CONTENT === */
-.content h1 {
-  margin-bottom: 16px;
-  position: relative;
-  z-index: 1;
+.kiwi {
+  --depth: 0.8;
+  position: absolute;
+  right: 4%;
+  bottom: 0;
+  width: 52%;
+  height: auto;
 }
 
-.description {
-  font-size: 18px;
-  line-height: 1.6;
-  color: var(--rs-text-subtle);
-  margin-bottom: 32px;
-  position: relative;
-  z-index: 1;
+.huellas {
+  --depth: 0.45;
+  position: absolute;
+  left: 44%;
+  bottom: 2%;
+  width: 56px;
+  height: auto;
+  opacity: 0.6;
+  rotate: -14deg;
 }
 
-.content .rs-btn {
-  position: relative;
-  z-index: 1;
+.sello {
+  --depth: 1.1;
+  position: absolute;
+  left: 4%;
+  bottom: 12%;
+  z-index: 2;
 }
 
-/* === RESPONSIVE === */
+@media (max-width: 1024px) {
+  .container { gap: 32px; padding: 56px 20px 80px; }
+  .numberBg { font-size: 170px; }
+}
+
 @media (max-width: 767px) {
-  .page {
-    padding: 24px 0;
-  }
-
   .container {
-    padding: 0 16px;
-  }
-
-  .content {
-    padding: 32px 20px;
-  }
-
-  .numberBg {
-    font-size: 80px;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    min-height: 0;
+    padding: 40px 16px 64px;
   }
 
   .description {
-    font-size: 16px;
-    margin-bottom: 28px;
+    font-size: 17px;
+    margin-top: 14px;
   }
+
+  .acciones { flex-direction: column; width: 100%; margin-top: 24px; }
+  .acciones :global(.rs-btn) { width: 100%; }
+
+  .escena { aspect-ratio: 4 / 3; }
+  .numberBg { font-size: 150px; }
+  .kiwi { width: 50%; }
 }
-.kiwi { display: block; width: 150px; height: 150px; margin: 0 auto 8px; position: relative; }
-@media (max-width: 767px) { .kiwi { width: 110px; height: 110px; } }

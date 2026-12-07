@@ -2,12 +2,15 @@ import styles from './page.module.css'
 
 export default function TerminosYCondiciones() {
   return (
-    <div className={styles.page}>
-      <div className={styles.container}>
-        <article className={styles.content}>
+    <main id="main" className={styles.page}>
+      <header className={`rs-band rs-band--soft ${styles.cabecera}`}>
+        <div className={styles.container}>
           <h1 className="rs-h1">Términos y condiciones</h1>
-
-          <p className={styles.updated}>Última actualización: mayo 2026</p>
+        </div>
+      </header>
+      <div className={`rs-seam ${styles.cuerpo}`}>
+        <p className="rs-tag rs-tag--seam rs-tag--fin rs-tag--derecha">Actualizado en mayo de 2026</p>
+        <article className={`${styles.container} ${styles.content}`}>
 
           <section className={styles.section}>
             <h2 className="rs-h3">Servicios</h2>
@@ -70,6 +73,6 @@ export default function TerminosYCondiciones() {
           </section>
         </article>
       </div>
-    </div>
+    </main>
   )
 }

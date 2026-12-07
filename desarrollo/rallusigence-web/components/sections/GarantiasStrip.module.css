@@ -1,43 +1,34 @@
+/* Cinta de garantías: una promesa grande a la izquierda y tres en escalera a la derecha.
+   Los sellos (kiwis) pisan los bordes de la banda. Sin overflow: recortaría los sellos. */
 .strip {
-  border-top: 1px solid var(--rs-border-soft);
-  border-bottom: 1px solid var(--rs-border-soft);
-  background: #fff;
-}
-
-.stripPaquetes {
-  background: transparent;
-  border-top: none;
-  border-bottom: none;
+  z-index: 1;
 }
 
 .list {
+  position: relative;
   list-style: none;
   margin: 0 auto;
-  padding: 20px 24px;
+  padding: 46px 24px 44px;
   max-width: var(--container-max);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px 32px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: 72px;
+  row-gap: 20px;
+  align-items: center;
 }
 
 .item {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 8px 0;
-}
-
-.item + .item {
-  border-left: 1px solid var(--rs-border-soft);
-  padding-left: 24px;
-  margin-left: -8px;
+  align-items: center;
+  gap: 18px;
+  grid-column: 2;
 }
 
 .kiwi {
   flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  margin-top: -2px;
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
 }
 
 .text {
@@ -45,68 +36,100 @@
 }
 
 .title {
-  font-weight: var(--weight-semibold);
-  font-size: var(--text-small);
-  line-height: 1.3;
-  color: var(--color-fg);
-  margin-bottom: 3px;
+  font-size: 34px;
+  color: var(--svc);
+  margin: 0 0 2px;
 }
 
 .desc {
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--color-fg-muted);
+  font-size: 15px;
+  line-height: 1.5;
+  color: #374151;
+  max-width: 52ch;
+}
+
+.profunda .title { color: #fff; }
+.profunda .desc { color: rgba(255, 255, 255, 0.9); }
+
+/* La primera: grande, con el sello montado en el borde superior */
+.item:first-child {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  align-self: start;
+  display: block;
+  padding-top: 80px;
+}
+.item:first-child .kiwi {
+  position: absolute;
+  top: -46px;
+  left: 24px;
+  width: 116px;
+  height: 116px;
+  rotate: -5deg;
+}
+.item:first-child .title {
+  font-size: 58px;
+  margin-bottom: 8px;
+}
+.item:first-child .desc {
+  font-size: var(--text-body);
+  max-width: 34ch;
+}
+
+/* Escalera */
+.item:nth-child(3) { margin-left: 56px; }
+.item:nth-child(4) {
+  margin-left: 112px;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+/* La última cuelga del borde inferior */
+.item:nth-child(4) .kiwi {
+  width: 98px;
+  height: 98px;
+  translate: 0 50px;
+  margin: -16px 0;
 }
 
 @media (max-width: 1024px) {
   .list {
-    padding: 16px 20px;
-    gap: 8px 20px;
+    column-gap: 40px;
+    padding: 44px 20px 40px;
   }
-  .item + .item {
-    padding-left: 16px;
-    margin-left: 0;
-  }
+  .item:first-child .kiwi { left: 20px; }
+  .item:first-child .title { font-size: 48px; }
+  .item:nth-child(3) { margin-left: 28px; }
+  .item:nth-child(4) { margin-left: 56px; }
 }
 
-/* Tablet angosta: 2 columnas (4 no caben con textos de dos líneas) */
-@media (min-width: 768px) and (max-width: 900px) {
-  .list {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px 20px;
-  }
-  .item:nth-child(odd) {
-    border-left: none;
-    padding-left: 0;
-    margin-left: 0;
-  }
-}
-
-/* Móvil: fila deslizable con scroll-snap; cada badge ocupa ~78% del ancho */
 @media (max-width: 767px) {
   .list {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 12px;
-    padding: 14px 16px;
+    grid-template-columns: 1fr;
+    row-gap: 22px;
+    padding: 40px 16px 44px;
   }
-  .list::-webkit-scrollbar { display: none; }
-  .item {
-    flex: 0 0 78%;
-    scroll-snap-align: start;
-    padding: 12px 14px;
-    background: var(--rs-bg-soft);
-    border-radius: 10px;
+  .item,
+  .item:first-child {
+    grid-column: 1;
+    grid-row: auto;
   }
-  .item + .item {
-    border-left: none;
-    padding-left: 14px;
+  .item:first-child { padding-top: 34px; }
+  .item:first-child .kiwi {
+    left: auto;
+    right: 16px;
+    top: -48px;
+    width: 96px;
+    height: 96px;
   }
-  .kiwi {
-    width: 40px;
-    height: 40px;
+  .item:first-child .title { font-size: 44px; }
+  .title { font-size: 31px; }
+  .kiwi { width: 60px; height: 60px; }
+  .item { gap: 14px; }
+  .item:nth-child(3) { margin-left: 16px; }
+  .item:nth-child(4) { margin-left: 0; justify-content: space-between; }
+  .item:nth-child(4) .kiwi {
+    width: 84px;
+    height: 84px;
+    translate: 0 52px;
   }
 }

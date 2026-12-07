@@ -16,7 +16,7 @@
 .go .kiwiWrapper {
   animation:
     flyIn 0.9s var(--ease-out-cubic) 0.15s both,
-    landSquash 0.35s var(--ease-bounce) 1.05s,
+    landSquash 0.35s var(--ease-signature) 1.05s,
     floaty 4.5s ease-in-out 1.4s infinite;
 }
 

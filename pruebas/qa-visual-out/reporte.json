@@ -1,0 +1,1087 @@
+{
+  "base": "https://rallusigence.net",
+  "fecha": "2026-11-21T16:36:58.834Z",
+  "paginas": [
+    {
+      "path": "/",
+      "viewport": "movil",
+      "width": 390,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Rallusigence — Tu sitio web en 3 días",
+        "h1": 1,
+        "description": 122,
+        "canonical": "https://rallusigence.net/"
+      },
+      "menuMovil": "alto 780px",
+      "status": 200,
+      "altura": 11619,
+      "captura": "home__movil.png"
+    },
+    {
+      "path": "/paquetes",
+      "viewport": "movil",
+      "width": 390,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Paquetes de sitio web — Rallusigence",
+        "h1": 1,
+        "description": 134,
+        "canonical": "https://rallusigence.net/paquetes"
+      },
+      "menuMovil": "alto 780px",
+      "status": 200,
+      "altura": 6770,
+      "captura": "paquetes__movil.png"
+    },
+    {
+      "path": "/auditoria-gratis",
+      "viewport": "movil",
+      "width": 390,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Auditoría digital gratis — Rallusigence",
+        "h1": 1,
+        "description": 103,
+        "canonical": "https://rallusigence.net/auditoria-gratis"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 1523,
+      "captura": "auditoria-gratis__movil.png"
+    },
+    {
+      "path": "/como-funciona",
+      "viewport": "movil",
+      "width": 390,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Cómo funciona — Rallusigence",
+        "h1": 1,
+        "description": 114,
+        "canonical": "https://rallusigence.net/como-funciona"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 7145,
+      "captura": "como-funciona__movil.png"
+    },
+    {
+      "path": "/portafolio",
+      "viewport": "movil",
+      "width": 390,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Portafolio y demos por giro — Rallusigence",
+        "h1": 1,
+        "description": 166,
+        "canonical": "https://rallusigence.net/portafolio"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 12503,
+      "captura": "portafolio__movil.png"
+    },
+    {
+      "path": "/nosotros",
+      "viewport": "movil",
+      "width": 390,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Nosotros — Rallusigence, desde 2015",
+        "h1": 1,
+        "description": 190,
+        "canonical": "https://rallusigence.net/nosotros"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 7633,
+      "captura": "nosotros__movil.png"
+    },
+    {
+      "path": "/servicios",
+      "viewport": "movil",
+      "width": 390,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Servicios — Rallusigence",
+        "h1": 1,
+        "description": 140,
+        "canonical": "https://rallusigence.net/servicios"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 3084,
+      "captura": "servicios__movil.png"
+    },
+    {
+      "path": "/servicios/diseno-web",
+      "viewport": "movil",
+      "width": 390,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Diseño web — Rallusigence",
+        "h1": 1,
+        "description": 109,
+        "canonical": "https://rallusigence.net/servicios/diseno-web"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 7265,
+      "captura": "servicios_diseno-web__movil.png"
+    },
+    {
+      "path": "/servicios/seo",
+      "viewport": "movil",
+      "width": 390,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Posicionamiento en Google (SEO) — Rallusigence",
+        "h1": 1,
+        "description": 124,
+        "canonical": "https://rallusigence.net/servicios/seo"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 7385,
+      "captura": "servicios_seo__movil.png"
+    },
+    {
+      "path": "/servicios/automatizacion",
+      "viewport": "movil",
+      "width": 390,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Automatización con IA — Rallusigence",
+        "h1": 1,
+        "description": 114,
+        "canonical": "https://rallusigence.net/servicios/automatizacion"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 6813,
+      "captura": "servicios_automatizacion__movil.png"
+    },
+    {
+      "path": "/servicios/tienda-online",
+      "viewport": "movil",
+      "width": 390,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Tienda online — Rallusigence",
+        "h1": 1,
+        "description": 98,
+        "canonical": "https://rallusigence.net/servicios/tienda-online"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 6952,
+      "captura": "servicios_tienda-online__movil.png"
+    },
+    {
+      "path": "/servicios/anuncios",
+      "viewport": "movil",
+      "width": 390,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Anuncios en Google y Meta — Rallusigence",
+        "h1": 1,
+        "description": 98,
+        "canonical": "https://rallusigence.net/servicios/anuncios"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 7198,
+      "captura": "servicios_anuncios__movil.png"
+    },
+    {
+      "path": "/servicios/automatizacion",
+      "viewport": "movil",
+      "width": 390,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Automatización con IA — Rallusigence",
+        "h1": 1,
+        "description": 114,
+        "canonical": "https://rallusigence.net/servicios/automatizacion"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 6813,
+      "captura": "servicios_automatizacion__movil.png"
+    },
+    {
+      "path": "/blog",
+      "viewport": "movil",
+      "width": 390,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Blog — Sitios web e IA para tu negocio | Rallusigence",
+        "h1": 1,
+        "description": 75,
+        "canonical": "https://rallusigence.net/blog"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 1934,
+      "captura": "blog__movil.png"
+    },
+    {
+      "path": "/blog/como-conseguir-clientes-internet",
+      "viewport": "movil",
+      "width": 390,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Cómo conseguir más clientes por internet sin gastar en publicidad | Rallusigence Blog",
+        "h1": 1,
+        "description": 120,
+        "canonical": "https://rallusigence.net/blog/como-conseguir-clientes-internet"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 6718,
+      "captura": "blog_como-conseguir-clientes-internet__movil.png"
+    },
+    {
+      "path": "/aviso-de-privacidad",
+      "viewport": "movil",
+      "width": 390,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Aviso de privacidad — Rallusigence",
+        "h1": 1,
+        "description": 71,
+        "canonical": "https://rallusigence.net/aviso-de-privacidad"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 2006,
+      "captura": "aviso-de-privacidad__movil.png"
+    },
+    {
+      "path": "/terminos-y-condiciones",
+      "viewport": "movil",
+      "width": 390,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Términos y condiciones — Rallusigence",
+        "h1": 1,
+        "description": 67,
+        "canonical": "https://rallusigence.net/terminos-y-condiciones"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 2375,
+      "captura": "terminos-y-condiciones__movil.png"
+    },
+    {
+      "path": "/gracias",
+      "viewport": "movil",
+      "width": 390,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Solicitud enviada — Rallusigence",
+        "h1": 1,
+        "description": 87,
+        "canonical": "https://rallusigence.net/"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 1621,
+      "captura": "gracias__movil.png"
+    },
+    {
+      "path": "/",
+      "viewport": "tablet",
+      "width": 768,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Rallusigence — Tu sitio web en 3 días",
+        "h1": 1,
+        "description": 122,
+        "canonical": "https://rallusigence.net/"
+      },
+      "menuMovil": "alto 952px",
+      "status": 200,
+      "altura": 8798,
+      "captura": "home__tablet.png"
+    },
+    {
+      "path": "/paquetes",
+      "viewport": "tablet",
+      "width": 768,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Paquetes de sitio web — Rallusigence",
+        "h1": 1,
+        "description": 134,
+        "canonical": "https://rallusigence.net/paquetes"
+      },
+      "menuMovil": "alto 952px",
+      "status": 200,
+      "altura": 4908,
+      "captura": "paquetes__tablet.png"
+    },
+    {
+      "path": "/auditoria-gratis",
+      "viewport": "tablet",
+      "width": 768,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Auditoría digital gratis — Rallusigence",
+        "h1": 1,
+        "description": 103,
+        "canonical": "https://rallusigence.net/auditoria-gratis"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 1178,
+      "captura": "auditoria-gratis__tablet.png"
+    },
+    {
+      "path": "/como-funciona",
+      "viewport": "tablet",
+      "width": 768,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Cómo funciona — Rallusigence",
+        "h1": 1,
+        "description": 114,
+        "canonical": "https://rallusigence.net/como-funciona"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 5406,
+      "captura": "como-funciona__tablet.png"
+    },
+    {
+      "path": "/portafolio",
+      "viewport": "tablet",
+      "width": 768,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Portafolio y demos por giro — Rallusigence",
+        "h1": 1,
+        "description": 166,
+        "canonical": "https://rallusigence.net/portafolio"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 16280,
+      "captura": "portafolio__tablet.png"
+    },
+    {
+      "path": "/nosotros",
+      "viewport": "tablet",
+      "width": 768,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Nosotros — Rallusigence, desde 2015",
+        "h1": 1,
+        "description": 190,
+        "canonical": "https://rallusigence.net/nosotros"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 6831,
+      "captura": "nosotros__tablet.png"
+    },
+    {
+      "path": "/servicios",
+      "viewport": "tablet",
+      "width": 768,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Servicios — Rallusigence",
+        "h1": 1,
+        "description": 140,
+        "canonical": "https://rallusigence.net/servicios"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 2695,
+      "captura": "servicios__tablet.png"
+    },
+    {
+      "path": "/servicios/diseno-web",
+      "viewport": "tablet",
+      "width": 768,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Diseño web — Rallusigence",
+        "h1": 1,
+        "description": 109,
+        "canonical": "https://rallusigence.net/servicios/diseno-web"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 5693,
+      "captura": "servicios_diseno-web__tablet.png"
+    },
+    {
+      "path": "/servicios/seo",
+      "viewport": "tablet",
+      "width": 768,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Posicionamiento en Google (SEO) — Rallusigence",
+        "h1": 1,
+        "description": 124,
+        "canonical": "https://rallusigence.net/servicios/seo"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 5960,
+      "captura": "servicios_seo__tablet.png"
+    },
+    {
+      "path": "/servicios/automatizacion",
+      "viewport": "tablet",
+      "width": 768,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Automatización con IA — Rallusigence",
+        "h1": 1,
+        "description": 114,
+        "canonical": "https://rallusigence.net/servicios/automatizacion"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 5709,
+      "captura": "servicios_automatizacion__tablet.png"
+    },
+    {
+      "path": "/servicios/tienda-online",
+      "viewport": "tablet",
+      "width": 768,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Tienda online — Rallusigence",
+        "h1": 1,
+        "description": 98,
+        "canonical": "https://rallusigence.net/servicios/tienda-online"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 5465,
+      "captura": "servicios_tienda-online__tablet.png"
+    },
+    {
+      "path": "/servicios/anuncios",
+      "viewport": "tablet",
+      "width": 768,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Anuncios en Google y Meta — Rallusigence",
+        "h1": 1,
+        "description": 98,
+        "canonical": "https://rallusigence.net/servicios/anuncios"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 5700,
+      "captura": "servicios_anuncios__tablet.png"
+    },
+    {
+      "path": "/servicios/automatizacion",
+      "viewport": "tablet",
+      "width": 768,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Automatización con IA — Rallusigence",
+        "h1": 1,
+        "description": 114,
+        "canonical": "https://rallusigence.net/servicios/automatizacion"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 5709,
+      "captura": "servicios_automatizacion__tablet.png"
+    },
+    {
+      "path": "/blog",
+      "viewport": "tablet",
+      "width": 768,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Blog — Sitios web e IA para tu negocio | Rallusigence",
+        "h1": 1,
+        "description": 75,
+        "canonical": "https://rallusigence.net/blog"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 1661,
+      "captura": "blog__tablet.png"
+    },
+    {
+      "path": "/blog/como-conseguir-clientes-internet",
+      "viewport": "tablet",
+      "width": 768,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Cómo conseguir más clientes por internet sin gastar en publicidad | Rallusigence Blog",
+        "h1": 1,
+        "description": 120,
+        "canonical": "https://rallusigence.net/blog/como-conseguir-clientes-internet"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 5413,
+      "captura": "blog_como-conseguir-clientes-internet__tablet.png"
+    },
+    {
+      "path": "/aviso-de-privacidad",
+      "viewport": "tablet",
+      "width": 768,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Aviso de privacidad — Rallusigence",
+        "h1": 1,
+        "description": 71,
+        "canonical": "https://rallusigence.net/aviso-de-privacidad"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 1798,
+      "captura": "aviso-de-privacidad__tablet.png"
+    },
+    {
+      "path": "/terminos-y-condiciones",
+      "viewport": "tablet",
+      "width": 768,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Términos y condiciones — Rallusigence",
+        "h1": 1,
+        "description": 67,
+        "canonical": "https://rallusigence.net/terminos-y-condiciones"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 2030,
+      "captura": "terminos-y-condiciones__tablet.png"
+    },
+    {
+      "path": "/gracias",
+      "viewport": "tablet",
+      "width": 768,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Solicitud enviada — Rallusigence",
+        "h1": 1,
+        "description": 87,
+        "canonical": "https://rallusigence.net/"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 1437,
+      "captura": "gracias__tablet.png"
+    },
+    {
+      "path": "/",
+      "viewport": "desktop",
+      "width": 1440,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Rallusigence — Tu sitio web en 3 días",
+        "h1": 1,
+        "description": 122,
+        "canonical": "https://rallusigence.net/"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 7928,
+      "captura": "home__desktop.png"
+    },
+    {
+      "path": "/paquetes",
+      "viewport": "desktop",
+      "width": 1440,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Paquetes de sitio web — Rallusigence",
+        "h1": 1,
+        "description": 134,
+        "canonical": "https://rallusigence.net/paquetes"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 4586,
+      "captura": "paquetes__desktop.png"
+    },
+    {
+      "path": "/auditoria-gratis",
+      "viewport": "desktop",
+      "width": 1440,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Auditoría digital gratis — Rallusigence",
+        "h1": 1,
+        "description": 103,
+        "canonical": "https://rallusigence.net/auditoria-gratis"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 1257,
+      "captura": "auditoria-gratis__desktop.png"
+    },
+    {
+      "path": "/como-funciona",
+      "viewport": "desktop",
+      "width": 1440,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Cómo funciona — Rallusigence",
+        "h1": 1,
+        "description": 114,
+        "canonical": "https://rallusigence.net/como-funciona"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 5357,
+      "captura": "como-funciona__desktop.png"
+    },
+    {
+      "path": "/portafolio",
+      "viewport": "desktop",
+      "width": 1440,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Portafolio y demos por giro — Rallusigence",
+        "h1": 1,
+        "description": 166,
+        "canonical": "https://rallusigence.net/portafolio"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 11393,
+      "captura": "portafolio__desktop.png"
+    },
+    {
+      "path": "/nosotros",
+      "viewport": "desktop",
+      "width": 1440,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Nosotros — Rallusigence, desde 2015",
+        "h1": 1,
+        "description": 190,
+        "canonical": "https://rallusigence.net/nosotros"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 5920,
+      "captura": "nosotros__desktop.png"
+    },
+    {
+      "path": "/servicios",
+      "viewport": "desktop",
+      "width": 1440,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Servicios — Rallusigence",
+        "h1": 1,
+        "description": 140,
+        "canonical": "https://rallusigence.net/servicios"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 2413,
+      "captura": "servicios__desktop.png"
+    },
+    {
+      "path": "/servicios/diseno-web",
+      "viewport": "desktop",
+      "width": 1440,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Diseño web — Rallusigence",
+        "h1": 1,
+        "description": 109,
+        "canonical": "https://rallusigence.net/servicios/diseno-web"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 4952,
+      "captura": "servicios_diseno-web__desktop.png"
+    },
+    {
+      "path": "/servicios/seo",
+      "viewport": "desktop",
+      "width": 1440,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Posicionamiento en Google (SEO) — Rallusigence",
+        "h1": 1,
+        "description": 124,
+        "canonical": "https://rallusigence.net/servicios/seo"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 5295,
+      "captura": "servicios_seo__desktop.png"
+    },
+    {
+      "path": "/servicios/automatizacion",
+      "viewport": "desktop",
+      "width": 1440,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Automatización con IA — Rallusigence",
+        "h1": 1,
+        "description": 114,
+        "canonical": "https://rallusigence.net/servicios/automatizacion"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 4828,
+      "captura": "servicios_automatizacion__desktop.png"
+    },
+    {
+      "path": "/servicios/tienda-online",
+      "viewport": "desktop",
+      "width": 1440,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Tienda online — Rallusigence",
+        "h1": 1,
+        "description": 98,
+        "canonical": "https://rallusigence.net/servicios/tienda-online"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 4740,
+      "captura": "servicios_tienda-online__desktop.png"
+    },
+    {
+      "path": "/servicios/anuncios",
+      "viewport": "desktop",
+      "width": 1440,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Anuncios en Google y Meta — Rallusigence",
+        "h1": 1,
+        "description": 98,
+        "canonical": "https://rallusigence.net/servicios/anuncios"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 5114,
+      "captura": "servicios_anuncios__desktop.png"
+    },
+    {
+      "path": "/servicios/automatizacion",
+      "viewport": "desktop",
+      "width": 1440,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Automatización con IA — Rallusigence",
+        "h1": 1,
+        "description": 114,
+        "canonical": "https://rallusigence.net/servicios/automatizacion"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 4828,
+      "captura": "servicios_automatizacion__desktop.png"
+    },
+    {
+      "path": "/blog",
+      "viewport": "desktop",
+      "width": 1440,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Blog — Sitios web e IA para tu negocio | Rallusigence",
+        "h1": 1,
+        "description": 75,
+        "canonical": "https://rallusigence.net/blog"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 1698,
+      "captura": "blog__desktop.png"
+    },
+    {
+      "path": "/blog/como-conseguir-clientes-internet",
+      "viewport": "desktop",
+      "width": 1440,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Cómo conseguir más clientes por internet sin gastar en publicidad | Rallusigence Blog",
+        "h1": 1,
+        "description": 120,
+        "canonical": "https://rallusigence.net/blog/como-conseguir-clientes-internet"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 5337,
+      "captura": "blog_como-conseguir-clientes-internet__desktop.png"
+    },
+    {
+      "path": "/aviso-de-privacidad",
+      "viewport": "desktop",
+      "width": 1440,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Aviso de privacidad — Rallusigence",
+        "h1": 1,
+        "description": 71,
+        "canonical": "https://rallusigence.net/aviso-de-privacidad"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 1701,
+      "captura": "aviso-de-privacidad__desktop.png"
+    },
+    {
+      "path": "/terminos-y-condiciones",
+      "viewport": "desktop",
+      "width": 1440,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Términos y condiciones — Rallusigence",
+        "h1": 1,
+        "description": 67,
+        "canonical": "https://rallusigence.net/terminos-y-condiciones"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 1933,
+      "captura": "terminos-y-condiciones__desktop.png"
+    },
+    {
+      "path": "/gracias",
+      "viewport": "desktop",
+      "width": 1440,
+      "consola": [],
+      "fallidas": [],
+      "imgsRotas": [],
+      "overflowX": 0,
+      "fuera": [],
+      "meta": {
+        "title": "Solicitud enviada — Rallusigence",
+        "h1": 1,
+        "description": 87,
+        "canonical": "https://rallusigence.net/"
+      },
+      "menuMovil": null,
+      "status": 200,
+      "altura": 1329,
+      "captura": "gracias__desktop.png"
+    }
+  ],
+  "links": []
+}

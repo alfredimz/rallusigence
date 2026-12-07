@@ -15,7 +15,7 @@ export default function StickyCTA() {
     window.addEventListener('scroll', handleScroll, { passive: true })
 
     // No tapar los CTAs de las secciones a las que el botón lleva (paquetes) ni el formulario.
-    const targets = ['#paquetes', '#contacto']
+    const targets = ['#paquetes', '#contacto', 'footer']
       .map((sel) => document.querySelector(sel))
       .filter((el): el is Element => !!el)
     const state = new Map<Element, boolean>()

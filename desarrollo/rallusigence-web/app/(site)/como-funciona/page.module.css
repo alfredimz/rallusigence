@@ -1,280 +1,570 @@
+/* /como-funciona — la página del oficio. Nada va centrado por defecto. */
 .main {
   min-height: 100vh;
   background-color: var(--color-bg);
 }
 
-/* Breadcrumb */
-.breadcrumb {
-  padding: 24px 24px 0;
+.tagTinta { --svc: var(--svc-ink); }
+
+/* === Hero: escena del taller sobre banda con trama === */
+.hero {
+  overflow-x: clip;
 }
 
-.breadcrumbWrapper {
+.heroInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 48px;
+  align-items: center;
   max-width: var(--container-max);
   margin: 0 auto;
+  padding: 20px 24px 104px;
+}
+
+.heroTexto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: var(--text-small);
+  color: rgba(255, 255, 255, 0.86);
 }
 
 .breadcrumbLink {
-  color: var(--rs-primary);
-  text-decoration: none;
-  font-size: var(--text-small);
-  transition: color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .breadcrumbLink:hover {
-  color: var(--rs-primary-dark);
-}
-
-.breadcrumbSeparator {
-  margin: 0 8px;
-  color: var(--color-fg-muted);
-  font-size: var(--text-small);
+  color: var(--svc-glow);
 }
 
 .breadcrumbCurrent {
-  color: var(--color-fg-muted);
-  font-size: var(--text-small);
-}
-
-/* Hero Section */
-.heroWrapper {
-  max-width: 800px;
-}
-
-.stepKiwi {
-  flex-shrink: 0;
-  width: 72px;
-  height: 72px;
-  object-fit: contain;
-  align-self: flex-start;
+  color: rgba(255, 255, 255, 0.86);
 }
 
 .heroDescription {
-  margin-top: 16px;
+  margin-top: 22px;
   font-size: 18px;
-  color: var(--color-fg-muted);
-  line-height: 1.6;
-  max-width: 56ch;
+  line-height: var(--leading-relaxed);
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 48ch;
 }
 
-@media (max-width: 767px) {
-  .heroDescription {
-    font-size: 16px;
-  }
+.escenaHero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  margin-top: 28px;
 }
 
-/* Process Section */
-/* Bandas a todo el ancho: el contenido lo centra .processWrapper / .ctaWrapper */
-.main .processSection,
-.main .ctaSection {
-  max-width: none;
+.heroMonitor {
+  --depth: 0.3;
+  position: absolute;
+  left: 12%;
+  top: 4%;
+  width: 66%;
+  height: auto;
 }
 
-.processSection {
-  background-color: var(--rs-bg-soft);
+.heroPintor {
+  --depth: 0.9;
+  position: absolute;
+  right: -2%;
+  bottom: 0;
+  width: 38%;
+  height: auto;
 }
 
-.processWrapper {
-  max-width: 800px;
-  margin: 0 auto;
+.heroLapiz {
+  --depth: 1.2;
+  position: absolute;
+  left: -3%;
+  bottom: 6%;
+  width: 21%;
+  height: auto;
+  rotate: -8deg;
 }
 
-.processSteps {
-  margin-top: 48px;
+.heroSello {
+  --depth: 0.7;
+  position: absolute;
+  right: 2%;
+  top: 2%;
+  z-index: 2;
 }
 
-.stepContent {
-  flex: 1;
+.heroNota {
+  --depth: 0.25;
+  position: absolute;
+  left: 18%;
+  bottom: -9%;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  color: #fff;
 }
 
-.stepTitle {
-  margin-bottom: 8px;
-  font-family: var(--font-primary);
-  font-weight: var(--weight-semibold);
-  font-size: 18px;
+.heroFlecha {
+  width: 70px;
+  height: auto;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+/* === El oficio: seis pasos en serpentina ===
+   Cada paso es un renglón ancho; los nones se cargan a la izquierda y los pares
+   a la derecha, con la figura (kiwi grande + número) del lado de afuera. */
+.oficio {
+  background: #fff;
+  overflow-x: clip;
+}
+
+.oficioTitulo {
+  max-width: 24ch;
+  margin-top: 12px;
+}
+
+.camino {
+  margin-top: 56px;
+}
+
+.pasos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.paso {
+  position: relative;
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  column-gap: 40px;
+  align-items: center;
+  width: min(100%, 860px);
+}
+
+.paso:nth-child(even) {
+  grid-template-columns: minmax(0, 1fr) 250px;
+  align-self: flex-end;
+}
+
+.paso:nth-child(even) .figura { order: 2; }
+.paso:nth-child(3) { margin-left: 5%; }
+.paso:nth-child(4) { margin-right: 6%; }
+.paso:nth-child(6) { margin-right: 3%; }
+
+/* Figura: mancha con trama, kiwi grande y el número montado en la esquina */
+.figura {
+  position: relative;
+  width: 250px;
+  height: 230px;
+  display: grid;
+  place-items: center;
+}
+
+.figura::before {
+  content: '';
+  position: absolute;
+  left: 22px;
+  top: 26px;
+  width: 196px;
+  height: 196px;
+  border-radius: 50%;
+  background-color: var(--svc-soft);
+  background-image: var(--trama-oscura);
+}
+
+.paso:nth-child(3n) .figura::before { left: 40px; top: 14px; }
+.paso:nth-child(3n + 2) .figura::before { left: 8px; top: 30px; width: 180px; height: 180px; }
+
+.pasoKiwi {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+}
+
+.paso:nth-child(4) .pasoKiwi { width: 230px; height: 230px; }
+.paso:nth-child(5) .pasoKiwi { width: 180px; height: 180px; }
+
+.pasoNum {
+  position: absolute;
+  left: -14px;
+  top: -8px;
+  z-index: 2;
+  box-shadow: 0 0 0 6px #fff;
+}
+
+.paso:nth-child(even) .pasoNum {
+  left: auto;
+  right: -14px;
+}
+
+.paso:nth-child(4) .pasoNum { top: auto; bottom: -10px; }
+
+.pasoRotulo:global(.rs-hand) {
+  font-size: 50px;
   color: var(--color-fg);
+  margin: 0 0 10px;
 }
 
-.stepDescription {
-  margin-bottom: 12px;
-  color: var(--color-fg-muted);
-  line-height: 1.5;
+.pasoDesc {
+  font-size: 17px;
+  line-height: var(--leading-relaxed);
+  color: #4B5563;
+  max-width: 50ch;
 }
 
-.stepTime {
-  font-size: var(--text-small);
+.pasoNota {
+  margin-top: 10px;
+  color: var(--svc);
+}
+
+.paso:nth-child(even) .pasoTexto {
+  justify-self: end;
+}
+
+/* Flecha punteada hacia el siguiente paso */
+.pasoFlecha {
+  position: absolute;
+  left: 236px;
+  bottom: -52px;
+  width: 124px;
+  height: auto;
   color: var(--rs-primary);
-  font-weight: var(--weight-medium);
+  pointer-events: none;
 }
 
-/* Payment Section */
+.paso:nth-child(even) .pasoFlecha {
+  left: auto;
+  right: 236px;
+  scale: -1 1;
+}
+
+/* === Forma de trabajar: tres frases, tres tamaños, tres sangrías === */
+.formas {
+  overflow-x: clip;
+}
+
+.formasWrapper {
+  position: relative;
+}
+
+.formasTitulo {
+  max-width: 20ch;
+  margin-top: 12px;
+}
+
+.formasLista {
+  list-style: none;
+  margin: 56px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  row-gap: 52px;
+}
+
+.forma {
+  position: relative;
+}
+
+.forma:nth-child(1) { grid-column: 1 / span 8; }
+.forma:nth-child(2) { grid-column: 4 / span 8; }
+.forma:nth-child(3) { grid-column: 2 / span 8; }
+
+.formaRotulo:global(.rs-hand) {
+  display: block;
+  width: fit-content;
+  margin: 0 0 8px -4px;
+  font-size: 46px;
+  color: var(--svc);
+  rotate: -2deg;
+  white-space: nowrap;
+}
+
+.forma:nth-child(2) .formaRotulo { rotate: 2deg; }
+
+.formaFrase {
+  font-family: var(--font-elegant);
+  font-weight: var(--weight-bold);
+  font-size: 34px;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--color-fg);
+  text-wrap: balance;
+  padding-top: 14px;
+  border-top: 2px dashed color-mix(in srgb, var(--svc) 45%, transparent);
+}
+
+.forma:nth-child(2) .formaFrase { font-size: 29px; font-style: italic; }
+.forma:nth-child(3) .formaFrase { font-size: 46px; }
+
+.formasKiwi {
+  position: absolute;
+  right: 24px;
+  top: 96px;
+  width: 190px;
+  height: 190px;
+  object-fit: contain;
+}
+
+/* === Modelo de pago === */
 .paymentSection {
   background-color: var(--color-bg);
 }
 
 .paymentWrapper {
-  max-width: 800px;
-  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 72px;
+  align-items: start;
 }
 
-.paymentExplanation {
-  margin-top: 32px;
+.paymentExplanation h2 {
+  margin-top: 12px;
+  max-width: 18ch;
 }
 
 .paymentIntro {
+  margin-top: 24px;
   font-size: 18px;
   color: var(--color-fg);
-  margin-bottom: 16px;
-  line-height: 1.6;
+  line-height: var(--leading-relaxed);
+  max-width: 54ch;
 }
 
 .paymentReason {
-  font-size: 16px;
-  color: var(--color-fg-muted);
-  line-height: 1.6;
-  max-width: 700px;
-  margin: 0 auto;
+  margin-top: 16px;
+  font-size: var(--text-body);
+  color: #4B5563;
+  line-height: var(--leading-relaxed);
+  max-width: 54ch;
+}
+
+/* Las dos mitades del pago, dibujadas */
+.mitades {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin-top: 44px;
+}
+
+.mitad {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--color-fg);
+}
+
+.mitadDos { margin-bottom: -18px; }
+
+.mitadNum:global(.rs-num) {
+  font-size: calc(var(--size) * 0.36);
+}
+
+.mitadFlecha {
+  width: 84px;
+  height: auto;
+  margin-bottom: 64px;
+  color: var(--rs-primary);
+}
+
+.mitadKiwi {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  margin-left: auto;
 }
 
 .paymentSteps {
-  margin-top: 48px;
+  margin-top: 12px;
 }
 
-.paymentStepsTitle {
-  font-family: var(--font-primary);
-  font-weight: var(--weight-semibold);
-  font-size: 20px;
+.paymentStepsTitle:global(.rs-hand) {
   color: var(--color-fg);
-  margin-bottom: 24px;
-  text-align: center;
+  margin-bottom: 12px;
 }
 
 .paymentStepsList {
-  display: grid;
-  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .paymentStep {
   display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 20px;
-  background-color: var(--rs-bg-soft);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--rs-border-soft);
+  align-items: center;
+  gap: 18px;
+  padding: 16px 0;
+  border-bottom: 2px dashed color-mix(in srgb, var(--svc) 34%, transparent);
 }
 
-.paymentStepNumber {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  background-color: var(--rs-primary);
-  color: #fff;
-  font-weight: var(--weight-bold);
-  font-size: 14px;
-  border-radius: 50%;
+.paymentStep:nth-child(even) {
+  padding-left: 28px;
 }
 
 .paymentStep p {
   margin: 0;
   color: var(--color-fg);
   line-height: 1.5;
-  font-size: 15px;
+  font-size: var(--text-body);
 }
 
-/* Banks List */
 .banksList {
-  margin-top: 40px;
-  text-align: center;
+  margin-top: 28px;
 }
 
-.banksTitle {
-  font-family: var(--font-primary);
-  font-weight: var(--weight-medium);
-  font-size: 16px;
-  color: var(--color-fg);
-  margin-bottom: 20px;
+.banksTitle:global(.rs-note) {
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--svc);
+  margin-bottom: 4px;
 }
 
 .banksGrid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  max-width: 500px;
-  margin: 0 auto;
-}
-
-.bankItem {
-  padding: 8px 16px;
-  background-color: var(--color-bg);
-  border: 1px solid var(--rs-border-soft);
-  border-radius: var(--radius-sm);
-  font-size: var(--text-small);
-  font-weight: var(--weight-medium);
+  font-size: var(--text-body);
+  line-height: var(--leading-relaxed);
   color: var(--color-fg);
-  transition: var(--transition-base);
 }
 
-.bankItem:hover {
-  border-color: var(--rs-primary);
-  background-color: rgba(32, 180, 177, 0.05);
-}
-
-/* CTA Section */
-.ctaSection {
-  background: linear-gradient(135deg, var(--rs-primary), var(--rs-primary-dark));
-  color: #fff;
-}
-
+/* === CTA final === */
 .ctaWrapper {
-  max-width: 600px;
-  margin: 0 auto;
-  text-align: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 40px;
+  align-items: center;
+}
+
+.ctaWrapper h2 {
+  margin-top: 12px;
+}
+
+.ctaTexto {
+  margin-top: 12px;
+  font-size: 17px;
+  line-height: var(--leading-relaxed);
+  color: #374151;
+  max-width: 46ch;
 }
 
 .ctaActions {
-  margin-top: 32px;
+  margin-top: 28px;
   display: flex;
-  justify-content: center;
+  flex-wrap: wrap;
   gap: 16px;
 }
 
+.ctaBtnFantasma { background: #fff; border-color: var(--svc); }
+.ctaBtnFantasma:hover { background: #fff; border-color: var(--svc-ink); color: var(--svc-ink); }
+
+.ctaKiwi {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  margin-right: 6%;
+}
+
+@media (max-width: 1024px) {
+  .heroInner { gap: 32px; padding: 16px 20px 88px; }
+  .paso { width: min(100%, 720px); column-gap: 28px; }
+  .paso:nth-child(n) { margin-left: 0; margin-right: 0; }
+  /* sin margen lateral de sobra, el número ya no se sale del margen de la página */
+  .pasoNum { left: -2px; }
+  .paso:nth-child(even) .pasoNum { right: -2px; }
+  .pasoRotulo:global(.rs-hand) { font-size: 44px; }
+  .formasKiwi { width: 140px; height: 140px; top: 72px; }
+  .formaFrase { font-size: 30px; }
+  .forma:nth-child(3) .formaFrase { font-size: 38px; }
+  .paymentWrapper { gap: 44px; }
+  .mitadKiwi { display: none; }
+}
+
 @media (max-width: 767px) {
-  .processSteps {
-    margin-top: 32px;
-  }
-
-  .stepTitle {
-    font-size: 16px;
-  }
-
-  .paymentSteps {
-    margin-top: 32px;
-  }
-
-  .paymentStep {
-    padding: 16px;
-  }
-
-  .paymentStepNumber {
-    width: 28px;
-    height: 28px;
-    font-size: 12px;
-  }
-
-  .banksGrid {
+  .heroInner {
+    grid-template-columns: 1fr;
     gap: 8px;
+    padding: 8px 16px 84px;
+  }
+  .breadcrumb { margin-bottom: 12px; }
+  .heroDescription { font-size: var(--text-body); margin-top: 16px; }
+  .escenaHero { aspect-ratio: 4 / 3; margin-top: 36px; }
+  .heroMonitor { width: 60%; left: 16%; }
+  .heroSello { right: 0; top: -6%; }
+  .heroNota { left: 34%; bottom: -15%; }
+  .heroFlecha { width: 50px; }
+
+  .camino { margin-top: 40px; }
+  .pasos { gap: 52px; }
+  .paso,
+  .paso:nth-child(even) {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+    width: 100%;
+  }
+  .paso:nth-child(even) .figura { order: 0; justify-self: end; }
+  .paso:nth-child(even) .pasoTexto { justify-self: start; }
+  .figura { width: 190px; height: 172px; }
+  .figura::before,
+  .paso:nth-child(n) .figura::before { left: 18px; top: 18px; width: 150px; height: 150px; }
+  .pasoKiwi,
+  .paso:nth-child(n) .pasoKiwi { width: 150px; height: 150px; }
+  .paso:nth-child(4) .pasoKiwi { width: 170px; height: 170px; }
+  .pasoNum:global(.rs-num) { --size: 68px !important; left: -6px; top: -10px; }
+  .paso:nth-child(even) .pasoNum { right: -6px; }
+  .paso:nth-child(4) .pasoNum { top: -10px; bottom: auto; }
+  .pasoRotulo:global(.rs-hand) { font-size: 40px; }
+  .pasoDesc { font-size: var(--text-body); }
+  .pasoFlecha {
+    left: auto;
+    right: 18%;
+    top: 96px;
+    bottom: auto;
+    width: 76px;
+  }
+  .paso:nth-child(even) .pasoFlecha { right: auto; left: 18%; }
+
+  .formasLista { margin-top: 40px; row-gap: 40px; }
+  .forma:nth-child(n) { grid-column: 1 / -1; }
+  .forma:nth-child(2) { margin-left: 22px; }
+  .formaRotulo:global(.rs-hand) { font-size: 38px; }
+  .formaFrase { font-size: 24px; }
+  .forma:nth-child(2) .formaFrase { font-size: 22px; }
+  .forma:nth-child(3) .formaFrase { font-size: 31px; }
+  .formasKiwi {
+    position: static;
+    display: block;
+    width: 120px;
+    height: 120px;
+    margin: 28px 0 0 auto;
   }
 
-  .bankItem {
-    padding: 6px 12px;
-  }
+  .paymentWrapper { grid-template-columns: 1fr; gap: 40px; }
+  .paymentIntro { font-size: 17px; }
+  .mitades { margin-top: 36px; gap: 8px; }
+  .mitadNum:global(.rs-num) { --size: 96px !important; }
+  .mitadDos .mitadNum:global(.rs-num) { --size: 80px !important; }
+  .mitadFlecha { width: 52px; margin-bottom: 58px; }
+  .mitad :global(.rs-hand) { font-size: 29px; }
+  .paymentStep:nth-child(even) { padding-left: 16px; }
 
-  .ctaActions {
-    flex-direction: column;
-    align-items: center;
-  }
+  .ctaWrapper { grid-template-columns: 1fr; gap: 20px; }
+  .ctaActions { flex-direction: column; gap: 12px; }
+  .ctaActions :global(.rs-btn) { width: 100%; white-space: normal; height: auto; min-height: 56px; }
+  .ctaKiwi { width: 132px; height: 132px; margin: 0 0 0 auto; }
 }

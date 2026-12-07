@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-11-21T08:52:28.032Z",
+        "reason": "Compromiso de marca en PRODUCT.md: Montserrat es la tipografía del sistema de diseño vigente y Alfredo pidió conservar el sistema (2026-11-20)"
+      }
+    ]
+  }
+}

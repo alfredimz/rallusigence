@@ -20,8 +20,6 @@
 @font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 700;
   src: url('/design-system/fonts/PlayfairDisplay-Bold.woff2') format('woff2'); font-display: swap; }
 
-@font-face { font-family: 'Pacifico'; font-style: normal; font-weight: 400;
-  src: url('/design-system/fonts/Pacifico-Regular.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Patrick Hand'; font-style: normal; font-weight: 400;
   src: url('/design-system/fonts/PatrickHand-Regular.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Amatic SC'; font-style: normal; font-weight: 400;
@@ -98,7 +96,6 @@
   /* === TYPOGRAPHY FAMILIES === */
   --font-primary:    'Montserrat', system-ui, -apple-system, sans-serif;
   --font-elegant:    'Playfair Display', Georgia, serif;
-  --font-creative:   'Pacifico', 'Brush Script MT', cursive;
   --font-informal:   'Patrick Hand', 'Comic Sans MS', cursive;
   --font-accent:     'Amatic SC', 'Marker Felt', cursive;
   --font-mono:       ui-monospace, 'JetBrains Mono', 'Consolas', monospace;
@@ -157,14 +154,11 @@
   --duration-fast:    0.2s;
   --duration-normal:  0.3s;
   --duration-slow:    0.4s;
-  --duration-intro:   0.8s;     /* intro overlay fade */
   --ease-signature:   cubic-bezier(0.22, 1, 0.36, 1);  /* curva de marca (Sprint C): toda transición de sección/micro usa esta */
   --ease-out-cubic:   var(--ease-signature);
   --ease-in-out-cubic: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-bounce:      cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
   /* === Z-INDEX SCALE === */
-  --z-intro:           9999;
   --z-sticky-btn:       100;
   --z-header:            50;
   --z-mobile-overlay:    49;
@@ -238,19 +232,4 @@
   line-height: 1.5;
   color: var(--color-fg-muted);
 }
-.rs-micro {
-  font-family: var(--font-primary);
-  font-weight: var(--weight-regular);
-  font-size: var(--text-micro);
-  line-height: 1.4;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--color-fg-subtle);
-}
-.rs-price {
-  font-family: var(--font-mono);
-  font-weight: var(--weight-semibold);
-  font-size: var(--text-h4);
-  line-height: 1.2;
-  color: var(--rs-primary-text);
-}
+

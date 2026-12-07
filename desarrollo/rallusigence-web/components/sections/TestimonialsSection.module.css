@@ -1,6 +1,3 @@
-.section {
-  background-color: var(--rs-bg-soft);
-}
 
 /* Intro fija a la izquierda (1/3) + mosaico de 2 columnas escalonadas (2/3) */
 .layout {
@@ -21,21 +18,79 @@
 .subtitle {
   margin-top: 16px;
   max-width: 34ch;
-  color: var(--color-fg-muted);
+  color: rgba(255, 255, 255, 0.86);
   font-size: var(--text-body);
   line-height: var(--leading-relaxed);
 }
 
 .introLink {
-  margin-top: 20px;
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-weight: var(--weight-semibold);
-  color: var(--rs-primary-text);
+  color: #fff;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
 .introLink:hover {
-  color: var(--rs-primary-dark);
+  color: var(--svc-glow);
+}
+
+.derecha {
+  min-width: 0;
+}
+
+/* La cita destacada no es una tarjeta: es la voz del cliente a tamaño de titular */
+.destacado {
+  margin: 0 0 44px;
+}
+.destacado blockquote {
+  margin: 0;
+  position: relative;
+}
+.destacado blockquote::before {
+  content: '\201C';
+  position: absolute;
+  left: -0.5em;
+  top: -0.32em;
+  font-family: var(--font-elegant);
+  font-size: 150px;
+  line-height: 1;
+  color: var(--svc-glow);
+  opacity: 0.35;
+  pointer-events: none;
+}
+.destacado blockquote p {
+  position: relative;
+  font-family: var(--font-elegant);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 46px;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: #fff;
+  max-width: 17ch;
+  text-wrap: balance;
+}
+.destacado figcaption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: var(--text-small);
+  line-height: 1.4;
+}
+.destacado figcaption img { width: 64px; height: 64px; flex-shrink: 0; }
+.destacado figcaption strong {
+  display: block;
+  font-family: var(--font-informal);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.1;
+  color: #fff;
 }
 
 .kiwiTraje {
@@ -51,31 +106,64 @@
   50%      { transform: translateY(-7px) rotate(1.5deg); }
 }
 
-.testimonialWrap {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  align-items: start;
+.citas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 2;
+  column-gap: 48px;
 }
 
-.testimonialWrap:focus-visible {
-  outline: 2px solid var(--rs-primary);
-  outline-offset: 6px;
-  border-radius: 8px;
+.cita {
+  break-inside: avoid;
+  padding: 22px 0 24px;
+  border-top: 2px dashed rgba(255, 255, 255, 0.38);
 }
-
-.item {
+.cita figure { margin: 0; }
+.cita blockquote { margin: 0; }
+.cita blockquote p {
+  font-family: var(--font-elegant);
+  font-size: 21px;
+  line-height: 1.35;
+  color: #fff;
+  text-wrap: pretty;
+}
+/* una de cada tres sube de voz, para que la lista no sea pareja */
+.cita:nth-child(3n + 1) blockquote p {
+  font-style: italic;
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 1.22;
+}
+.cita figcaption {
   display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: var(--text-small);
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.86);
 }
-
-.item > * {
-  width: 100%;
+.cita figcaption img { width: 44px; height: 44px; flex-shrink: 0; }
+.cita figcaption strong {
+  display: block;
+  font-family: var(--font-informal);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.1;
+  color: #fff;
 }
-
-/* Columna derecha desplazada 36px: rompe la retícula uniforme */
-.item:nth-child(2) {
-  margin-top: 36px;
+.citaLink {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  font-weight: var(--weight-semibold);
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
+.citaLink:hover { color: var(--svc-glow); }
 
 @media (max-width: 1024px) {
   .layout {
@@ -88,29 +176,35 @@
   .kiwiTraje {
     display: none;
   }
-  .item:nth-child(2) {
-    margin-top: 0;
-  }
+  .destacado blockquote p { font-size: 38px; }
 }
 
-/* Carrusel táctil en móvil (scroll-snap nativo, sin JS) */
+.masCitas { display: none; }
+
 @media (max-width: 767px) {
-  .testimonialWrap {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 14px;
-    padding: 4px 16px 16px;
-    margin: 0 -16px;
-    scroll-padding-left: 16px;
+  .citas { columns: 1; }
+  .plegada { display: none; }
+  .masCitas {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 6px;
+    padding: 8px 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-informal);
+    font-size: 20px;
+    color: #fff;
+    text-decoration: underline dotted;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
   }
-  .testimonialWrap::-webkit-scrollbar { display: none; }
-  .item {
-    flex: 0 0 84%;
-    scroll-snap-align: start;
-  }
+  .cita blockquote p { font-size: 19px; }
+  .cita:nth-child(3n + 1) blockquote p { font-size: 22px; }
+  .destacado { margin-bottom: 30px; }
+  .destacado blockquote p { font-size: 31px; }
+  .destacado blockquote::before { font-size: 104px; left: -0.18em; }
 }
 
 @media (prefers-reduced-motion: reduce) {

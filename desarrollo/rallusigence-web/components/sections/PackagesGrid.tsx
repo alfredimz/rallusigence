@@ -15,15 +15,14 @@ interface PackagesGridProps {
 export default function PackagesGrid({ position }: PackagesGridProps) {
   return (
     <div className={styles.grid}>
-      {PAQUETES.map((pkg, index) => (
-        <div key={pkg.id} id={pkg.id} className={`${styles.anchor} reveal reveal--blur reveal--delay-${index + 1}`}>
+      {PAQUETES.map((pkg) => (
+        <div key={pkg.id} id={pkg.id} className={styles.anchor}>
           <ServiceCard
             title={pkg.nombre}
             description={pkg.tagline}
             price={pkg.precioTexto}
             delivery={pkg.dias}
             features={pkg.incluye}
-            featured={pkg.destacado}
             cta="Quiero este paquete"
             href={paqueteWaLink(pkg)}
             mascot={pkg.kiwi}

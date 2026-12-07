@@ -1,6 +1,3 @@
-'use client'
-
-import useIntroDone from './useIntroDone'
 import styles from './KiwiMascot.module.css'
 
 // Kiwi mascota animado — SVG inlineado de public/assets/kiwi-icon.svg
@@ -16,9 +13,8 @@ const DUST = [
 ]
 
 export default function KiwiMascot({ className }: { className?: string }) {
-  const go = useIntroDone()
   return (
-    <span className={`${styles.scene} ${go ? styles.go : ''} ${className ?? ''}`}>
+    <span className={`${styles.scene} ${styles.go} ${className ?? ''}`}>
       <span className={styles.shadow} aria-hidden="true" />
       {DUST.map((p, i) => (
         <span
